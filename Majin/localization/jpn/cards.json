@@ -1,0 +1,72 @@
+{
+  "MAJIN-STRIKE_MAJIN.title": "ストライク",
+  "MAJIN-STRIKE_MAJIN.description": "{Damage:diff()}ダメージを与える。",
+
+  "MAJIN-DEFEND_MAJIN.title": "防御",
+  "MAJIN-DEFEND_MAJIN.description": "{Block:diff()}ブロックを得る。",
+
+  "MAJIN-DEMONIC_ROAR.title": "魔の咆哮",
+  "MAJIN-DEMONIC_ROAR.description": "詠唱：ABA\nランダムな敵に14ダメージを与える。",
+  
+  "MAJIN-DISH_OF_BLISS.title": "至高の一皿",
+  "MAJIN-DISH_OF_BLISS.description": "{Block:diff()}ブロックを得る。\n[gold]再生[/gold]{RegenPower:diff()}を得る。",
+
+  "MAJIN-BRAVE_MEN.title": "ブレイブメン",
+  "MAJIN-BRAVE_MEN.description": "8ダメージを与える。\n1ブロックを得る。",
+  
+  "MAJIN-ELITE_STRIKE.title": "エリートストライク",
+  "MAJIN-ELITE_STRIKE.description": "7ダメージを与える。魔力3を得る。",
+
+  "MAJIN-LIGHTNING_SPEED.title": "電光石火",
+  "MAJIN-LIGHTNING_SPEED.description": "詠唱：AB\nHPが最も低い敵に8ダメージを与える。",
+
+  "MAJIN-COMB_BARRAGE.title": "コンボ連撃",
+  "MAJIN-COMB_BARRAGE.description": "詠唱：AAB\nランダムな敵に6ダメージを2回与える。\n",
+
+  "MAJIN-HAMMER_OF_FURY.title": "怒りの鉄槌",
+  "MAJIN-HAMMER_OF_FURY.description": "保留\n18ダメージを与える。",
+
+  "MAJIN-TACTLESSNESS.title": "ノン・デリカシー",
+  "MAJIN-TACTLESSNESS.description": "6ダメージを与える。\n弱体2を付与する。\nカルマ1を得る。",
+
+  "MAJIN-PREACH.title": "講釈垂らし",
+  "MAJIN-PREACH.description": "11ダメージを与える。\n詠唱中の場合、カードを1枚引く。",
+
+  "MAJIN-REINFORCEMENT.title": "増援",
+  "MAJIN-REINFORCEMENT.description": "7ダメージを与える。\nテリーの爪を1枚手札に加える。",
+
+  "MAJIN-REMORSE.title": "慚愧の念",
+  "MAJIN-REMORSE.description": "自身のカルマ1を消費し、すべての敵に9ダメージを与える。",
+
+  "MAJIN-SNACKING.title": "つまみ食い",
+  "MAJIN-SNACKING.description": "7ダメージを与える。\n手札が5枚以上ある場合、再生2を得る。",
+
+  "MAJIN-PRANK.title": "悪ふざけ",
+  "MAJIN-PRANK.description": "8ダメージを与える。\nカルマ1を得る。",
+
+  "MAJIN-MAGIC_INFUSION.title": "魔力充填",
+  "MAJIN-MAGIC_INFUSION.description": "魔力4を得る。\nカードを2枚引く。",
+
+  "MAJIN-MIRACLE_EVASION.title": "神回避",
+  "MAJIN-MIRACLE_EVASION.description": "8ブロックを得る。\n魔力2を得る。",
+
+  "MAJIN-TROLL_BLOCKING.title": "荒らしブロック",
+  "MAJIN-TROLL_BLOCKING.description": "5ブロックを得る。\n詠唱中の場合、追加で5ブロックを得る。",
+
+  "MAJIN-SHUTOUT.title": "シャットアウト",
+  "MAJIN-SHUTOUT.description": "16ブロックを得る。\nカルマ1を得る。",
+
+  "MAJIN-PREMONITION.title": "虫の知らせ",
+  "MAJIN-PREMONITION.description": "次のターン、魔力5と{Energy:energyIcons()}を得る。",
+
+  "MAJIN-CAT_TOY.title": "猫じゃらし",
+  "MAJIN-CAT_TOY.description": "テリーの爪を3枚手札に加える。\n廃棄。",
+
+  "MAJIN-HARSK.title": "ハースク",
+  "MAJIN-HARSK.description": "詠唱：BAB\n13ブロックを得る。",
+
+  "MAJIN-CLOUDING_SOUL.title": "濁りゆく魂",
+  "MAJIN-CLOUDING_SOUL.description": "魔力6を得る。\nカルマ1を得る。"
+
+  
+}
