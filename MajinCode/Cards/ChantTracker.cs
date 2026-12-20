@@ -1,7 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace Majin.MajinCode.Cards;
@@ -17,49 +20,48 @@ public sealed class ChantEntry {
 }
 
 public static class ChantTracker {
-    private static readonly List<ChantEntry> Active = [];
-    private static readonly IReadOnlyList<ChantStep> InitialSequence =
-        [ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
+    private const int ActivationDelayMilliseconds = 500;
+    private static SpireField<Creature, ChantEntry> Active = new (() => null);
+    private static readonly IReadOnlyList<ChantStep> EmptySequence = [];
 
-    public static IReadOnlyList<ChantEntry> ActiveEntries => Active;
+    public const int MaximumSequenceLength = 5;
     public static event Action? Changed;
-    public static IReadOnlyList<ChantStep> DisplayedSequence =>
-        Active.Count > 0 ? Active[0].Card.ChantSequence : InitialSequence;
-    public static int DisplayedProgress =>
-        Active.Count > 0 ? Active[0].Progress : 0;
-    public static bool HasActiveChant => Active.Count > 0;
 
-    public static void Register(ChantCard card) {
-        if (!Active.Any(entry => ReferenceEquals(entry.Card, card))) {
-            Active.Add(new ChantEntry(card));
-        }
+    public static IReadOnlyList<ChantStep> DisplayedSequence(Creature creature) =>
+        Active[creature]?.Card.ChantSequence ?? EmptySequence;
+
+    public static int DisplayedProgress(Creature creature) =>
+        Active[creature]?.Progress ?? 0;
+    public static bool HasActiveChant => Active is not null;
+
+    public static void Register(ChantCard card, Player player) {
+        Active[player.Creature] ??= new ChantEntry(card);
         Changed?.Invoke();
     }
 
-    public static async Task Progress(ChantStep step, PlayerChoiceContext choiceContext) {
-        foreach (var entry in Active.ToArray()) {
-            if (entry.Progress >= entry.Card.ChantSequence.Count)
-                continue;
+    public static async Task Progress(ChantStep step, PlayerChoiceContext choiceContext, Creature creature) {
+        var entry = Active[creature];
+        
+        if (entry is null || entry.Progress >= entry.Card.ChantSequence.Count)
+            return;
 
-            if (entry.Card.ChantSequence[entry.Progress] != step)
-                continue;
+        if (entry.Card.ChantSequence[entry.Progress] != step)
+            return;
 
-            entry.Progress++;
+        entry.Progress++;
+        Changed?.Invoke();
+        if (entry.Progress == entry.Card.ChantSequence.Count) {
+            Active[creature] = null;
             Changed?.Invoke();
-            if (entry.Progress == entry.Card.ChantSequence.Count) {
-                Active.Remove(entry);
-                Changed?.Invoke();
-                await entry.Card.ActivateChant(choiceContext);
-            }
+            await Task.Delay(ActivationDelayMilliseconds);
+            await entry.Card.ActivateChant(choiceContext);
         }
     }
 
     public static void Clear() {
-        if (Active.Count == 0)
-            return;
-        Active.Clear();
+        Active = new (() => null);
         Changed?.Invoke();
     }
 
-    public static bool IsAnyActive => Active.Count > 0;
+    public static bool IsActive(Creature creature) => Active[creature] is not null;
 }

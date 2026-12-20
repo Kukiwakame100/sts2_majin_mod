@@ -19,10 +19,10 @@ public abstract class ChantCard : MajinCard {
     protected abstract Task OnChant(PlayerChoiceContext choiceContext);
 
     internal async Task EnterChant(PlayerChoiceContext choiceContext) {
-        if (ChantTracker.IsAnyActive)
+        if (ChantTracker.IsActive(Owner.Creature))
             return;
 
-        ChantTracker.Register(this);
+        ChantTracker.Register(this, Owner);
         await PowerCmd.Apply<Majin.MajinCode.Powers.ChantPower>(
             choiceContext, Owner.Creature, 1m, Owner.Creature, this);
         await CardPileCmd.Add(this, ChantEnums.ChantPile,

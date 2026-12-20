@@ -14,22 +14,24 @@ public partial class NChantUi : Control {
 
     private readonly Player _player;
     private readonly HBoxContainer _sequence = new();
+    private readonly Line2D _sequenceBrushLine = new();
 
     public NChantUi(Player player) {
         _player = player;
         Name = "MajinChantUi";
-        CustomMinimumSize = new Vector2(360, 140);
+        CustomMinimumSize = new Vector2(480, 140);
         Size = CustomMinimumSize;
         Scale = new Vector2(1.25f, 1.25f);
         PivotOffset = Size * 0.5f;
         MouseFilter = MouseFilterEnum.Ignore;
-        ZIndex = 100;
+        ZIndex = -1;
         ClipContents = false;
-        Visible = true;
+        Visible = false;
 
         AddChild(_sequence);
         _sequence.Position = new Vector2(125, 10);
-        _sequence.CustomMinimumSize = new Vector2(225, 120);
+        _sequence.CustomMinimumSize = new Vector2(350, 120);
+        _sequence.Size = new Vector2(350, 120);
         _sequence.Alignment = BoxContainer.AlignmentMode.Center;
         _sequence.AddThemeConstantOverride("separation", 4);
         RefreshSequence();
@@ -48,7 +50,13 @@ public partial class NChantUi : Control {
 
     public override void _Process(double delta) {
         base._Process(delta);
-        //UpdatePosition();
+        var room = NCombatRoom.Instance;
+        if (room is null || !room.IsInsideTree() || room.GetCreatureNode(_player.Creature) is null) {
+            QueueFree();
+            return;
+        }
+
+        UpdatePosition();
     }
 
     public static Vector2 GetCardPosition(Player player) =>
@@ -66,41 +74,30 @@ public partial class NChantUi : Control {
         }
 
         var top = creatureNode.GlobalPosition;
-        top.X -= 180;
-        top.Y -= 400;
+        top.X -= 240;
+        top.Y -= 600;
         return top;
     }
 
     private void RefreshSequence() {
+        Visible = ChantTracker.HasActiveChant;
+
         foreach (var child in _sequence.GetChildren().ToArray()) {
             _sequence.RemoveChild(child);
             child.QueueFree();
         }
 
-        var sequence = ChantTracker.DisplayedSequence;
-        var progress = ChantTracker.DisplayedProgress;
-        for (var index = 0; index < sequence.Count; index++) {
+        var sequence = ChantTracker.DisplayedSequence(_player.Creature);
+        var progress = ChantTracker.DisplayedProgress(_player.Creature);
+        var slotCount = ChantTracker.HasActiveChant
+            ? sequence.Count
+            : ChantTracker.MaximumSequenceLength;
+        for (var index = 0; index < slotCount; index++) {
             var slot = new Control {
                 CustomMinimumSize = new Vector2(64, 64),
                 Size = new Vector2(64, 64),
                 MouseFilter = MouseFilterEnum.Ignore
             };
-
-            var circle = new Panel {
-                Position = new Vector2(4, 4),
-                CustomMinimumSize = new Vector2(56, 56),
-                Size = new Vector2(56, 56),
-                MouseFilter = MouseFilterEnum.Ignore
-            };
-            var circleStyle = new StyleBoxFlat {
-                BgColor = Colors.Black,
-                CornerRadiusTopLeft = 28,
-                CornerRadiusTopRight = 28,
-                CornerRadiusBottomLeft = 28,
-                CornerRadiusBottomRight = 28
-            };
-            circle.AddThemeStyleboxOverride("panel", circleStyle);
-            slot.AddChild(circle);
 
             if (ChantTracker.HasActiveChant) {
                 var icon = new TextureRect {
