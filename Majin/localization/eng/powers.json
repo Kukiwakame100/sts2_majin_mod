@@ -1,5 +1,13 @@
 {
   "MAJIN-CHANT_POWER.title": "Chant",
   "MAJIN-CHANT_POWER.description": "Tracks attack and block actions for Chant cards.",
-  "MAJIN-CHANT_POWER.smartDescription": "Chanting"
+  "MAJIN-CHANT_POWER.smartDescription": "Chanting",
+  "MAJIN-KARMA_POWER.title": "Karma",
+  "MAJIN-KARMA_POWER.description": "At the end of this creature's turn, it loses HP equal to this power's amount.",
+  "MAJIN-KARMA_POWER.smartDescription": "This creature loses HP equal to this power's amount at the end of its turn.",
+  "MAJIN-MAGIC_POWER.title": "Magic",
+  "MAJIN-MAGIC_POWER.description": "The next card to deal damage or gain Block adds this power's amount to the value.",
+  "MAJIN-MAGIC_POWER.smartDescription": "The next card to deal damage or gain Block adds this power's amount."
+
+
 }

@@ -19,18 +19,19 @@ public class DishOfBliss() : MajinCard(1, CardType.Skill,
 
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(6, ValueProp.Move),
-        new PowerVar<RegenPower>("RegenPower", 2m),
+        new BlockVar(7, ValueProp.Move),
+        new PowerVar<RegenPower>("Regen", 1m),
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardBlock(this, play);
-        await PowerCmd.Apply<RegenPower>(choiceContext, Owner.Creature, DynamicVars["RegenPower"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<RegenPower>(choiceContext, Owner.Creature, DynamicVars["Regen"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(3m);
+        DynamicVars.Block.UpgradeValueBy(1m);
+        DynamicVars["Regen"].UpgradeValueBy(1m);
     }
 }

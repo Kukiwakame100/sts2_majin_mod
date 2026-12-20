@@ -22,13 +22,11 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
     }
 
     protected override async Task OnChant(PlayerChoiceContext choiceContext) {
-        var combatState = Owner.Creature.CombatState
-            ?? throw new InvalidOperationException("DemonicRoar chant activated outside combat.");
+        var combatState = Owner.Creature.CombatState;
         var enemies = combatState.HittableEnemies;
         if (enemies is null || enemies.Count == 0)
             return;
-        var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies)
-            ?? throw new InvalidOperationException("No target was selected for DemonicRoar.");
+        var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies);
 
         var attack = new AttackCommand(14m)
             .FromCard(this, null)

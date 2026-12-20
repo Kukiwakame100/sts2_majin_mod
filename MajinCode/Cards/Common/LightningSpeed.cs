@@ -1,16 +1,20 @@
 using Majin.MajinCode.Cards;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Common;
 
 public class LightningSpeed() : ChantCard(0,
     CardType.Attack, CardRarity.Common,
-    TargetType.Self) {
+    TargetType.RandomEnemy) {
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [new DamageVar(8, ValueProp.Move),
+        new DynamicVar("Chant", 5)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -18,10 +22,21 @@ public class LightningSpeed() : ChantCard(0,
         await EnterChant(choiceContext);
     }
 
-    protected override Task OnChant(PlayerChoiceContext choiceContext) =>
-        Task.CompletedTask;
+    protected override async Task OnChant(PlayerChoiceContext choiceContext) {
+        var combatState = Owner.Creature.CombatState;
+        var enemies = combatState.HittableEnemies;
+        if (enemies is null || enemies.Count == 0)
+            return;
+        var target = enemies.MinBy(enemy => enemy.CurrentHp);
+
+        var attack = new AttackCommand(DynamicVars.Damage.IntValue)
+            .FromCard(this, null)
+            .Targeting(target)
+            .WithHitCount(1);
+        await attack.Execute(choiceContext);
+    }
 
     protected override void OnUpgrade() {
-
+        DynamicVars.Damage.UpgradeValueBy(3m);
     }
 }

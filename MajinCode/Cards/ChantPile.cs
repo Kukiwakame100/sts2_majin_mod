@@ -19,6 +19,10 @@ public class ChantPile : CustomPile {
     public ChantPile() : base(ChantEnums.ChantPile) {
     }
 
+    public static bool HasChantingCard(Player player) {
+        return Chant.GetPile(player).Cards.Count > 0;
+    }
+
     public override bool CardShouldBeVisible(CardModel card) => true;
     public override bool NeedsCustomTransitionVisual => false;
     
@@ -81,4 +85,5 @@ public class ChantPile : CustomPile {
         cardNode.Visible = false;
         cardNode.MouseFilter = Control.MouseFilterEnum.Ignore;
     }
+    
 }
