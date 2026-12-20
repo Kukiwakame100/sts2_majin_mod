@@ -3,14 +3,15 @@ using System.Linq;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using Majin.MajinCode.Localization;
 
 namespace Majin.MajinCode.Cards;
 
 public partial class NChantUi : Control {
     private static readonly Texture2D AttackIcon =
-        GD.Load<Texture2D>("res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres");
+        GD.Load<Texture2D>(ChantIconFormatter.AttackIconPath);
     private static readonly Texture2D BlockIcon =
-        GD.Load<Texture2D>("res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres");
+        GD.Load<Texture2D>(ChantIconFormatter.BlockIconPath);
 
     private readonly Player _player;
     private readonly HBoxContainer _sequence = new();

@@ -11,12 +11,8 @@ namespace Majin.MajinCode.Cards;
 
 public class ChantPile : CustomPile {
     private static readonly HashSet<NCard> TrackedCardNodes = [];
-    private static readonly Dictionary<NCard, CardModel> CardsByNode = [];
     private static readonly Dictionary<CardModel, NCard> NodesByCard = [];
-    private static readonly Dictionary<NCard, Control.GuiInputEventHandler> InputHandlers = [];
-    private static readonly Dictionary<NCard, Tween> FloatingTweens = [];
-    private static readonly Dictionary<NCard, Vector2> FloatingPositions = [];
-    private static CardPreviewState? _preview;
+    private static readonly Dictionary<CardModel, Tween> FloatingTweens = [];
 
     [CustomEnum] public static PileType Chant;
 
@@ -43,44 +39,25 @@ public class ChantPile : CustomPile {
         NodesByCard[card] = cardNode;
         if (TrackedCardNodes.Add(cardNode)) {
             cardNode.TreeExited += () => {
-                StopFloating(cardNode);
-                FloatingPositions.Remove(cardNode);
                 TrackedCardNodes.Remove(cardNode);
-                if (NodesByCard.TryGetValue(card, out var currentNode) && currentNode == cardNode)
+                if (NodesByCard.TryGetValue(card, out var currentNode) && currentNode == cardNode) {
                     NodesByCard.Remove(card);
+                    if (FloatingTweens.Remove(card, out var floatingTween))
+                        floatingTween.Kill();
+                }
             };
         }
 
         tween.TweenProperty(cardNode, "global_position", target, 0.3);
+        StartFloating(card, cardNode, target);
         return true;
     }
 
-    public static void StopFloating(CardModel card) {
-        if (!NodesByCard.TryGetValue(card, out var cardNode))
-            return;
-        
-        StopFloating(cardNode);
-        FloatingPositions.Remove(cardNode);
-    }
-
-    public static void HideCard(CardModel card) {
-        StopFloating(card);
-        if (NodesByCard.TryGetValue(card, out var cardNode))
-            cardNode.Visible = false;
-    }
-
-    public static void ShowCard(CardModel card) {
-        if (NodesByCard.TryGetValue(card, out var cardNode))
-            cardNode.Visible = true;
-    }
-    
-
-    private static void StartFloating(NCard cardNode, Vector2 target) {
-        StopFloating(cardNode);
-        FloatingPositions[cardNode] = target;
-
+    private static void StartFloating(CardModel card, NCard cardNode, Vector2 target) {
+        if (FloatingTweens.Remove(card, out var previousTween))
+            previousTween.Kill();
         var tween = cardNode.CreateTween();
-        FloatingTweens[cardNode] = tween;
+        FloatingTweens[card] = tween;
         tween.TweenInterval(0.35);
         tween.TweenProperty(cardNode, "global_position", target + new Vector2(0, -5), 0.9)
             .SetTrans(Tween.TransitionType.Sine)
@@ -94,30 +71,14 @@ public class ChantPile : CustomPile {
         tween.SetLoops();
     }
 
-    private static void StopFloating(NCard cardNode) {
-        if (!FloatingTweens.TryGetValue(cardNode, out var tween))
+    internal static void HideCompletedCard(CardModel card) {
+        if (FloatingTweens.Remove(card, out var tween))
+            tween.Kill();
+
+        if (!NodesByCard.Remove(card, out var cardNode))
             return;
 
-        FloatingTweens.Remove(cardNode);
-        if (GodotObject.IsInstanceValid(tween))
-            tween.Kill();
-    }
-
-    private sealed class CardPreviewState {
-        public CardPreviewState(NCard cardNode, Vector2 position) {
-            CardNode = cardNode;
-            Position = position;
-            Scale = cardNode.Scale;
-            Modulate = cardNode.Modulate;
-            ZAsRelative = cardNode.ZAsRelative;
-            ZIndex = cardNode.ZIndex;
-        }
-
-        public NCard CardNode { get; }
-        public Vector2 Position { get; }
-        public Vector2 Scale { get; }
-        public Color Modulate { get; }
-        public bool ZAsRelative { get; }
-        public int ZIndex { get; }
+        cardNode.Visible = false;
+        cardNode.MouseFilter = Control.MouseFilterEnum.Ignore;
     }
 }

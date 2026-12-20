@@ -30,9 +30,18 @@ public abstract class ChantCard : MajinCard {
     }
 
     internal async Task ActivateChant(PlayerChoiceContext choiceContext) {
-        //ChantPile.StopFloating(this);
-        await OnChant(choiceContext);
-        await CardPileCmd.Add(this, PileType.Discard,
-            CardPilePosition.Bottom, this, true);
+
+        try {
+            await OnChant(choiceContext);
+        }
+        finally {
+            try {
+                await CardPileCmd.Add(this, PileType.Discard,
+                    CardPilePosition.Bottom, this, true);
+            }
+            finally {
+                ChantPile.HideCompletedCard(this);
+            }
+        }
     }
 }

@@ -24,6 +24,7 @@ public sealed class ChantEntry {
 public static class ChantTracker {
     private const double ActivationDelaySeconds = 0.5;
     private static SpireField<Creature, ChantEntry> Active = new (() => null);
+    private static SpireField<Creature, ChantEntry> Pending = new (() => null);
     private static readonly IReadOnlyList<ChantStep> EmptySequence = [];
 
     public const int MaximumSequenceLength = 5;
@@ -41,33 +42,50 @@ public static class ChantTracker {
         Changed?.Invoke();
     }
 
-    public static async Task Progress(ChantStep step, PlayerChoiceContext choiceContext, Creature creature) {
+    public static Task Progress(ChantStep step, Creature creature) {
         var entry = Active[creature];
-        
-        if (entry is null || entry.Progress >= entry.Card.ChantSequence.Count)
-            return;
 
-        if (entry.Card.ChantSequence[entry.Progress] != step)
-            return;
+        if (entry is null)
+            return Task.CompletedTask;
+
+        if (entry.Progress >= entry.Card.ChantSequence.Count)
+            return Task.CompletedTask;
+
+        var expectedStep = entry.Card.ChantSequence[entry.Progress];
+        if (expectedStep != step)
+            return Task.CompletedTask;
 
         entry.Progress++;
         Changed?.Invoke();
         if (entry.Progress == entry.Card.ChantSequence.Count) {
-            ChantPile.HideCard(entry.Card);
             Active[creature] = null;
+            Pending[creature] = entry;
             Changed?.Invoke();
-            var room = NCombatRoom.Instance;
-            if (room is not null && room.IsInsideTree()) {
-                await room.ToSignal(
-                    room.GetTree().CreateTimer(ActivationDelaySeconds),
-                    SceneTreeTimer.SignalName.Timeout);
-            }
-            await entry.Card.ActivateChant(choiceContext);
         }
+
+        return Task.CompletedTask;
+    }
+
+    public static async Task ActivatePending(PlayerChoiceContext choiceContext, Creature creature) {
+        var entry = Pending[creature];
+        if (entry is null)
+            return;
+
+        Pending[creature] = null;
+
+        var room = NCombatRoom.Instance;
+        if (room is not null && room.IsInsideTree()) {
+            await room.ToSignal(
+                room.GetTree().CreateTimer(ActivationDelaySeconds),
+                SceneTreeTimer.SignalName.Timeout);
+        }
+
+        await entry.Card.ActivateChant(choiceContext);
     }
 
     public static void Clear() {
         Active = new (() => null);
+        Pending = new (() => null);
         Changed?.Invoke();
     }
 

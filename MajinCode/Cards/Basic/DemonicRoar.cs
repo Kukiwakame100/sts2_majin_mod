@@ -1,5 +1,5 @@
-using BaseLib.Utils;
 using Majin.MajinCode.Cards;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -12,7 +12,8 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(14, ValueProp.Move)];
+        [new DamageVar(14, ValueProp.Move),
+        new DynamicVar("Chant", 10)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -21,13 +22,19 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
     }
 
     protected override async Task OnChant(PlayerChoiceContext choiceContext) {
-        var enemies = CombatState?.HittableEnemies;
+        var combatState = Owner.Creature.CombatState
+            ?? throw new InvalidOperationException("DemonicRoar chant activated outside combat.");
+        var enemies = combatState.HittableEnemies;
         if (enemies is null || enemies.Count == 0)
             return;
+        var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies)
+            ?? throw new InvalidOperationException("No target was selected for DemonicRoar.");
 
-        var target = CombatState!.RunState.Rng.CombatTargets.NextItem(enemies);
-        await CommonActions.CardAttack(this, null, target, 14m,
-            ValueProp.Move, 1).Execute(choiceContext);
+        var attack = new AttackCommand(14m)
+            .FromCard(this, null)
+            .Targeting(target)
+            .WithHitCount(1);
+        await attack.Execute(choiceContext);
     }
 
     protected override void OnUpgrade() {

@@ -18,7 +18,7 @@ public class ChantPower : MajinPower {
         ValueProp props, CardModel? cardSource) {
         if (amount <= 0 || creature != Owner)
             return Task.CompletedTask;
-        return ChantTracker.Progress(ChantStep.Block, CurrentChoiceContext, Owner);
+        return ChantTracker.Progress(ChantStep.Block, Owner);
     }
 
     public override Task AfterDamageGiven(PlayerChoiceContext choiceContext,
@@ -26,19 +26,16 @@ public class ChantPower : MajinPower {
         Creature target, CardModel? cardSource) {
         if (dealer != Owner)
             return Task.CompletedTask;
-        return ChantTracker.Progress(ChantStep.Attack, choiceContext, Owner);
+        return ChantTracker.Progress(ChantStep.Attack, Owner);
     }
 
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext,
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext,
         CardPlay play) {
-        CurrentChoiceContext = choiceContext;
-        return Task.CompletedTask;
+        await ChantTracker.ActivatePending(choiceContext, Owner);
     }
 
     public override Task AfterCombatEnd(CombatRoom room) {
         ChantTracker.Clear();
         return Task.CompletedTask;
     }
-
-    private PlayerChoiceContext CurrentChoiceContext { get; set; } = null!;
 }
