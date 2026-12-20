@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 
 namespace Majin.MajinCode.Cards;
 
@@ -20,7 +22,7 @@ public sealed class ChantEntry {
 }
 
 public static class ChantTracker {
-    private const int ActivationDelayMilliseconds = 500;
+    private const double ActivationDelaySeconds = 0.5;
     private static SpireField<Creature, ChantEntry> Active = new (() => null);
     private static readonly IReadOnlyList<ChantStep> EmptySequence = [];
 
@@ -32,7 +34,7 @@ public static class ChantTracker {
 
     public static int DisplayedProgress(Creature creature) =>
         Active[creature]?.Progress ?? 0;
-    public static bool HasActiveChant => Active is not null;
+    public static bool HasActiveChant(Creature creature) => Active[creature] is not null;
 
     public static void Register(ChantCard card, Player player) {
         Active[player.Creature] ??= new ChantEntry(card);
@@ -51,9 +53,15 @@ public static class ChantTracker {
         entry.Progress++;
         Changed?.Invoke();
         if (entry.Progress == entry.Card.ChantSequence.Count) {
+            ChantPile.HideCard(entry.Card);
             Active[creature] = null;
             Changed?.Invoke();
-            await Task.Delay(ActivationDelayMilliseconds);
+            var room = NCombatRoom.Instance;
+            if (room is not null && room.IsInsideTree()) {
+                await room.ToSignal(
+                    room.GetTree().CreateTimer(ActivationDelaySeconds),
+                    SceneTreeTimer.SignalName.Timeout);
+            }
             await entry.Card.ActivateChant(choiceContext);
         }
     }
@@ -63,5 +71,4 @@ public static class ChantTracker {
         Changed?.Invoke();
     }
 
-    public static bool IsActive(Creature creature) => Active[creature] is not null;
 }

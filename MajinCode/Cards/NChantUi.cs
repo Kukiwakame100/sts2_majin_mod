@@ -59,8 +59,18 @@ public partial class NChantUi : Control {
         UpdatePosition();
     }
 
-    public static Vector2 GetCardPosition(Player player) =>
-        GetUiPosition(player) + new Vector2(-100, -392);
+    public static Vector2 GetCardPosition(Player player) {
+        var room = NCombatRoom.Instance;
+        var creatureNode = room?.GetCreatureNode(player.Creature);
+        if (creatureNode is null) {
+            return new Vector2(780, 80);
+        }
+        var top = creatureNode.GlobalPosition;
+        top.X -= 50;
+        top.Y -= 400;
+        return top;
+
+    }
 
     private void UpdatePosition() {
         GlobalPosition = GetUiPosition(_player);
@@ -75,12 +85,12 @@ public partial class NChantUi : Control {
 
         var top = creatureNode.GlobalPosition;
         top.X -= 240;
-        top.Y -= 600;
+        top.Y -= 550;
         return top;
     }
 
     private void RefreshSequence() {
-        Visible = ChantTracker.HasActiveChant;
+        Visible = ChantTracker.HasActiveChant(_player.Creature);
 
         foreach (var child in _sequence.GetChildren().ToArray()) {
             _sequence.RemoveChild(child);
@@ -89,7 +99,7 @@ public partial class NChantUi : Control {
 
         var sequence = ChantTracker.DisplayedSequence(_player.Creature);
         var progress = ChantTracker.DisplayedProgress(_player.Creature);
-        var slotCount = ChantTracker.HasActiveChant
+        var slotCount = ChantTracker.HasActiveChant(_player.Creature)
             ? sequence.Count
             : ChantTracker.MaximumSequenceLength;
         for (var index = 0; index < slotCount; index++) {
@@ -99,7 +109,7 @@ public partial class NChantUi : Control {
                 MouseFilter = MouseFilterEnum.Ignore
             };
 
-            if (ChantTracker.HasActiveChant) {
+            if (ChantTracker.HasActiveChant(_player.Creature)) {
                 var icon = new TextureRect {
                     Texture = sequence[index] == ChantStep.Attack ? AttackIcon : BlockIcon,
                     Position = new Vector2(4, 4),

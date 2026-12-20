@@ -1,4 +1,4 @@
 {
   "MAJIN-DEMONIC_ROAR.title": "Demonic Roar",
-  "MAJIN-DEMONIC_ROAR.description": "Chant: ABA\nDeal {Damage:diff()} damage to a random enemy."
+  "MAJIN-DEMONIC_ROAR.description": "Chant: [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img]\nDeal {Damage:diff()} damage to a random enemy."
 }
