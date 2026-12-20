@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Majin.MajinCode.Cards;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace Majin.MajinCode.Powers;
 
@@ -15,22 +16,27 @@ public class ChantPower : MajinPower {
 
     public override Task AfterBlockGained(Creature creature, decimal amount,
         ValueProp props, CardModel? cardSource) {
-        if (amount > 0)
-            ChantTracker.Progress(ChantStep.Block, CurrentChoiceContext);
-        return Task.CompletedTask;
+        if (amount <= 0 || creature != Owner)
+            return Task.CompletedTask;
+        return ChantTracker.Progress(ChantStep.Block, CurrentChoiceContext);
     }
 
     public override Task AfterDamageGiven(PlayerChoiceContext choiceContext,
         Creature? dealer, DamageResult result, ValueProp props,
         Creature target, CardModel? cardSource) {
-        if (dealer is not null)
-            ChantTracker.Progress(ChantStep.Attack, choiceContext);
-        return Task.CompletedTask;
+        if (dealer != Owner)
+            return Task.CompletedTask;
+        return ChantTracker.Progress(ChantStep.Attack, choiceContext);
     }
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext,
         CardPlay play) {
         CurrentChoiceContext = choiceContext;
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room) {
+        ChantTracker.Clear();
         return Task.CompletedTask;
     }
 

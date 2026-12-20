@@ -1,7 +1,9 @@
 using System.Reflection;
 using Godot;
 using HarmonyLib;
+using BaseLib.Patches.UI;
 using MegaCrit.Sts2.Core.Modding;
+using Majin.MajinCode.Cards;
 
 namespace Majin.MajinCode;
 
@@ -23,5 +25,12 @@ public partial class MainFile : Node {
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+
+        ExtraCombatUi.RegisterCombatUiElement(
+            (combatUi, player, combatState) => {
+                var existing = combatUi.FindChild("MajinChantUi", recursive: false);
+                if (existing is null)
+                    combatUi.AddChild(new NChantUi(player));
+            });
     }
 }
