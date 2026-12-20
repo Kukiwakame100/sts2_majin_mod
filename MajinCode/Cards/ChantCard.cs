@@ -1,0 +1,34 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Powers;
+
+namespace Majin.MajinCode.Cards;
+
+public abstract class ChantCard : MajinCard {
+    protected ChantCard(int cost, CardType type, CardRarity rarity, TargetType target)
+        : base(cost, type, rarity, target) {
+    }
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [ChantEnums.Chant];
+
+    public abstract IReadOnlyList<ChantStep> ChantSequence { get; }
+
+    protected abstract Task OnChant(PlayerChoiceContext choiceContext);
+
+    internal async Task EnterChant(PlayerChoiceContext choiceContext) {
+        ChantTracker.Register(this);
+        await PowerCmd.Apply<Majin.MajinCode.Powers.ChantPower>(
+            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+        await CardPileCmd.Add(this, ChantEnums.ChantPile,
+            CardPilePosition.Bottom, this, false);
+    }
+
+    internal async Task ActivateChant(PlayerChoiceContext choiceContext) {
+        await OnChant(choiceContext);
+        await CardPileCmd.Add(this, PileType.Discard,
+            CardPilePosition.Bottom, this, false);
+    }
+}

@@ -6,7 +6,7 @@
   "MAJIN-DEFEND_MAJIN.description": "{Block:diff()}ブロックを得る。",
 
   "MAJIN-DEMONIC_ROAR.title": "魔の咆哮",
-  "MAJIN-DEMONIC_ROAR.description": "詠唱：ABA\nランダムな敵に14ダメージを与える。",
+  "MAJIN-DEMONIC_ROAR.description": "詠唱：ABA\nランダムな敵に{Damage:diff()}ダメージを与える。",
   
   "MAJIN-DISH_OF_BLISS.title": "至高の一皿",
   "MAJIN-DISH_OF_BLISS.description": "{Block:diff()}ブロックを得る。\n[gold]再生[/gold]{RegenPower:diff()}を得る。",
