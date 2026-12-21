@@ -2,6 +2,7 @@ using BaseLib.Utils;
 using Majin.MajinCode.Cards;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -11,6 +12,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class Snacking() : MajinCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<RegenPower>()];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(9, ValueProp.Move),
         new DynamicVar("Regen", 2)

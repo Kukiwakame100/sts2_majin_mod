@@ -3,6 +3,7 @@ using Majin.MajinCode.Cards;
 using Majin.MajinCode.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 
@@ -10,6 +11,11 @@ namespace Majin.MajinCode.Cards.Uncommon;
 
 public class RichGas() : MajinCard(0, CardType.Skill,
     CardRarity.Uncommon, TargetType.AllEnemies) {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<WeakPower>(),
+        HoverTipFactory.FromPower<KarmaPower>()
+    ];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Weak", 2),
         new DynamicVar("Karma", 1)

@@ -3,6 +3,7 @@ using Majin.MajinCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Majin.MajinCode.Cards.Common;
@@ -10,6 +11,11 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class CloudingSoul() : MajinCard(0, CardType.Skill,
     CardRarity.Common, TargetType.None) {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<MagicPower>(),
+        HoverTipFactory.FromPower<KarmaPower>()
+    ];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Magic", 6),
         new DynamicVar("Karma", 1)

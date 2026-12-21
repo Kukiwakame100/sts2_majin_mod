@@ -4,12 +4,16 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Majin.MajinCode.Relics;
 
 public class HairBand : MajinRelic {
     private bool _triggeredThisCombat;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new EnergyVar(1),
