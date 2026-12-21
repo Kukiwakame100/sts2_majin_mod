@@ -1,16 +1,16 @@
 {
   "MAJIN-MAJIN.aromaPrinciple": "Lore",
-  "MAJIN-MAJIN.banter.alive.endTurnPing": "Co-op hurry up end turn ping message",
-  "MAJIN-MAJIN.banter.dead.endTurnPing": "...",
+  "MAJIN-MAJIN.banter.alive.endTurnPing": "はよせいー",
+  "MAJIN-MAJIN.banter.dead.endTurnPing": "ついてねえ...",
   "MAJIN-MAJIN.cardsModifierDescription": "__ cards will now appear in rewards and shops.",
   "MAJIN-MAJIN.cardsModifierTitle": "__ Cards",
-  "MAJIN-MAJIN.description": "Character Selection\nScreen Description",
+  "MAJIN-MAJIN.description": "配信界に降臨せし、魔神の化身。\n独自の詠唱術により、向かう敵を魅了する。",
   "MAJIN-MAJIN.eventDeathPrevention": "Co-op survival line",
   "MAJIN-MAJIN.goldMonologue": "Line spoken when obtaining a large amount of gold",
-  "MAJIN-MAJIN.possessiveAdjective": "his/her/its",
-  "MAJIN-MAJIN.pronounObject": "him/her/it",
-  "MAJIN-MAJIN.pronounPossessive": "his/hers/its",
-  "MAJIN-MAJIN.pronounSubject": "he/she/it",
-  "MAJIN-MAJIN.title": "The Majin",
-  "MAJIN-MAJIN.titleObject": "The Majin"
+  "MAJIN-MAJIN.possessiveAdjective": "彼",
+  "MAJIN-MAJIN.pronounObject": "彼",
+  "MAJIN-MAJIN.pronounPossessive": "彼",
+  "MAJIN-MAJIN.pronounSubject": "彼",
+  "MAJIN-MAJIN.title": "布団ちゃん",
+  "MAJIN-MAJIN.titleObject": "布団ちゃん"
 }

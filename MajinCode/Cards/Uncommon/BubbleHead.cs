@@ -12,8 +12,8 @@ public class BubbleHead() : MajinCard(1, CardType.Attack,
     private bool _damageBonusApplied;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(6, ValueProp.Move),
-        new DynamicVar("Offset", 2)
+        new DamageVar(8, ValueProp.Move),
+        new DynamicVar("Offset", 3)
     ];
 
     protected override async Task OnPlay(

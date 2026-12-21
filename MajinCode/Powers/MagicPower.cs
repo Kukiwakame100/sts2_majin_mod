@@ -23,6 +23,11 @@ public class MagicPower : MajinPower {
         return Math.Max(0m, amount);
     }
 
+    public static decimal GetChantReservationAmount(Creature creature) {
+        var amount = GetAvailableAmount(creature);
+        return creature.HasPower<DemonisationPower>() ? Math.Min(amount, 3m) : amount;
+    }
+
     public static Task ConsumeChantReservation(PlayerChoiceContext choiceContext, ChantCard card) {
         if (!ChantTracker.TryGetReservedMagic(card, out var reservedAmount) || reservedAmount <= 0m)
             return Task.CompletedTask;
@@ -57,6 +62,9 @@ public class MagicPower : MajinPower {
             return;
 
         var amountToConsume = Math.Min(_triggeredAmount, Amount);
+        if (Owner.HasPower<DemonisationPower>())
+            amountToConsume = Math.Min(amountToConsume, 3m);
+
         _triggeredCardPlay = null;
         _triggeredAmount = 0m;
 

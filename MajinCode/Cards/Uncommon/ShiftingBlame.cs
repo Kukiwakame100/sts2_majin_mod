@@ -10,7 +10,7 @@ public class ShiftingBlame() : MajinCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    //public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

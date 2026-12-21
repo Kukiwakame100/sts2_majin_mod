@@ -11,7 +11,7 @@ namespace Majin.MajinCode.Cards.Common;
 public class HammerOfFury() : MajinCard(2, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(17, ValueProp.Move)
+        new DamageVar(18, ValueProp.Move)
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];

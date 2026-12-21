@@ -12,7 +12,7 @@ public class MagicInfusion() : MajinCard(1,
     CardType.Skill, CardRarity.Common,
     TargetType.None) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 3),
+        new DynamicVar("Magic", 4),
         new CardsVar(2)
     ];
 
@@ -21,7 +21,7 @@ public class MagicInfusion() : MajinCard(1,
         CardPlay play) {
         await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature,
             DynamicVars["Magic"].IntValue, Owner.Creature, this);
-        await CardPileCmd.Draw(choiceContext, Owner);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
     }
 
     protected override void OnUpgrade() {

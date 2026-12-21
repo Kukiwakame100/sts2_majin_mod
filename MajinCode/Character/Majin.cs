@@ -59,5 +59,7 @@ public class Majin : PlaceholderCharacterModel {
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
-    public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+    public override string CustomMapMarkerPath => "res://images/packed/map/icons/map_marker_ironclad.png";
+    public override string CustomCharacterSelectBg =>
+        $"{MainFile.ResPath}/scenes/screens/char_select/char_select_bg_majin.tscn";
 }

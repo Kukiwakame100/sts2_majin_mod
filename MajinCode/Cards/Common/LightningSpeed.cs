@@ -13,7 +13,7 @@ public class LightningSpeed() : ChantCard(0,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [new DamageVar(8, ValueProp.Move),
+    [new DamageVar(9, ValueProp.Move),
         new DynamicVar("Chant", 5)];
 
     protected override async Task OnPlay(

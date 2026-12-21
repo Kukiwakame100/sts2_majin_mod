@@ -13,7 +13,7 @@ public class Daisangen() : MajinCard(1, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(3, ValueProp.Move),
         new BlockVar(3, ValueProp.Move),
-        new DynamicVar("Magic", 3),
+        //new DynamicVar("Magic", 3),
     ];
 
     protected override async Task OnPlay(
@@ -21,7 +21,8 @@ public class Daisangen() : MajinCard(1, CardType.Attack,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         await CommonActions.CardBlock(this, play);
-        await CommonActions.ApplySelf<MagicPower>(choiceContext, this, DynamicVars["Magic"].IntValue);
+        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        //await CommonActions.ApplySelf<MagicPower>(choiceContext, this, DynamicVars["Magic"].IntValue);
     }
 
     protected override void OnUpgrade() {

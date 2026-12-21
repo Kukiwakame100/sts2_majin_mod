@@ -12,7 +12,7 @@ namespace Majin.MajinCode.Cards.Uncommon;
 public class Routine() : MajinCard(1, CardType.Power,
     CardRarity.Uncommon, TargetType.Self) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(5, ValueProp.Unpowered)
+        new BlockVar(4, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(

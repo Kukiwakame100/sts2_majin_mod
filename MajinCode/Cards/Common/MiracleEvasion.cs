@@ -14,15 +14,19 @@ public class MiracleEvasion() : MajinCard(1,
     TargetType.None) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(8, ValueProp.Move),
-        new DynamicVar("Magic", 3)
+        new DynamicVar("Karma", 1),
+        new DynamicVar("Magic", 5)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardBlock(this, play);
-        await CommonActions.ApplySelf<MagicPower>(
-            choiceContext, this, DynamicVars["Magic"].IntValue);
+        if (KarmaPower.GetAmount(Owner.Creature) > 0) {
+            await KarmaPower.Consume(choiceContext, Owner.Creature, 1, this);
+            await CommonActions.ApplySelf<MagicPower>(
+                choiceContext, this, DynamicVars["Magic"].IntValue);    
+        }
     }
 
     protected override void OnUpgrade() {

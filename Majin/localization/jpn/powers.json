@@ -2,24 +2,28 @@
   "MAJIN-CHANT_POWER.title": "詠唱",
   "MAJIN-CHANT_POWER.description": "詠唱カードの攻撃とブロックの順番を記録する。",
   "MAJIN-CHANT_POWER.smartDescription": "詠唱中",
-  
   "MAJIN-KARMA_POWER.title": "カルマ",
   "MAJIN-KARMA_POWER.description": "ターン終了時、HPを失う。",
   "MAJIN-KARMA_POWER.smartDescription": "ターン終了時、HPを{Amount}失う。",
-  
   "MAJIN-MAGIC_POWER.title": "魔力",
   "MAJIN-MAGIC_POWER.description": "自身が次にプレイするアタックは追加でダメージを与える。\n次にカードから[gold]ブロック[/gold]を得るとき、追加で[gold]ブロック[/gold]を得る。",
   "MAJIN-MAGIC_POWER.smartDescription": "自身が次にプレイするアタックは追加で{Amount}ダメージを与える。\n次にカードから[gold]ブロック[/gold]を得るとき、追加で{Amount}[gold]ブロック[/gold]を得る。",
-
   "MAJIN-PREMONITION_POWER.title": "虫の知らせ",
   "MAJIN-PREMONITION_POWER.description": "ターン開始時、[gold]魔力[/gold]とエナジーを得る。",
   "MAJIN-PREMONITION_POWER.smartDescription": "ターン開始時、[gold]魔力[/gold]5と{Amount:energyIcons()}を得る。",
-  
   "MAJIN-DANCE_OF_JOY_POWER.title": "喜びの舞",
   "MAJIN-DANCE_OF_JOY_POWER.description": "0コストカードをプレイするたび、[gold]ブロック[/gold]を得る。",
   "MAJIN-DANCE_OF_JOY_POWER.smartDescription": "0コストカードをプレイするたび、{Amount}[gold]ブロック[/gold]を得る。",
-
   "MAJIN-ROUTINE_POWER.title": "ルーティーン",
-  "MAJIN-ROUTINE_POWER.description": "詠唱カードをプレイするたび、[gold]ブロック[/gold]を得る。",
-  "MAJIN-ROUTINE_POWER.smartDescription": "詠唱カードをプレイするたび、{Amount}[gold]ブロック[/gold]を得る。"
+  "MAJIN-ROUTINE_POWER.description": "[gold]詠唱[/gold]カードをプレイするたび、[gold]ブロック[/gold]を得る。",
+  "MAJIN-ROUTINE_POWER.smartDescription": "[gold]詠唱[/gold]カードをプレイするたび、{Amount}[gold]ブロック[/gold]を得る。",
+  "MAJIN-DEMONISATION_POWER.title": "魔神化",
+  "MAJIN-DEMONISATION_POWER.description": "カードのプレイ時、すべての[gold]魔力[/gold]を失うのではなく、[gold]魔力[/gold]を失うようになる。",
+  "MAJIN-DEMONISATION_POWER.smartDescription": "カードのプレイ時、すべての[gold]魔力[/gold]を失うのではなく、[gold]魔力[/gold]3を失うようになる。",
+  "MAJIN-IN_TOP_FORM_POWER.title": "絶好調",
+  "MAJIN-IN_TOP_FORM_POWER.description": "次にプレイする[gold]詠唱[/gold]カードは、[gold]詠唱完了時[/gold]に効果を2回発動する。",
+  "MAJIN-IN_TOP_FORM_POWER.smartDescription": "次にプレイする[gold]詠唱[/gold]カードは、[gold]詠唱完了時[/gold]に効果を2回発動する。",
+  "MAJIN-REHABILITATION_POWER.title": "リハビリテーション",
+  "MAJIN-REHABILITATION_POWER.description": "各ターン開始時、[gold]カルマ[/gold]を消費し、再生[/gold]を得る。",
+  "MAJIN-REHABILITATION_POWER.smartDescription": "各ターン開始時、[gold]カルマ[/gold]1を消費し、再生[/gold]{Amount}を得る。"
 }

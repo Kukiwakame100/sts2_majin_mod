@@ -10,5 +10,11 @@
   "MAJIN-MAGIC_POWER.smartDescription": "The next card to deal damage or gain Block adds this power's amount.",
   "MAJIN-DANCE_OF_JOY_POWER.title": "Dance of Joy",
   "MAJIN-DANCE_OF_JOY_POWER.description": "Whenever you play a Chant card, gain 5 Block.",
-  "MAJIN-DANCE_OF_JOY_POWER.smartDescription": "Whenever you play a Chant card, gain {Amount} × 5 Block."
+  "MAJIN-DANCE_OF_JOY_POWER.smartDescription": "Whenever you play a Chant card, gain {Amount} × 5 Block.",
+  "MAJIN-DEMONISATION_POWER.title": "Demonisation",
+  "MAJIN-DEMONISATION_POWER.description": "When a card spends [gold]Magic[/gold], spend up to 3 instead of all of it.",
+  "MAJIN-DEMONISATION_POWER.smartDescription": "When a card spends [gold]Magic[/gold], spend up to 3 instead of all of it.",
+  "MAJIN-IN_TOP_FORM_POWER.title": "In Top Form",
+  "MAJIN-IN_TOP_FORM_POWER.description": "The next Chant card you play triggers its Chant effect twice.",
+  "MAJIN-IN_TOP_FORM_POWER.smartDescription": "The next Chant card you play triggers its Chant effect twice."
 }

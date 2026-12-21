@@ -13,7 +13,7 @@ public class CombBarrage() : ChantCard(1, CardType.Attack,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Attack, ChantStep.Block];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [new DamageVar(7, ValueProp.Move),
+    [new DamageVar(9, ValueProp.Move),
         new DynamicVar("Chant", 9)];
 
     protected override async Task OnPlay(

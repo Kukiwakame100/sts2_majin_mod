@@ -1,5 +1,6 @@
 using BaseLib.Utils;
 using Majin.MajinCode.Cards;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -20,7 +21,7 @@ public class Preach() : MajinCard(1, CardType.Attack,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         if (ChantPile.HasChantingCard(Owner)) {
-            await CommonActions.Draw(this, choiceContext);
+            await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
         }
     }
 

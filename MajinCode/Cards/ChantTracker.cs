@@ -18,12 +18,14 @@ public sealed class ChantEntry {
         ReservedMagic = reservedMagic;
         ValueSnapshot = new Dictionary<string, decimal>(valueSnapshot);
         Progress = 0;
+        ActivationCount = 1;
     }
 
     public ChantCard Card { get; }
     public decimal ReservedMagic { get; }
     public IReadOnlyDictionary<string, decimal> ValueSnapshot { get; }
     public int Progress { get; set; }
+    public int ActivationCount { get; set; }
 }
 
 public static class ChantTracker {
@@ -44,6 +46,15 @@ public static class ChantTracker {
     public static int DisplayedProgress(Creature creature) =>
         Active[creature]?.Progress ?? 0;
     public static bool HasActiveChant(Creature creature) => Active[creature] is not null;
+
+    public static bool DoubleActiveChant(Creature creature, ChantCard card) {
+        var entry = Active[creature];
+        if (entry is null || entry.Card != card)
+            return false;
+
+        entry.ActivationCount = 2;
+        return true;
+    }
 
     public static bool TryGetReservedMagic(ChantCard card, out decimal amount) {
         var entry = FindEntry(card);
@@ -121,7 +132,7 @@ public static class ChantTracker {
                     SceneTreeTimer.SignalName.Timeout);
             }
 
-            await entry.Card.ActivateChant(choiceContext);
+            await entry.Card.ActivateChant(choiceContext, entry.ActivationCount);
         }
         finally {
             Executing[creature] = null;

@@ -34,7 +34,7 @@ public abstract class ChantCard : MajinCard {
         if (ChantTracker.HasActiveChant(Owner.Creature))
             return;
 
-        var reservedMagic = MagicPower.GetAvailableAmount(Owner.Creature);
+        var reservedMagic = MagicPower.GetChantReservationAmount(Owner.Creature);
         var valueSnapshot = CaptureValueSnapshot();
         ChantTracker.Register(this, Owner, reservedMagic, valueSnapshot);
         await MagicPower.ConsumeChantReservation(choiceContext, this);
@@ -66,10 +66,13 @@ public abstract class ChantCard : MajinCard {
         }
     }
 
-    internal async Task ActivateChant(PlayerChoiceContext choiceContext) {
+    internal async Task ActivateChant(
+        PlayerChoiceContext choiceContext,
+        int activationCount = 1) {
 
         try {
-            await OnChant(choiceContext);
+            for (var i = 0; i < activationCount; i++)
+                await OnChant(choiceContext);
         }
         finally {
             try {

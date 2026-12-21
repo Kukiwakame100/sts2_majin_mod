@@ -31,7 +31,6 @@ public class DishOfBliss() : MajinCard(1, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(1m);
-        DynamicVars["Regen"].UpgradeValueBy(1m);
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

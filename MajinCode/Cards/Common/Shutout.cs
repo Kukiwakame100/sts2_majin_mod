@@ -20,7 +20,7 @@ public class Shutout() : MajinCard(2, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardBlock(this, play);
-        await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["karma"].IntValue, this);
+        await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
     }
 
     protected override void OnUpgrade() {

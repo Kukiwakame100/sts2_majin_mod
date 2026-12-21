@@ -4,12 +4,17 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Majin.MajinCode.Relics;
 
 public class HairBand : MajinRelic {
     private bool _triggeredThisCombat;
 
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new EnergyVar(1),
+    ];
+    
     public override RelicRarity Rarity => RelicRarity.Starter;
 
     public override Task BeforeCombatStart() {
@@ -23,6 +28,7 @@ public class HairBand : MajinRelic {
             return;
 
         _triggeredThisCombat = true;
-        await CardPileCmd.Draw(choiceContext, 2m, Owner, false);
+        await CardPileCmd.Draw(choiceContext, 1m, Owner, false);
+        await PlayerCmd.GainEnergy(1, play.Player);
     }
 }

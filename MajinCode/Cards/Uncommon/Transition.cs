@@ -11,7 +11,7 @@ namespace Majin.MajinCode.Cards.Uncommon;
 public class Transition() : MajinCard(1, CardType.Skill,
     CardRarity.Uncommon, TargetType.None) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(13, ValueProp.Move),
+        new BlockVar(14, ValueProp.Move),
         new DynamicVar("Karma", 2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

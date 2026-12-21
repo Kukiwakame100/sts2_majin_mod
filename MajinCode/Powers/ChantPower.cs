@@ -16,7 +16,7 @@ public class ChantPower : MajinPower {
 
     public override Task AfterBlockGained(Creature creature, decimal amount,
         ValueProp props, CardModel? cardSource) {
-        if (amount <= 0 || creature != Owner)
+        if (amount <= 0 || creature != Owner || cardSource is null)
             return Task.CompletedTask;
         return ChantTracker.Progress(ChantStep.Block, Owner);
     }
@@ -24,7 +24,7 @@ public class ChantPower : MajinPower {
     public override Task AfterDamageGiven(PlayerChoiceContext choiceContext,
         Creature? dealer, DamageResult result, ValueProp props,
         Creature target, CardModel? cardSource) {
-        if (dealer != Owner || target == Owner)
+        if (dealer != Owner || target == Owner || cardSource is null)
             return Task.CompletedTask;
         return ChantTracker.Progress(ChantStep.Attack, Owner);
     }
