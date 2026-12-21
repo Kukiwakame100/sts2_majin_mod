@@ -25,6 +25,14 @@ public class ChantPile : CustomPile {
 
     public override bool CardShouldBeVisible(CardModel card) => true;
     public override bool NeedsCustomTransitionVisual => false;
+
+    internal static void RefreshCardText(CardModel card) {
+        if (NodesByCard.TryGetValue(card, out var cardNode)) {
+            if (card is ChantCard chantCard)
+                chantCard.ApplyValueSnapshotToCardText();
+            cardNode.UpdateVisuals(ChantEnums.ChantPile, CardPreviewMode.None);
+        }
+    }
     
     public override Vector2 GetTargetPosition(CardModel card, Vector2 screenCenter) =>
         NChantUi.GetCardPosition(card.Owner);
@@ -53,6 +61,8 @@ public class ChantPile : CustomPile {
         }
 
         tween.TweenProperty(cardNode, "global_position", target, 0.3);
+        if (card is ChantCard chantCard)
+            tween.TweenCallback(Callable.From(() => RefreshCardText(chantCard)));
         StartFloating(card, cardNode, target);
         return true;
     }

@@ -19,7 +19,8 @@ public class MagicInfusion() : MajinCard(1,
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature, DynamicVars["Magic"].IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature,
+            DynamicVars["Magic"].IntValue, Owner.Creature, this);
         await CardPileCmd.Draw(choiceContext, Owner);
     }
 

@@ -1,0 +1,27 @@
+using Majin.MajinCode.Cards;
+using Majin.MajinCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+
+namespace Majin.MajinCode.Cards.Uncommon;
+
+public class ShiftingBlame() : MajinCard(1,
+    CardType.Skill, CardRarity.Uncommon,
+    TargetType.AnyEnemy) {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play) {
+        if (play.Target == null) return;
+        var karma = KarmaPower.GetAmount(Owner.Creature);
+        await KarmaPower.Consume(choiceContext, Owner.Creature, karma, this);
+        await KarmaPower.Gain(choiceContext, play.Target, karma, this);
+    }
+
+    protected override void OnUpgrade() {
+        AddKeyword(CardKeyword.Retain);
+    }
+}

@@ -11,14 +11,15 @@ namespace Majin.MajinCode.Cards.Common;
 public class CloudingSoul() : MajinCard(0, CardType.Skill,
     CardRarity.Common, TargetType.None) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 5),
+        new DynamicVar("Magic", 6),
         new DynamicVar("Karma", 1)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature, DynamicVars["Magic"].IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature,
+            DynamicVars["Magic"].IntValue, Owner.Creature, this);
         await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
     }
 

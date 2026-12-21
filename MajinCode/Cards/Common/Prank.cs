@@ -12,18 +12,18 @@ namespace Majin.MajinCode.Cards.Common;
 public class Prank() : MajinCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AllEnemies) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10, ValueProp.Move),
-        new DynamicVar("karma", 1)
+        new DamageVar(12, ValueProp.Move),
+        new DynamicVar("Karma", 1)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["karma"].IntValue, this);
+        await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
     }
 
     protected override void OnUpgrade() {
-
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

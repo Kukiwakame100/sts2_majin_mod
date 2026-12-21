@@ -13,8 +13,8 @@ namespace Majin.MajinCode.Cards.Common;
 public class Tactlessness() : MajinCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9, ValueProp.Move),
-        new DynamicVar("Vulnerable", 1),
+        new DamageVar(7, ValueProp.Move),
+        new DynamicVar("Vulnerable", 2),
         new DynamicVar("Karma", 1)
     ];
 
@@ -30,7 +30,6 @@ public class Tactlessness() : MajinCard(1, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(1);
-        DynamicVars["Vulnerable"].UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

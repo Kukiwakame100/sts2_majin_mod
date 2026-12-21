@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Majin.MajinCode.Cards;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,17 +14,34 @@ namespace Majin.MajinCode.Powers;
 public class MagicPower : MajinPower {
     private CardPlay? _triggeredCardPlay;
     private decimal _triggeredAmount;
-    private TriggerType _triggerType;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    public static decimal GetAvailableAmount(Creature creature) {
+        var amount = creature.GetPower<MagicPower>()?.Amount ?? 0m;
+        return Math.Max(0m, amount);
+    }
+
+    public static Task ConsumeChantReservation(PlayerChoiceContext choiceContext, ChantCard card) {
+        if (!ChantTracker.TryGetReservedMagic(card, out var reservedAmount) || reservedAmount <= 0m)
+            return Task.CompletedTask;
+
+        var power = card.Owner.Creature.GetPower<MagicPower>();
+        if (power is null || power.Amount <= 0m)
+            return Task.CompletedTask;
+
+        var amountToConsume = Math.Min(reservedAmount, power.Amount);
+        return PowerCmd.ModifyAmount(
+            choiceContext, power, -amountToConsume, card.Owner.Creature, card, true);
+    }
 
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount,
         ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) {
         if (dealer != Owner || target == Owner)
             return 0m;
 
-        return ApplyToCardPlay(cardPlay, cardSource, TriggerType.Damage);
+        return ApplyToCardPlay(cardPlay, cardSource);
     }
 
     public override decimal ModifyBlockAdditive(Creature target, decimal amount,
@@ -31,7 +49,7 @@ public class MagicPower : MajinPower {
         if (target != Owner)
             return 0m;
 
-        return ApplyToCardPlay(cardPlay, cardSource, TriggerType.Block);
+        return ApplyToCardPlay(cardPlay, cardSource);
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay play) {
@@ -41,35 +59,34 @@ public class MagicPower : MajinPower {
         var amountToConsume = Math.Min(_triggeredAmount, Amount);
         _triggeredCardPlay = null;
         _triggeredAmount = 0m;
-        _triggerType = TriggerType.None;
 
         if (amountToConsume > 0m)
             await PowerCmd.ModifyAmount(choiceContext, this, -amountToConsume, Owner, null, true);
     }
 
-    private decimal ApplyToCardPlay(CardPlay? cardPlay, CardModel? cardSource,
-        TriggerType triggerType) {
-        if (Amount <= 0m || cardSource?.Owner.Creature != Owner)
+    private decimal ApplyToCardPlay(CardPlay? cardPlay, CardModel? cardSource) {
+        if (cardSource?.Owner.Creature != Owner)
+            return 0m;
+
+        if (cardSource is ChantCard chantCard &&
+            ChantTracker.TryGetReservedMagic(chantCard, out var reservedMagic))
+            return reservedMagic;
+
+        var availableAmount = Math.Max(0m, Amount);
+        if (availableAmount <= 0m)
             return 0m;
 
         if (cardPlay is null)
-            return Amount;
+            return availableAmount;
 
         if (_triggeredCardPlay is null) {
             _triggeredCardPlay = cardPlay;
-            _triggeredAmount = Amount;
-            _triggerType = triggerType;
+            _triggeredAmount = availableAmount;
         }
 
-        if (!ReferenceEquals(_triggeredCardPlay, cardPlay) || _triggerType != triggerType)
+        if (!ReferenceEquals(_triggeredCardPlay, cardPlay))
             return 0m;
 
         return _triggeredAmount;
-    }
-
-    private enum TriggerType {
-        None,
-        Damage,
-        Block
     }
 }

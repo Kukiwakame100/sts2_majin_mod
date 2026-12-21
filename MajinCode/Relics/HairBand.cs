@@ -1,0 +1,28 @@
+using System.Threading.Tasks;
+using Majin.MajinCode.Cards;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+
+namespace Majin.MajinCode.Relics;
+
+public class HairBand : MajinRelic {
+    private bool _triggeredThisCombat;
+
+    public override RelicRarity Rarity => RelicRarity.Starter;
+
+    public override Task BeforeCombatStart() {
+        _triggeredThisCombat = false;
+        return Task.CompletedTask;
+    }
+
+    public override async Task AfterCardPlayed(
+        PlayerChoiceContext choiceContext, CardPlay play) {
+        if (_triggeredThisCombat || play.Player != Owner || play.Card is not ChantCard)
+            return;
+
+        _triggeredThisCombat = true;
+        await CardPileCmd.Draw(choiceContext, 2m, Owner, false);
+    }
+}

@@ -1,4 +1,13 @@
 {
   "MAJIN-DEMONIC_ROAR.title": "Demonic Roar",
-  "MAJIN-DEMONIC_ROAR.description": "Chant: [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img]\nDeal {Damage:diff()} damage to a random enemy."
+  "MAJIN-DEMONIC_ROAR.description": "Chant: [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img]\nDeal {Damage:diff()} damage to a random enemy.",
+
+  "MAJIN-BUBBLE_HEAD.title": "Bubble Head",
+  "MAJIN-BUBBLE_HEAD.description": "Deal {Damage:diff()} damage.\nWhenever you play a 0-cost card, damage increases by {Offset:diff()}.",
+
+  "MAJIN-DANCE_OF_JOY.title": "Dance of Joy",
+  "MAJIN-DANCE_OF_JOY.description": "Whenever you play a Chant card, gain {Block:diff()} Block.",
+
+  "MAJIN-RICH_GAS.title": "Rich Gas",
+  "MAJIN-RICH_GAS.description": "Apply {Weak:diff()} [gold]Weak[/gold] to all enemies."
 }

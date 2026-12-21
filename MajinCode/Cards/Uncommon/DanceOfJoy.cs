@@ -1,0 +1,27 @@
+using MegaCrit.Sts2.Core.Commands;
+using Majin.MajinCode.Cards;
+using Majin.MajinCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
+
+namespace Majin.MajinCode.Cards.Uncommon;
+
+public class DanceOfJoy() : MajinCard(1, CardType.Power,
+    CardRarity.Uncommon, TargetType.Self) {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new BlockVar(2, ValueProp.Unpowered)
+    ];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play) {
+        await PowerCmd.Apply<DanceOfJoyPower>(
+            choiceContext, Owner.Creature, DynamicVars.Block.IntValue, Owner.Creature, this);
+    }
+
+    protected override void OnUpgrade() {
+        DynamicVars.Block.UpgradeValueBy(1);
+    }
+}

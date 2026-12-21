@@ -12,7 +12,7 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(14, ValueProp.Move),
+        [new DamageVar(15, ValueProp.Move),
         new DynamicVar("Chant", 10)];
 
     protected override async Task OnPlay(
@@ -28,8 +28,9 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
             return;
         var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies);
 
-        var attack = new AttackCommand(14m)
+        var attack = new AttackCommand(GetSnapshottedValue("Damage", 14m))
             .FromCard(this, null)
+            .Unpowered()
             .Targeting(target)
             .WithHitCount(1);
         await attack.Execute(choiceContext);

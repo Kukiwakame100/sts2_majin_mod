@@ -7,7 +7,8 @@
   "MAJIN-KARMA_POWER.smartDescription": "This creature loses HP equal to this power's amount at the end of its turn.",
   "MAJIN-MAGIC_POWER.title": "Magic",
   "MAJIN-MAGIC_POWER.description": "The next card to deal damage or gain Block adds this power's amount to the value.",
-  "MAJIN-MAGIC_POWER.smartDescription": "The next card to deal damage or gain Block adds this power's amount."
-
-
+  "MAJIN-MAGIC_POWER.smartDescription": "The next card to deal damage or gain Block adds this power's amount.",
+  "MAJIN-DANCE_OF_JOY_POWER.title": "Dance of Joy",
+  "MAJIN-DANCE_OF_JOY_POWER.description": "Whenever you play a Chant card, gain 5 Block.",
+  "MAJIN-DANCE_OF_JOY_POWER.smartDescription": "Whenever you play a Chant card, gain {Amount} × 5 Block."
 }

@@ -13,7 +13,7 @@ public class CombBarrage() : ChantCard(1, CardType.Attack,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Attack, ChantStep.Block];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [new DamageVar(6, ValueProp.Move),
+    [new DamageVar(7, ValueProp.Move),
         new DynamicVar("Chant", 9)];
 
     protected override async Task OnPlay(
@@ -29,8 +29,10 @@ public class CombBarrage() : ChantCard(1, CardType.Attack,
             return;
         for (int i = 0; i < 2; i++) {
             var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies);
-            var attack = new AttackCommand(DynamicVars.Damage.IntValue)
+            var attack = new AttackCommand(
+                GetSnapshottedValue("Damage", DynamicVars.Damage.BaseValue))
                 .FromCard(this, null)
+                .Unpowered()
                 .Targeting(target)
                 .WithHitCount(1);
             await attack.Execute(choiceContext);

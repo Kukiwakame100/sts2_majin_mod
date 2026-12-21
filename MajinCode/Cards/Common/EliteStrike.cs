@@ -21,7 +21,8 @@ public class EliteStrike() : MajinCard(1, CardType.Attack,
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature, DynamicVars["Magic"].IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature,
+            DynamicVars["Magic"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {

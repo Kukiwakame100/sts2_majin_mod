@@ -9,7 +9,7 @@ namespace Majin.MajinCode.Cards.Common;
 
 
 public class Preach() : MajinCard(1, CardType.Attack,
-    CardRarity.Common, TargetType.Self) {
+    CardRarity.Common, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(11, ValueProp.Move),
         new CardsVar(1)

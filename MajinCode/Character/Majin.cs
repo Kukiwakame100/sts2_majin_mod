@@ -1,9 +1,11 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
 using Majin.MajinCode.Extensions;
+using Majin.MajinCode.Relics;
 using Godot;
 using Majin.MajinCode.Cards.Basic;
 using Majin.MajinCode.Cards.Common;
+using Majin.MajinCode.Cards.Uncommon;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -35,7 +37,7 @@ public class Majin : PlaceholderCharacterModel {
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<HairBand>()
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<MajinCardPool>();

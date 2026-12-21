@@ -29,8 +29,10 @@ public class LightningSpeed() : ChantCard(0,
             return;
         var target = enemies.MinBy(enemy => enemy.CurrentHp);
 
-        var attack = new AttackCommand(DynamicVars.Damage.IntValue)
+        var attack = new AttackCommand(
+            GetSnapshottedValue("Damage", DynamicVars.Damage.BaseValue))
             .FromCard(this, null)
+            .Unpowered()
             .Targeting(target)
             .WithHitCount(1);
         await attack.Execute(choiceContext);

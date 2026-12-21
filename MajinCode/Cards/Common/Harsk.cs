@@ -12,10 +12,10 @@ namespace Majin.MajinCode.Cards.Common;
 public class Harsk() : ChantCard(1, CardType.Skill,
     CardRarity.Common, TargetType.None) {
     public override IReadOnlyList<ChantStep> ChantSequence =>
-        [ChantStep.Block, ChantStep.Attack, ChantStep.Block];
+        [ChantStep.Block, ChantStep.Attack];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [new BlockVar(13, ValueProp.Move),
-        new DynamicVar("Chant", 13)];
+        new DynamicVar("Chant", 6)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -24,10 +24,10 @@ public class Harsk() : ChantCard(1, CardType.Skill,
     }
 
     protected override async Task OnChant(PlayerChoiceContext choiceContext) {
-        await CommonActions.CardBlock(this, null);
+        await ApplySnapshottedBlock("Block");
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Block.UpgradeValueBy(2m);
     }
 }

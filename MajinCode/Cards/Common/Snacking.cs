@@ -10,9 +10,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 
 public class Snacking() : MajinCard(1, CardType.Attack,
-    CardRarity.Basic, TargetType.AnyEnemy) {
+    CardRarity.Common, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7, ValueProp.Move),
+        new DamageVar(9, ValueProp.Move),
         new DynamicVar("Regen", 2)
     ];
 
