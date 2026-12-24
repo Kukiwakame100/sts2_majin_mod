@@ -12,7 +12,7 @@ public class BraveMen() : MajinCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
     new DamageVar(9, ValueProp.Move),
-    new BlockVar(2, ValueProp.Move)];
+    new BlockVar(1, ValueProp.Move)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -23,6 +23,6 @@ public class BraveMen() : MajinCard(1, CardType.Attack,
 
     protected override void OnUpgrade() {
         DynamicVars.Damage.UpgradeValueBy(2m);
-        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars.Block.UpgradeValueBy(1m);
     }
 }

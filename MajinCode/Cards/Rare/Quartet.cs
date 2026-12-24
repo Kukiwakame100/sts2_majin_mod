@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Rare;
 
-public class Quartet() : MajinCard(1, CardType.Attack,
+public class Quartet() : MajinCard(2, CardType.Attack,
     CardRarity.Rare, TargetType.AnyEnemy) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(1, ValueProp.Move),
@@ -28,6 +28,6 @@ public class Quartet() : MajinCard(1, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        RemoveKeyword(CardKeyword.Exhaust);
+        EnergyCost.UpgradeBy(-1);
     }
 }

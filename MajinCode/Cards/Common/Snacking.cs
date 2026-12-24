@@ -16,7 +16,7 @@ public class Snacking() : MajinCard(1, CardType.Attack,
         [HoverTipFactory.FromPower<RegenPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9, ValueProp.Move),
+        new DamageVar(7, ValueProp.Move),
         new DynamicVar("Regen", 2)
     ];
 

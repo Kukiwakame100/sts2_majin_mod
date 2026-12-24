@@ -26,6 +26,6 @@ public class InTopForm() : MajinCard(1, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        RemoveKeyword(CardKeyword.Exhaust);        
     }
 }

@@ -13,7 +13,7 @@ public class Indegnasen() : ChantCard(2, CardType.Attack,
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(32, ValueProp.Move),
+        new DamageVar(27, ValueProp.Move),
         new DynamicVar("Chant", 42)
     ];
 

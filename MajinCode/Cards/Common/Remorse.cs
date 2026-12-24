@@ -12,6 +12,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class Remorse() : MajinCard(0, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
+    protected override bool ShouldGlowGoldInternal =>
+        KarmaPower.GetAmount(Owner.Creature) >= 1m;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 

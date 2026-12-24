@@ -1,6 +1,7 @@
 using BaseLib.Utils;
 using Majin.MajinCode.Cards;
 using Majin.MajinCode.Powers;
+using Majin.MajinCode;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -32,6 +33,7 @@ public class RichGas() : MajinCard(0, CardType.Skill,
         foreach (var enemy in enemies)
             await CommonActions.Apply<WeakPower>(
                 choiceContext, enemy, this, DynamicVars["Weak"].IntValue);
+        await CombatUi.RefreshIntentsAndHealthBars();
         await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
     }
 

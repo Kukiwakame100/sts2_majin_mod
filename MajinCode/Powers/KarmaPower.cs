@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using System.Collections.Generic;
+using Majin.MajinCode;
 
 namespace Majin.MajinCode.Powers;
 
@@ -16,13 +17,21 @@ public class KarmaPower : MajinPower {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public static Task Gain(PlayerChoiceContext choiceContext, Creature creature,
+    public static async Task Gain(PlayerChoiceContext choiceContext, Creature creature,
         decimal amount, CardModel? cardSource) {
         if (amount <= 0m)
-            return Task.CompletedTask;
+            return;
 
-        return PowerCmd.Apply<KarmaPower>(
+        var amountBefore = GetAmount(creature);
+        await PowerCmd.Apply<KarmaPower>(
             choiceContext, creature, amount, creature, cardSource);
+
+        if (GetAmount(creature) <= amountBefore)
+            return;
+
+        var collateralDamage = creature.GetPower<CollateralDamagePower>();
+        if (collateralDamage is not null)
+            await collateralDamage.OnKarmaGained(choiceContext);
     }
 
     public static decimal GetAmount(Creature creature) =>
@@ -39,11 +48,14 @@ public class KarmaPower : MajinPower {
             choiceContext, power, -amountToConsume, creature, cardSource, true);
     }
 
-    public override Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> creatures) {
-        if (!creatures.Contains(Owner) || Amount <= 0m)
-            return Task.CompletedTask;
+        if (!creatures.Contains(Owner) || Amount <= 0m ||
+            Owner.HasPower<DominationPower>())
+            return;
 
-        return CreatureCmd.Damage(choiceContext, Owner, Amount, ValueProp.Unblockable, Owner);
+        await CreatureCmd.Damage(
+            choiceContext, Owner, Amount, ValueProp.Unblockable, Owner);
+        CombatUi.RefreshHealthBars();
     }
 }

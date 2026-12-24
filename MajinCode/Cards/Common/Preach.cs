@@ -12,6 +12,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class Preach() : MajinCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
+    protected override bool ShouldGlowGoldInternal =>
+        ChantPile.HasChantingCard(Owner);
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 

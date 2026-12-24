@@ -11,6 +11,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class Sincerity() : MajinCard(0, CardType.Skill,
     CardRarity.Common, TargetType.None) {
+    protected override bool ShouldGlowGoldInternal =>
+        KarmaPower.GetAmount(Owner.Creature) >= 1m;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 
@@ -33,6 +36,6 @@ public class Sincerity() : MajinCard(0, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        RemoveKeyword(CardKeyword.Exhaust);
+        DynamicVars.Energy.UpgradeValueBy(1);
     }
 }

@@ -13,5 +13,33 @@
   "MAJIN-DEMONISATION.title": "Demonisation",
   "MAJIN-DEMONISATION.description": "Gain 8 [gold]Magic[/gold]. When a card spends [gold]Magic[/gold], spend up to 3 instead of all of it.",
   "MAJIN-IN_TOP_FORM.title": "In Top Form",
-  "MAJIN-IN_TOP_FORM.description": "The next Chant card you play triggers its Chant effect twice."
+  "MAJIN-IN_TOP_FORM.description": "The next Chant card you play triggers its Chant effect twice.",
+
+  "MAJIN-BY_THE_WAY.title": "By the Way",
+  "MAJIN-BY_THE_WAY.description": "The first time you play a Chant card each turn, gain 1 Energy.",
+
+  "MAJIN-DAMASCUS_ADVICE.title": "Damascus Advice",
+  "MAJIN-DAMASCUS_ADVICE.description": "Gain 9 Block.\nRetain 1 card in hand.",
+  "MAJIN-DAMASCUS_ADVICE.selection": "Choose a card to Retain",
+
+  "MAJIN-FALSE_EYE.title": "False Eye",
+  "MAJIN-FALSE_EYE.description": "Whenever you heal from [gold]Regen[/gold], deal damage equal to the healing amount to all enemies.",
+
+  "MAJIN-LAVISH_TREAT.title": "Lavish Treat",
+  "MAJIN-LAVISH_TREAT.description": "Gain 6 Magic.\nGain 2 Regen.",
+
+  "MAJIN-LITTLE_BODYGUARD.title": "Little Bodyguard",
+  "MAJIN-LITTLE_BODYGUARD.description": "At the start of your turn, add 1 Terry Nail to your hand.",
+
+  "MAJIN-OPENED.title": "Opened",
+  "MAJIN-OPENED.description": "Draw 2 cards.\nGain 1 Karma.",
+
+  "MAJIN-OUTBURST.title": "Outburst",
+  "MAJIN-OUTBURST.description": "Deal 9 damage.\nIf you have 2 or more Karma, attack twice.",
+
+  "MAJIN-SPREAD_OF_MEMES.title": "Spread of Memes",
+  "MAJIN-SPREAD_OF_MEMES.description": "Gain Magic equal to the number of cards in hand.",
+
+  "MAJIN-TELECOMMUNICATION.title": "Telecommunication",
+  "MAJIN-TELECOMMUNICATION.description": "Chant: ABB\nGain 10 Block.\nGain 2 Energy."
 }

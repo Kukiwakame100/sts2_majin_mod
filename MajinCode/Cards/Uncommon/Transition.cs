@@ -11,14 +11,17 @@ namespace Majin.MajinCode.Cards.Uncommon;
 
 public class Transition() : MajinCard(1, CardType.Skill,
     CardRarity.Uncommon, TargetType.None) {
+    protected override bool ShouldGlowGoldInternal =>
+        KarmaPower.GetAmount(Owner.Creature) >= DynamicVars["Karma"].IntValue;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(14, ValueProp.Move),
+        new BlockVar(11, ValueProp.Move),
         new DynamicVar("Karma", 2)
     ];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

@@ -12,6 +12,9 @@ namespace Majin.MajinCode.Cards.Common;
 public class TrollBlocking() : MajinCard(1,
     CardType.Skill, CardRarity.Common,
     TargetType.None) {
+    protected override bool ShouldGlowGoldInternal =>
+        ChantPile.HasChantingCard(Owner);
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 

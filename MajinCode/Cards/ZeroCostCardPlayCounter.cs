@@ -23,12 +23,15 @@ public static class ZeroCostCardPlayCounter {
             : 0;
     }
 
+    public static bool WasPlayedAtZeroCost(CardPlay play) =>
+        play.Resources.EnergyValue == 0m;
+
     internal static void Reset(ICombatState combatState) {
         CountsByCombat.Remove(combatState);
     }
 
     internal static void RecordCardPlay(ICombatState combatState, CardPlay play) {
-        if (play.Card.EnergyCost.GetResolved() != 0)
+        if (!WasPlayedAtZeroCost(play))
             return;
 
         var counts = CountsByCombat.GetValue(combatState, _ => new CombatCounts());

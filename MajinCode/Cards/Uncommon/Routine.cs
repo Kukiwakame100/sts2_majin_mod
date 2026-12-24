@@ -18,7 +18,7 @@ public class Routine() : MajinCard(1, CardType.Power,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(4, ValueProp.Unpowered)
+        new BlockVar(5, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(
@@ -29,6 +29,6 @@ public class Routine() : MajinCard(1, CardType.Power,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(2);
     }
 }

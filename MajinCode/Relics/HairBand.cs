@@ -16,6 +16,7 @@ public class HairBand : MajinRelic {
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new CardsVar(2),
         new EnergyVar(1),
     ];
     
@@ -32,7 +33,7 @@ public class HairBand : MajinRelic {
             return;
 
         _triggeredThisCombat = true;
-        await CardPileCmd.Draw(choiceContext, 1m, Owner, false);
-        await PlayerCmd.GainEnergy(1, play.Player);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner, false);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, play.Player);
     }
 }

@@ -13,12 +13,12 @@ namespace Majin.MajinCode.Cards.Common;
 public class Harsk() : ChantCard(1, CardType.Skill,
     CardRarity.Common, TargetType.None) {
     public override IReadOnlyList<ChantStep> ChantSequence =>
-        [ChantStep.Block, ChantStep.Attack];
+        [ChantStep.Block, ChantStep.Attack, ChantStep.Block];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(10, ValueProp.Move),
         new CardsVar(2),
-        new DynamicVar("Chant", 6)
+        new DynamicVar("Chant", 13)
     ];
 
     protected override async Task OnPlay(

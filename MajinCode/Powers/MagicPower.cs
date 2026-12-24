@@ -27,10 +27,13 @@ public class MagicPower : MajinPower {
         return Math.Max(0m, amount);
     }
 
-    public static decimal GetChantReservationAmount(Creature creature) {
+    public static decimal GetMaximumSpendAmount(Creature creature) {
         var amount = GetAvailableAmount(creature);
-        return creature.HasPower<DemonisationPower>() ? Math.Min(amount, 3m) : amount;
+        return creature.HasPower<DemonisationPower>() ? Math.Min(amount, 5m) : amount;
     }
+
+    public static decimal GetChantReservationAmount(Creature creature) =>
+        GetMaximumSpendAmount(creature);
 
     public static Task ConsumeChantReservation(PlayerChoiceContext choiceContext, ChantCard card) {
         if (!ChantTracker.TryGetReservedMagic(card, out var reservedAmount) || reservedAmount <= 0m)
@@ -65,9 +68,8 @@ public class MagicPower : MajinPower {
         if (!ReferenceEquals(_triggeredCardPlay, play))
             return;
 
-        var amountToConsume = Math.Min(_triggeredAmount, Amount);
-        if (Owner.HasPower<DemonisationPower>())
-            amountToConsume = Math.Min(amountToConsume, 3m);
+        var amountToConsume = Math.Min(
+            _triggeredAmount, GetMaximumSpendAmount(Owner));
 
         _triggeredCardPlay = null;
         _triggeredAmount = 0m;
@@ -82,7 +84,8 @@ public class MagicPower : MajinPower {
 
         if (cardSource is ChantCard chantCard &&
             ChantTracker.TryGetReservedMagic(chantCard, out var reservedMagic))
-            return reservedMagic;
+            return reservedMagic *
+                   (Owner.HasPower<MonopolyPower>() ? 2m : 1m);
 
         var availableAmount = Math.Max(0m, Amount);
         if (availableAmount <= 0m)

@@ -13,6 +13,9 @@ namespace Majin.MajinCode.Cards.Common;
 public class MiracleEvasion() : MajinCard(1,
     CardType.Skill, CardRarity.Common,
     TargetType.None) {
+    protected override bool ShouldGlowGoldInternal =>
+        KarmaPower.GetAmount(Owner.Creature) > 0m;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<KarmaPower>(),
         HoverTipFactory.FromPower<MagicPower>()

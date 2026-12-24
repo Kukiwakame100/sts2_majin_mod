@@ -43,12 +43,16 @@ public class BubbleHead() : MajinCard(1, CardType.Attack,
         if (IsCanonical || _damageBonusApplied)
             return;
 
-        var combatState = Owner.Creature.CombatState;
+        var owner = Owner;
+        if (owner is null)
+            return;
+
+        var combatState = CombatState;
         if (combatState is null)
             return;
 
         var zeroCostCardCount = ZeroCostCardPlayCounter.GetCount(
-            combatState, Owner);
+            combatState, owner);
         DynamicVars.Damage.PreviewValue +=
             DynamicVars["Offset"].BaseValue * zeroCostCardCount;
     }

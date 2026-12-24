@@ -18,7 +18,8 @@ public class DanceOfJoyPower() : MajinPower {
     public override PowerStackType StackType => PowerStackType.Counter;
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay play) {
-        if (play.Player.Creature != Owner || play.Card.EnergyCost.GetResolved() != 0)
+        if (play.Player.Creature != Owner ||
+            !ZeroCostCardPlayCounter.WasPlayedAtZeroCost(play))
             return Task.CompletedTask;
 
         return CreatureCmd.GainBlock(

@@ -14,6 +14,11 @@ public abstract class ChantCard : MajinCard {
         : base(cost, type, rarity, target) {
     }
 
+    protected override bool IsPlayable =>
+        base.IsPlayable &&
+        !ChantTracker.HasActiveChant(Owner.Creature) &&
+        !ChantPile.HasChantingCard(Owner);
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ChantEnums.Chant];
 
     public abstract IReadOnlyList<ChantStep> ChantSequence { get; }
@@ -31,7 +36,8 @@ public abstract class ChantCard : MajinCard {
     }
 
     internal async Task EnterChant(PlayerChoiceContext choiceContext) {
-        if (ChantTracker.HasActiveChant(Owner.Creature))
+        if (ChantTracker.HasActiveChant(Owner.Creature) ||
+            ChantPile.HasChantingCard(Owner))
             return;
 
         var reservedMagic = MagicPower.GetChantReservationAmount(Owner.Creature);
@@ -40,9 +46,17 @@ public abstract class ChantCard : MajinCard {
         await MagicPower.ConsumeChantReservation(choiceContext, this);
         await PowerCmd.Apply<Majin.MajinCode.Powers.ChantPower>(
             choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+        if (!Owner.Creature.HasPower<ParadichlorobenzenePower>())
+            await PowerCmd.Apply<ParadichlorobenzenePower>(
+                choiceContext, Owner.Creature, 1m, Owner.Creature, this);
         await CardPileCmd.Add(this, ChantPile.Chant,
             CardPilePosition.Bottom, this, false);
         ChantPile.RefreshCardText(this);
+        var guitarPerformancePower =
+            Owner.Creature.GetPower<GuitarPerformancePower>();
+        if (guitarPerformancePower is not null)
+            await guitarPerformancePower.OnChantPlayed(
+                choiceContext, Owner, this);
     }
 
     private Dictionary<string, decimal> CaptureValueSnapshot() {

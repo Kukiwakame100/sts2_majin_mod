@@ -16,7 +16,7 @@ public class Demonisation() : MajinCard(3, CardType.Power,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 8)
+        new DynamicVar("Magic", 10)
     ];
 
     protected override async Task OnPlay(

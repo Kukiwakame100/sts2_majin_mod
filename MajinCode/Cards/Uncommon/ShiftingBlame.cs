@@ -10,11 +10,14 @@ namespace Majin.MajinCode.Cards.Uncommon;
 public class ShiftingBlame() : MajinCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.AnyEnemy) {
+    protected override bool ShouldGlowGoldInternal =>
+        KarmaPower.GetAmount(Owner.Creature) > 0m;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    //public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -26,6 +29,6 @@ public class ShiftingBlame() : MajinCard(1,
     }
 
     protected override void OnUpgrade() {
-        AddKeyword(CardKeyword.Retain);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

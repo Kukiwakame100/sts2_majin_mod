@@ -6,7 +6,7 @@
   "MAJIN-DEFEND_MAJIN.description": "{Block:diff()}[gold]ブロック[/gold]を得る。",
 
   "MAJIN-DEMONIC_ROAR.title": "咆哮",
-  "MAJIN-DEMONIC_ROAR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nランダムな敵に{Damage:diff()}ダメージを与える。",
+  "MAJIN-DEMONIC_ROAR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nHPが最も低い敵に{Damage:diff()}ダメージを与える。",
 
   "MAJIN-TERRY_NAIL.title": "テリーストライク",
   "MAJIN-TERRY_NAIL.description": "{Damage:diff()}ダメージを与える。",
@@ -96,19 +96,161 @@
   "MAJIN-CHEERS.description": "[gold]再生[/gold]{Regen:diff()}を得る。\nカードを{Cards:diff()}枚引く。",
 
   "MAJIN-DEMONISATION.title": "魔神化",
-  "MAJIN-DEMONISATION.description": "[gold]魔力[/gold]{Magic:diff()}を得る。\nカードのプレイ時、すべての[gold]魔力[/gold]を失うのではなく、[gold]魔力[/gold]3を失うようになる。",
+  "MAJIN-DEMONISATION.description": "[gold]魔力[/gold]{Magic:diff()}を得る。\nカードのプレイ時、すべての[gold]魔力[/gold]を失うのではなく、[gold]魔力[/gold]5を失うようになる。",
 
   "MAJIN-INDEGNASEN.title": "インデグネイセン",
   "MAJIN-INDEGNASEN.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nHPが最も低い敵に{Damage:diff()}ダメージを与える。",
 
   "MAJIN-IN_TOP_FORM.title": "絶好調",
-  "MAJIN-IN_TOP_FORM.description": "次にプレイする[gold]詠唱[/gold]カードは、[gold]詠唱完了時[/gold]に効果を2回発動する。",
+  "MAJIN-IN_TOP_FORM.description": "次にプレイする[gold]詠唱[/gold]カードは、[gold]詠唱[/gold]完了時に効果を2回発動する。",
 
   "MAJIN-QUARTET.title": "四重奏",
   "MAJIN-QUARTET.description": "{Damage:diff()}ダメージを4回与える。\n{Block:diff()}[gold]ブロック[/gold]を4回得る。",
 
   "MAJIN-REHABILITATION.title": "リハビリテーション",
-  "MAJIN-REHABILITATION.description": "各ターン開始時、[gold]カルマ[/gold]{Karma:diff()}を消費し、[gold]再生[/gold]{Regen:diff()}を得る。"
+  "MAJIN-REHABILITATION.description": "各ターン開始時、[gold]カルマ[/gold]{Karma:diff()}を消費し、[gold]再生[/gold]{Regen:diff()}を得る。",
 
+  "MAJIN-BY_THE_WAY.title": "ところでよ",
+  "MAJIN-BY_THE_WAY.description": "各ターンで初めて[gold]詠唱[/gold]カードをプレイしたとき、{Energy:energyIcons()}を得る。",
+
+  "MAJIN-DAMASCUS_ADVICE.title": "ダマスカスの助言",
+  "MAJIN-DAMASCUS_ADVICE.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n手札のカード1枚が[gold]保留[/gold]を得る。",
+  "MAJIN-DAMASCUS_ADVICE.selection": "保留を付与するカードを選ぶ",
+
+  "MAJIN-FALSE_EYE.title": "偽りの眼",
+  "MAJIN-FALSE_EYE.description": "[gold]再生[/gold]によってHPを回復したとき、その回復量と同じダメージをすべての敵に与える。",
+
+  "MAJIN-LAVISH_TREAT.title": "大盤振る舞い",
+  "MAJIN-LAVISH_TREAT.description": "[gold]魔力[/gold]{Magic:diff()}を得る。\n[gold]再生[/gold]{Regen:diff()}を得る。",
+
+  "MAJIN-LITTLE_BODYGUARD.title": "小さな用心棒",
+  "MAJIN-LITTLE_BODYGUARD.description": "ターン開始時、[gold]テリーストライク[/gold]を1枚手札に加える。",
+
+  "MAJIN-OPENED.title": "開いちまった！",
+  "MAJIN-OPENED.description": "カードを{Cards:diff()}枚引く。\n[gold]カルマ[/gold]{Karma:diff()}を得る。",
+
+  "MAJIN-OUTBURST.title": "八つ当たり",
+  "MAJIN-OUTBURST.description": "{Damage:diff()}ダメージを与える。\n自身の[gold]カルマ[/gold]が2以上の場合、2回攻撃する。",
+
+  "MAJIN-SPREAD_OF_MEMES.title": "ミーム拡散",
+  "MAJIN-SPREAD_OF_MEMES.description": "手札のカード枚数に等しい[gold]魔力[/gold]を得る。",
+
+  "MAJIN-TELECOMMUNICATION.title": "交信",
+  "MAJIN-TELECOMMUNICATION.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\n{Block:diff()}[gold]ブロック[/gold]を得る。\n{Energy:energyIcons()}を得る。",
+
+  "MAJIN-SIX_COINS.title": "六つの金貨",
+  "MAJIN-SIX_COINS.description": "{Damage:diff()}ダメージを2回与える。\n[gold]詠唱[/gold]中の場合、{Gold:diff()}ゴールドを獲得する。",
+
+  "MAJIN-MASOCHISM.title": "マゾヒズム",
+  "MAJIN-MASOCHISM.description": "HPを失うたび、[gold]魔力[/gold]{Magic:diff()}を得る。",
+
+  "MAJIN-HUMAN_ERROR.title": "ヒューマンエラー",
+  "MAJIN-HUMAN_ERROR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に[gold]弱体[/gold]{Vulnerable:diff()}と[gold]カルマ[/gold]{Karma:diff()}を付与する。",
+
+  "MAJIN-DOMINATION.title": "支配",
+  "MAJIN-DOMINATION.description": "{Damage:diff()}ダメージを与える。\n[gold]カルマ[/gold]{Karma:diff()}を得る。\nこのターン、カルマによるHP損失を無効化する。",
+
+  "MAJIN-SCISSOR_MANTIS.title": "シザー・マンティス",
+  "MAJIN-SCISSOR_MANTIS.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に{Damage:diff()}ダメージを2回与える。",
+
+  "MAJIN-INEXHAUSTIBLE.title": "無尽蔵",
+  "MAJIN-INEXHAUSTIBLE.description": "0コストのカードを{Cards:diff()}枚プレイするたび、[gold]再生[/gold]1を得る。",
+
+  "MAJIN-OVERBEARING.title": "傍若無人",
+  "MAJIN-OVERBEARING.description": "{Damage:diff()}ダメージを与える。\n次にプレイする[gold]詠唱[/gold]カードのコストは0。",
+
+  "MAJIN-BREACH.title": "決壊",
+  "MAJIN-BREACH.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nHPが最も低い敵に{Damage:diff()}ダメージを与える。\n{Block:diff()}[gold]ブロック[/gold]を得る。",
+
+  "MAJIN-SUPREME_COMMANDER.title": "総大将",
+  "MAJIN-SUPREME_COMMANDER.description": "すべての敵に{Damage:diff()}ダメージを与える。\n[gold]詠唱[/gold]中の場合、このカードのダメージ値が永続的に{Amount:diff()}増加する。",
+
+  "MAJIN-ANTHEM.title": "讃美歌",
+  "MAJIN-ANTHEM.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nカードを{Cards:diff()}枚引き、それらをすべてアップグレードする。",
+
+  "MAJIN-FLUFFY.title": "すり寄る猫",
+  "MAJIN-FLUFFY.description": "[gold]テリーストライク[/gold]以外の0コストカードをプレイするたび、[gold]テリーストライク[/gold]を1枚手札に加える。",
+
+  "MAJIN-DIGITAL_TATTOO.title": "デジタルタトゥー",
+  "MAJIN-DIGITAL_TATTOO.description": "ターン開始時、[gold]カルマ[/gold]が2以上ある場合、{Energy:energyIcons()}を得てカードを{Cards:diff()}枚引く。",
+
+  "MAJIN-PANDORA_BOX.title": "パンドラの箱",
+  "MAJIN-PANDORA_BOX.description": "[gold]カルマ[/gold]が{Karma:diff()}以上の場合のみプレイできる。\nすべての敵は[gold]筋力[/gold]{Strength:diff()}を失う。",
+
+  "MAJIN-BECOME_FRIEND.title": "仲よくネ！",
+  "MAJIN-BECOME_FRIEND.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n自身とすべての敵に[gold]再生[/gold]{Regen:diff()}を付与する。",
+
+  "MAJIN-BRIEF_RESPITE.title": "束の間の一服",
+  "MAJIN-BRIEF_RESPITE.description": "{Block:diff()}[gold]ブロック[/gold]を2回得る。",
+
+  "MAJIN-CRIME_AND_PUNISH.title": "罪と罰",
+  "MAJIN-CRIME_AND_PUNISH.description": "{Damage:diff()}ダメージを与える。\n自身の[gold]カルマ[/gold]1につき、ダメージが{Offset:diff()}増加する。",
+
+  "MAJIN-RIGHT_THEN.title": "よっこらせ",
+  "MAJIN-RIGHT_THEN.description": "{Damage:diff()}ダメージを与える。\nこれで敵を倒したとき、{Block:diff()}[gold]ブロック[/gold]を得る。",
+
+  "MAJIN-STAYING_BED.title": "布団籠り",
+  "MAJIN-STAYING_BED.description": "[gold]魔力[/gold]{Magic:diff()}をX回得る。",
+
+  "MAJIN-YOU_ARE_THAT.title": "おめえ、あれだな",
+  "MAJIN-YOU_ARE_THAT.description": "{Damage:diff()}ダメージを与える。\n消費した[gold]魔力[/gold]をすべて回復する。",
+
+  "MAJIN-CONFESSIONAL.title": "懺悔の部屋",
+  "MAJIN-CONFESSIONAL.description": "自身の[gold]カルマ[/gold]1につき、{Damage:diff()}ダメージを与える。\n自身の[gold]カルマ[/gold]をすべて消費する。",
+
+  "MAJIN-GUITAR_PERFORMANCE.title": "弾き語り",
+  "MAJIN-GUITAR_PERFORMANCE.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n[gold]詠唱[/gold]カードをプレイするたび、このカードを捨て札から手札に戻す。",
+
+  "MAJIN-HIGH_TENSION.title": "ハイテンション",
+  "MAJIN-HIGH_TENSION.description": "各ターンで初めて[gold]詠唱[/gold]カードをプレイしたとき、手札にある[gold]詠唱[/gold]カードをすべて捨てて、その数に等しいカードを引く。",
+
+  "MAJIN-NICE_GUY.title": "ナイスガイ",
+  "MAJIN-NICE_GUY.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nカードを{Cards:diff()}枚引く。\n{Energy:energyIcons()}を得る。",
+
+  "MAJIN-COLLATERAL_DAMAGE.title": "とばっちり",
+  "MAJIN-COLLATERAL_DAMAGE.description": "[gold]カルマ[/gold]を得るたびに、ランダムな敵に{Damage:diff()}ダメージを与える。",
+
+  "MAJIN-DECLARATION_OF_WAR.title": "宣戦布告",
+  "MAJIN-DECLARATION_OF_WAR.description": "カードを{Cards:diff()}枚引く。\n自身とすべての敵に[gold]カルマ[/gold]{Karma:diff()}を付与する。",
+
+  "MAJIN-ORGANISATION_HAND.title": "組織の手",
+  "MAJIN-ORGANISATION_HAND.description": "{Damage:diff()}ダメージを与える。",
+
+  "MAJIN-ABSURD.title": "素っ頓狂",
+  "MAJIN-ABSURD.description": "カードを{Cards:diff()}枚引く。\nこのターン、手札のランダムなカード1枚のコストは0。",
+
+  "MAJIN-DOPPELGANGER.title": "ドッペルゲンガー",
+  "MAJIN-DOPPELGANGER.description": "{Block:diff()}ブロックを得る。\n手札のカード1枚をランダムな0コストカードに変化させる。",
+  "MAJIN-DOPPELGANGER.selection": "変化させるカードを選ぶ",
+
+  "MAJIN-DOWN_TO_EARTH.title": "泥臭く",
+  "MAJIN-DOWN_TO_EARTH.description": "ターン開始時、[gold]カルマ[/gold]{Karma:diff()}と{Block:diff()}[gold]ブロック[/gold]を得る。",
+
+  "MAJIN-GENTLEMAN_REFINEMENT.title": "紳士の嗜み",
+  "MAJIN-GENTLEMAN_REFINEMENT.description": "{Energy:energyIcons()}を得る。\n[gold]カルマ[/gold]{Karma:diff()}を得る。",
+
+  "MAJIN-LIFELINE.title": "生命線",
+  "MAJIN-LIFELINE.description": "{Damage:diff()}ダメージを与える。\n自身のHPが30%以下の場合、ダメージが2倍になる。",
+
+  "MAJIN-MONOPOLY.title": "独壇場",
+  "MAJIN-MONOPOLY.description": "詠唱カードに魔力の効果が2回適用されるようになる。",
+
+  "MAJIN-PARADICHLOROBENZENE.title": "パラジクロロベンゼン",
+  "MAJIN-PARADICHLOROBENZENE.description": "{Damage:diff()}ダメージを与える。\nこの戦闘中にプレイした詠唱カード1枚につき、コストが{Energy:energyIcons()}減少する。",
   
+  "MAJIN-BOY_HEART.title": "少年心",
+  "MAJIN-BOY_HEART.description": "詠唱中、アタックによって与えるダメージが{DamageIncrease:diff()}%増加する。",
+
+  "MAJIN-MORATORIUM.title": "モラトリアム",
+  "MAJIN-MORATORIUM.description": "[gold]再生[/gold]{Regen:diff()}を得る。\n自身の[gold]再生[/gold]をすべて消費し、その2倍に等しいHPを回復する。",
+
+  "MAJIN-PREMONITION.title": "虫の知らせ",
+  "MAJIN-PREMONITION.description": "捨て札にある詠唱カードを1枚手札に加える。",
+  "MAJIN-PREMONITION.selection": "手札に加える詠唱カードを選ぶ",
+
+  "MAJIN-SHANGRILA.title": "桃源郷",
+  "MAJIN-SHANGRILA.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n手札のカード1枚につき、[gold]ブロック[/gold]が{BlockPerCard:diff()}増加する。",
+
+  "MAJIN-SOLITARY_KITCHEN.title": "孤高の食卓",
+  "MAJIN-SOLITARY_KITCHEN.description": "{Damage:diff()}ダメージを与える。\n[gold]再生[/gold]{Regen:diff()}を得る。\n[gold]カルマ[/gold]{Karma:diff()}を得る。"
 }
