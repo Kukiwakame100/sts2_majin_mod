@@ -11,6 +11,8 @@ namespace Majin.MajinCode.Cards.Uncommon;
 
 public class CrimeAndPunish() : MajinCard(0, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy) {
+    private bool _damageBonusApplied;
+
     protected override bool ShouldGlowGoldInternal =>
         KarmaPower.GetAmount(Owner.Creature) > 0m;
 
@@ -19,8 +21,8 @@ public class CrimeAndPunish() : MajinCard(0, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(1, ValueProp.Move),
-        new DynamicVar("Offset", 2)
+        new DamageVar(2, ValueProp.Move),
+        new DynamicVar("Offset", 4)
     ];
 
     protected override async Task OnPlay(
@@ -28,20 +30,34 @@ public class CrimeAndPunish() : MajinCard(0, CardType.Attack,
         CardPlay play) {
         var bonusDamage =
             DynamicVars["Offset"].BaseValue * KarmaPower.GetAmount(Owner.Creature);
-        if (bonusDamage > 0m)
-            DynamicVars.Damage.UpgradeValueBy(bonusDamage);
 
+        _damageBonusApplied = true;
         try {
+            if (bonusDamage > 0m)
+                DynamicVars.Damage.UpgradeValueBy(bonusDamage);
+
             await CommonActions.CardAttack(this, play).Execute(choiceContext);
         }
         finally {
             if (bonusDamage > 0m)
                 DynamicVars.Damage.UpgradeValueBy(-bonusDamage);
+            _damageBonusApplied = false;
         }
     }
 
+    internal void ApplyDamageBonusPreview() {
+        if (IsCanonical || _damageBonusApplied)
+            return;
+
+        var owner = Owner;
+        if (owner is null || CombatState is null)
+            return;
+
+        DynamicVars.Damage.PreviewValue +=
+            DynamicVars["Offset"].BaseValue * KarmaPower.GetAmount(owner.Creature);
+    }
+
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(2);
         DynamicVars["Offset"].UpgradeValueBy(1);
     }
 }

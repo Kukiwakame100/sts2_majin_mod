@@ -16,7 +16,7 @@ public class DownToEarth() : MajinCard(1, CardType.Power,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Karma", 1),
-        new DynamicVar("Block", 6)
+        new DynamicVar("Block", 7)
     ];
 
     protected override async Task OnPlay(

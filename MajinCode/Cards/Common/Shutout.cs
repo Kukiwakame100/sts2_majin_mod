@@ -16,7 +16,7 @@ public class Shutout() : MajinCard(2, CardType.Skill,
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(16, ValueProp.Move),
+        new BlockVar(18, ValueProp.Move),
         new DynamicVar("Karma", 1)
     ];
 

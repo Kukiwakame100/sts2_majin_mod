@@ -18,7 +18,7 @@ public class Transition() : MajinCard(1, CardType.Skill,
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(11, ValueProp.Move),
+        new BlockVar(12, ValueProp.Move),
         new DynamicVar("Karma", 2)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];

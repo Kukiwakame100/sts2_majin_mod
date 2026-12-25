@@ -9,7 +9,6 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using System.Collections.Generic;
-using Majin.MajinCode;
 
 namespace Majin.MajinCode.Powers;
 
@@ -50,12 +49,13 @@ public class KarmaPower : MajinPower {
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> creatures) {
-        if (!creatures.Contains(Owner) || Amount <= 0m ||
-            Owner.HasPower<DominationPower>())
+        if (!creatures.Contains(Owner) || Amount <= 0m)
+            return;
+
+        if (await DominationPower.TryPreventKarmaLoss(choiceContext, Owner))
             return;
 
         await CreatureCmd.Damage(
             choiceContext, Owner, Amount, ValueProp.Unblockable, Owner);
-        CombatUi.RefreshHealthBars();
     }
 }

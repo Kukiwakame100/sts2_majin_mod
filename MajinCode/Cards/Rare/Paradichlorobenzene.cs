@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Rare;
 
-public class Paradichlorobenzene() : MajinCard(6,
+public class Paradichlorobenzene() : MajinCard(7,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
@@ -18,7 +18,8 @@ public class Paradichlorobenzene() : MajinCard(6,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(30, ValueProp.Move)
+        new DamageVar(30, ValueProp.Move),
+        new EnergyVar(2),
     ];
 
     protected override async Task OnPlay(
@@ -28,6 +29,7 @@ public class Paradichlorobenzene() : MajinCard(6,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(5);
+        EnergyCost.UpgradeBy(-1);
     }
 }
+

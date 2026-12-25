@@ -27,6 +27,7 @@ public class Harsk() : ChantCard(1, CardType.Skill,
         await EnterChant(choiceContext);
     }
 
+    
     protected override async Task OnChant(PlayerChoiceContext choiceContext) {
         await ApplySnapshottedBlock("Block");
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
@@ -34,5 +35,6 @@ public class Harsk() : ChantCard(1, CardType.Skill,
 
     protected override void OnUpgrade() {
         DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

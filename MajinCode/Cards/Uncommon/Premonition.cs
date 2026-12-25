@@ -11,6 +11,9 @@ namespace Majin.MajinCode.Cards.Uncommon;
 
 public class Premonition() : MajinCard(0, CardType.Skill,
     CardRarity.Uncommon, TargetType.None) {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
@@ -24,7 +27,7 @@ public class Premonition() : MajinCard(0, CardType.Skill,
             this,
             LocString.KeyPathToLocString("cards/MAJIN-PREMONITION.selection"),
             choiceContext,
-            PileType.Discard,
+            PileType.Draw,
             candidate => candidate is ChantCard);
 
         if (card is not null)

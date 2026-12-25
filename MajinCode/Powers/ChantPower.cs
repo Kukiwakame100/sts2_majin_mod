@@ -18,6 +18,8 @@ public class ChantPower : MajinPower {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.None;
 
+    protected override bool IsVisibleInternal => false;
+
     public override Task AfterBlockGained(Creature creature, decimal amount,
         ValueProp props, CardModel? cardSource) {
         if (amount <= 0 || creature != Owner || cardSource is null)

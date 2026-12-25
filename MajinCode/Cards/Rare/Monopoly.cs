@@ -11,7 +11,9 @@ namespace Majin.MajinCode.Cards.Rare;
 public class Monopoly() : MajinCard(2, CardType.Power,
     CardRarity.Rare, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<MonopolyPower>()
+        HoverTipFactory.FromPower<MonopolyPower>(),
+        HoverTipFactory.FromPower<MagicPower>(),
+        HoverTipFactory.FromKeyword(ChantEnums.Chant)
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
@@ -24,5 +26,6 @@ public class Monopoly() : MajinCard(2, CardType.Power,
     }
 
     protected override void OnUpgrade() {
+        EnergyCost.UpgradeBy(-1);
     }
 }

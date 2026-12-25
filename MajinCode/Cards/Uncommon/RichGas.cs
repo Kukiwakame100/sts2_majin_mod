@@ -33,7 +33,7 @@ public class RichGas() : MajinCard(0, CardType.Skill,
         foreach (var enemy in enemies)
             await CommonActions.Apply<WeakPower>(
                 choiceContext, enemy, this, DynamicVars["Weak"].IntValue);
-        await CombatUi.RefreshIntentsAndHealthBars();
+        await CombatUi.RefreshEnemyIntents(enemies);
         await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
     }
 

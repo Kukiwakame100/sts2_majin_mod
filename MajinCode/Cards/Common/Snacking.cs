@@ -16,18 +16,15 @@ public class Snacking() : MajinCard(1, CardType.Attack,
         [HoverTipFactory.FromPower<RegenPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7, ValueProp.Move),
-        new DynamicVar("Regen", 2)
+        new DamageVar(8, ValueProp.Move),
+        new DynamicVar("Regen", 1)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        if (PileType.Hand.GetPile(Owner).Cards.Count >= 5) {
-            await CommonActions.ApplySelf<RegenPower>(choiceContext, this, DynamicVars["Regen"].IntValue);
-        }
-
+        await CommonActions.ApplySelf<RegenPower>(choiceContext, this, DynamicVars["Regen"].IntValue);
     }
 
     protected override void OnUpgrade() {

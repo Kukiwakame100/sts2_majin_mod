@@ -7,25 +7,27 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace Majin.MajinCode.Cards.Rare;
+namespace Majin.MajinCode.Cards.Uncommon;
 
 public class HighTension() : MajinCard(1, CardType.Power,
-    CardRarity.Rare, TargetType.Self) {
+    CardRarity.Uncommon, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<HighTensionPower>(),
         HoverTipFactory.FromKeyword(ChantEnums.Chant)
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new CardsVar(1)
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await PowerCmd.Apply<HighTensionPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars.Cards.IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

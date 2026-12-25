@@ -36,6 +36,6 @@ public class StayingBed() : MajinCard(0, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars["Magic"].UpgradeValueBy(1);
+        DynamicVars["Magic"].UpgradeValueBy(3);
     }
 }

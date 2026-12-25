@@ -42,7 +42,7 @@ public class ParadichlorobenzenePower() : MajinPower {
         decimal energyCost,
         out decimal modifiedCost) {
         if (card.Owner.Creature == Owner && card is Paradichlorobenzene) {
-            modifiedCost = Math.Max(0m, energyCost - _chantCardsPlayed);
+            modifiedCost = Math.Max(0m, energyCost - _chantCardsPlayed * 2);
             return true;
         }
 

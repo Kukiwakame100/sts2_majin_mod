@@ -24,7 +24,7 @@ public class PandoraBox() : MajinCard(0, CardType.Skill,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Strength", 3),
-        new DynamicVar("Karma", 5)
+        new DynamicVar("Karma", 4)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [

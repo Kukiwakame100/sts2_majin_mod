@@ -17,7 +17,7 @@ public class BecomeFriend() : MajinCard(1, CardType.Skill,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(6, ValueProp.Move),
+        new BlockVar(7, ValueProp.Move),
         new PowerVar<RegenPower>("Regen", 2m)
     ];
 

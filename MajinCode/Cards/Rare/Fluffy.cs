@@ -1,4 +1,5 @@
 using Majin.MajinCode.Cards;
+using Majin.MajinCode.Cards.Common;
 using Majin.MajinCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,7 +13,8 @@ namespace Majin.MajinCode.Cards.Rare;
 public class Fluffy() : MajinCard(2, CardType.Power,
     CardRarity.Rare, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<FluffyPower>()
+        HoverTipFactory.FromPower<FluffyPower>(),
+        HoverTipFactory.FromCard<TerryNail>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];

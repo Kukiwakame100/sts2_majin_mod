@@ -8,6 +8,16 @@
   "MAJIN-DANCE_OF_JOY.title": "Dance of Joy",
   "MAJIN-DANCE_OF_JOY.description": "Whenever you play a Chant card, gain {Block:diff()} Block.",
 
+  "MAJIN-DOPPELGANGER.title": "Doppelganger",
+  "MAJIN-DOPPELGANGER.description": "At the start of your turn, draw 1 card and transform a card of your choice in your hand into a random 0-cost card.",
+  "MAJIN-DOPPELGANGER.selection": "Choose a card to transform",
+
+  "MAJIN-ORGANISATION_HAND.title": "Organisation Hand",
+  "MAJIN-ORGANISATION_HAND.description": "Deal {Damage:diff()} damage. Spend {Karma:diff()} [gold]Karma[/gold] to gain {Energy:energyIcons()}.",
+
+  "MAJIN-LIFELINE.title": "Lifeline",
+  "MAJIN-LIFELINE.description": "Deal {Damage:diff()} damage.\nIf your HP is at or below 50%, apply {Weak:diff()} [gold]Weak[/gold] and {Frail:diff()} [gold]Frail[/gold].",
+
   "MAJIN-RICH_GAS.title": "Rich Gas",
   "MAJIN-RICH_GAS.description": "Apply {Weak:diff()} [gold]Weak[/gold] to all enemies.",
   "MAJIN-DEMONISATION.title": "Demonisation",

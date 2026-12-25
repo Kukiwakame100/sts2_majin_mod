@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using BaseLib.Utils;
 using Godot;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -107,11 +108,13 @@ public static class ChantTracker {
             return Task.CompletedTask;
 
         entry.Progress++;
+        SfxCmd.Play("event:/sfx/ui/enchant_shimmer", 1f);
         Changed?.Invoke();
         if (entry.Progress == entry.Card.ChantSequence.Count) {
             Active[creature] = null;
             Pending[creature] = entry;
             Changed?.Invoke();
+            SfxCmd.Play("event:/sfx/buff", 1f);
         }
 
         return Task.CompletedTask;

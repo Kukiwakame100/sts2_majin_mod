@@ -7,13 +7,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Rare;
 
-public class Indegnasen() : ChantCard(2, CardType.Attack,
+public class Indegnasen() : ChantCard(3, CardType.Attack,
     CardRarity.Rare, TargetType.RandomEnemy) {
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(27, ValueProp.Move),
+        new DamageVar(42, ValueProp.Move),
         new DynamicVar("Chant", 42)
     ];
 
@@ -40,6 +40,6 @@ public class Indegnasen() : ChantCard(2, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(6m);
+        DynamicVars.Damage.UpgradeValueBy(10m);
     }
 }

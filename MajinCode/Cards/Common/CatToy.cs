@@ -3,6 +3,7 @@ using Majin.MajinCode.Cards;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 
@@ -11,6 +12,9 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class CatToy() : MajinCard(1, CardType.Skill,
     CardRarity.Common, TargetType.None) {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromCard<TerryNail>()];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Cards", 3)
     ];

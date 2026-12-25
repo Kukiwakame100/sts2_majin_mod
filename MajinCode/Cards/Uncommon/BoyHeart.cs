@@ -8,10 +8,11 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Majin.MajinCode.Cards.Uncommon;
 
-public class BoyHeart() : MajinCard(2, CardType.Power,
+public class BoyHeart() : MajinCard(1, CardType.Power,
     CardRarity.Uncommon, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<BoyHeartPower>()
+        HoverTipFactory.FromPower<BoyHeartPower>(),
+        HoverTipFactory.FromKeyword(ChantEnums.Chant)
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -28,6 +29,6 @@ public class BoyHeart() : MajinCard(2, CardType.Power,
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["DamageIncrease"].UpgradeValueBy(25);
     }
 }

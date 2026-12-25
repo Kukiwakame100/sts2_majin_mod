@@ -2,7 +2,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.ValueProps;
-using Majin.MajinCode;
 
 namespace Majin.MajinCode.Powers;
 
@@ -23,6 +22,5 @@ public class CollateralDamagePower() : MajinPower {
 
         await CreatureCmd.Damage(
             choiceContext, target, Amount, ValueProp.Unpowered, Owner);
-        CombatUi.RefreshHealthBars();
     }
 }

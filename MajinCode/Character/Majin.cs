@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Majin.MajinCode.Character;
 
@@ -21,7 +22,7 @@ public class Majin : PlaceholderCharacterModel {
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Masculine;
-    public override int StartingHp => 70;
+    public override int StartingHp => 80;
 
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeMajin>(),
@@ -62,4 +63,8 @@ public class Majin : PlaceholderCharacterModel {
     public override string CustomMapMarkerPath => "res://images/packed/map/icons/map_marker_ironclad.png";
     public override string CustomCharacterSelectBg =>
         $"{MainFile.ResPath}/scenes/screens/char_select/char_select_bg_majin.tscn";
+
+    public override NCreatureVisuals CreateCustomVisuals() =>
+        NodeFactory<NCreatureVisuals>.CreateFromResource(
+            $"{MainFile.ResPath}/images/creature_visuals/majin_combat.png");
 }

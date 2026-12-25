@@ -9,13 +9,12 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace Majin.MajinCode.Cards.Uncommon;
 
 public class DeclarationOfWar() : MajinCard(1,
-    CardType.Skill, CardRarity.Uncommon, TargetType.None) {
+    CardType.Skill, CardRarity.Rare, TargetType.None) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<KarmaPower>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(3),
         new DynamicVar("Karma", 2)
     ];
 
@@ -26,7 +25,11 @@ public class DeclarationOfWar() : MajinCard(1,
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+        var hand = PileType.Hand.GetPile(Owner);
+        var cardsToDraw = CardPile.MaxCardsInHand - hand.Cards.Count;
+        if (cardsToDraw > 0)
+            await CardPileCmd.Draw(choiceContext, cardsToDraw, Owner);
+
         var karma = DynamicVars["Karma"].IntValue;
         await KarmaPower.Gain(choiceContext, Owner.Creature, karma, this);
 
@@ -39,6 +42,6 @@ public class DeclarationOfWar() : MajinCard(1,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars["Karma"].UpgradeValueBy(1);
     }
 }

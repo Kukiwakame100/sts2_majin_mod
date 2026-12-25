@@ -1,3 +1,4 @@
+using Majin.MajinCode.Cards.Common;
 using Majin.MajinCode.Cards;
 using Majin.MajinCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -12,7 +13,8 @@ public class LittleBodyguard() : MajinCard(1,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<LittleBodyguardPower>()
+        HoverTipFactory.FromPower<LittleBodyguardPower>(),
+        HoverTipFactory.FromCard<TerryNail>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [

@@ -12,7 +12,7 @@ public class DemonicRoar() : ChantCard(1, CardType.Attack,
     public override IReadOnlyList<ChantStep> ChantSequence =>
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(16, ValueProp.Move),
+        [new DamageVar(17, ValueProp.Move),
         new DynamicVar("Chant", 10)];
 
     protected override async Task OnPlay(

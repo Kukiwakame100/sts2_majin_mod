@@ -17,7 +17,7 @@ public class EliteStrike() : MajinCard(1, CardType.Attack,
         [HoverTipFactory.FromPower<MagicPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(8, ValueProp.Move),
+        new DamageVar(7, ValueProp.Move),
         new DynamicVar("Magic", 3)
     ];
 

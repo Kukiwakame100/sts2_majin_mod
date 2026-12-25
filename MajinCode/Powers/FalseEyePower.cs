@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using Majin.MajinCode;
 
 namespace Majin.MajinCode.Powers;
 
@@ -37,6 +36,5 @@ public class FalseEyePower() : MajinPower {
         foreach (var enemy in enemies)
             await CreatureCmd.Damage(
                 choiceContext, enemy, healed * Amount, ValueProp.Unpowered, Owner);
-        CombatUi.RefreshHealthBars();
     }
 }

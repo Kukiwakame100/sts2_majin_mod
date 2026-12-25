@@ -43,6 +43,7 @@ public abstract class ChantCard : MajinCard {
         var reservedMagic = MagicPower.GetChantReservationAmount(Owner.Creature);
         var valueSnapshot = CaptureValueSnapshot();
         ChantTracker.Register(this, Owner, reservedMagic, valueSnapshot);
+        SfxCmd.Play("event:/sfx/ui/enchant_shimmer", 1f);
         await MagicPower.ConsumeChantReservation(choiceContext, this);
         await PowerCmd.Apply<Majin.MajinCode.Powers.ChantPower>(
             choiceContext, Owner.Creature, 1m, Owner.Creature, this);
