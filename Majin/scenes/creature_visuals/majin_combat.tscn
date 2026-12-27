@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://f1r818e325a6"]
+
+[ext_resource type="Texture2D" uid="uid://ckt0v8ivgxney" path="res://Majin/images/creature_visuals/majin_combat.png" id="1"]
+
+[node name="MajinCombatVisuals" type="Node2D"]
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(-2, -181)
+scale = Vector2(0.236627, 0.236627)
+texture = ExtResource("1")
