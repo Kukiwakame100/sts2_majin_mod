@@ -16,7 +16,6 @@ public class InTopForm() : MajinCard(1, CardType.Skill,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -26,6 +25,6 @@ public class InTopForm() : MajinCard(1, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        RemoveKeyword(CardKeyword.Exhaust);        
+        EnergyCost.UpgradeBy(-1);
     }
 }

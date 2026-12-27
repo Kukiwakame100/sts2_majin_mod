@@ -20,7 +20,7 @@ public class Confessional() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move)
+        new DamageVar(7, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(
@@ -31,7 +31,6 @@ public class Confessional() : MajinCard(1, CardType.Attack,
         if (hitCount > 0 && play.Target is not null) {
             var attack = new AttackCommand(DynamicVars.Damage.IntValue)
                 .FromCard(this, null)
-                .Unpowered()
                 .Targeting(play.Target)
                 .WithHitCount(hitCount);
             await attack.Execute(choiceContext);
@@ -41,6 +40,6 @@ public class Confessional() : MajinCard(1, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

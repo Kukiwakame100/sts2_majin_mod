@@ -31,6 +31,14 @@ public class KarmaPower : MajinPower {
         var collateralDamage = creature.GetPower<CollateralDamagePower>();
         if (collateralDamage is not null)
             await collateralDamage.OnKarmaGained(choiceContext);
+
+        var downToEarth = creature.GetPower<DownToEarthPower>();
+        if (downToEarth is not null)
+            await downToEarth.OnKarmaGained(choiceContext);
+
+        var lakshmi = creature.GetPower<LakshmiPower>();
+        if (lakshmi is not null)
+            await lakshmi.OnKarmaGained(choiceContext);
     }
 
     public static decimal GetAmount(Creature creature) =>

@@ -30,6 +30,5 @@ public class LittleBodyguard() : MajinCard(1,
     }
 
     protected override void OnUpgrade() {
-        AddKeyword(CardKeyword.Innate);
     }
 }

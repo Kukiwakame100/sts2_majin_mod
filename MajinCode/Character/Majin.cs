@@ -3,6 +3,7 @@ using BaseLib.Utils.NodeFactories;
 using Majin.MajinCode.Extensions;
 using Majin.MajinCode.Relics;
 using Godot;
+using Majin.MajinCode.Cards.Ancient;
 using Majin.MajinCode.Cards.Basic;
 using Majin.MajinCode.Cards.Common;
 using Majin.MajinCode.Cards.Uncommon;
@@ -11,7 +12,6 @@ using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Majin.MajinCode.Character;
 
@@ -63,8 +63,6 @@ public class Majin : PlaceholderCharacterModel {
     public override string CustomMapMarkerPath => "res://images/packed/map/icons/map_marker_ironclad.png";
     public override string CustomCharacterSelectBg =>
         $"{MainFile.ResPath}/scenes/screens/char_select/char_select_bg_majin.tscn";
-
-    public override NCreatureVisuals CreateCustomVisuals() =>
-        NodeFactory<NCreatureVisuals>.CreateFromResource(
-            $"{MainFile.ResPath}/images/creature_visuals/majin_combat.png");
+    public override string CustomVisualPath =>
+        $"{MainFile.ResPath}/scenes/creature_visuals/majin_combat.tscn";
 }

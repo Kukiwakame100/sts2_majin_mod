@@ -16,18 +16,18 @@ public class Inexhaustible() : MajinCard(1,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Cards", 5)
+        new DynamicVar("Cards", 6),
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await PowerCmd.Apply<InexhaustiblePower>(
-            choiceContext, Owner.Creature, DynamicVars["Cards"].IntValue,
+            choiceContext, Owner.Creature, 1,
             Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        DynamicVars["Cards"].UpgradeValueBy(-1);
+        EnergyCost.UpgradeBy(-1);
     }
 }

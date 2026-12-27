@@ -20,7 +20,7 @@ public class SolitaryKitchen() : MajinCard(1,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(17, ValueProp.Move),
+        new DamageVar(16, ValueProp.Move),
         new PowerVar<RegenPower>("Regen", 1m),
         new DynamicVar("Karma", 1)
     ];

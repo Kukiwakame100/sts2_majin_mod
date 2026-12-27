@@ -12,7 +12,7 @@ public class InexhaustiblePower() : MajinPower {
 
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
     public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -22,11 +22,13 @@ public class InexhaustiblePower() : MajinPower {
             return;
 
         _zeroCostCardPlays++;
-        if (_zeroCostCardPlays < Amount)
+        if (_zeroCostCardPlays < 6)
             return;
 
         _zeroCostCardPlays = 0;
         await PowerCmd.Apply<RegenPower>(
-            choiceContext, Owner, 1m, Owner, null);
+            choiceContext, Owner, Amount, Owner, null);
     }
+
+
 }

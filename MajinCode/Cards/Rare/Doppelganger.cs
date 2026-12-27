@@ -24,6 +24,5 @@ public class Doppelganger() : MajinCard(1, CardType.Power,
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
     }
 }

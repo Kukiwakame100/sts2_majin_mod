@@ -2,6 +2,19 @@
   "MAJIN-DEMONIC_ROAR.title": "Demonic Roar",
   "MAJIN-DEMONIC_ROAR.description": "Chant: [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img]\nDeal {Damage:diff()} damage to a random enemy.",
 
+  "MAJIN-SCREAM.title": "Scream",
+  "MAJIN-SCREAM.description": "Chant: [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/defend/intent_defend_00.tres[/img] [img width=24 height=24]res://images/atlases/intent_atlas.sprites/attack/intent_attack_2.tres[/img]\nDeal {Damage:diff()} damage to ALL enemies.",
+
+  "MAJIN-LAKSHMI.title": "Byodo-in Lakshmi",
+  "MAJIN-LAKSHMI.description": "Whenever you gain Karma, make a random card in your hand cost 0.",
+
+  "MAJIN-PREMONITION.title": "Premonition",
+  "MAJIN-PREMONITION.description": "Gain {Block:diff()} Block.\nIf you are Chanting, return 1 card from your discard pile to your hand.",
+  "MAJIN-PREMONITION.selection": "Choose cards to add to your hand",
+
+  "MAJIN-DOWN_TO_EARTH.title": "Down to Earth",
+  "MAJIN-DOWN_TO_EARTH.description": "Whenever you gain Karma, gain {Block:diff()} Block.",
+
   "MAJIN-BUBBLE_HEAD.title": "Bubble Head",
   "MAJIN-BUBBLE_HEAD.description": "Deal {Damage:diff()} damage.\nWhenever you play a 0-cost card, damage increases by {Offset:diff()}.",
 
@@ -9,11 +22,11 @@
   "MAJIN-DANCE_OF_JOY.description": "Whenever you play a Chant card, gain {Block:diff()} Block.",
 
   "MAJIN-DOPPELGANGER.title": "Doppelganger",
-  "MAJIN-DOPPELGANGER.description": "At the start of your turn, draw 1 card and transform a card of your choice in your hand into a random 0-cost card.",
+  "MAJIN-DOPPELGANGER.description": "At the start of your turn, draw 1 card and transform a card of your choice in your hand into a random 0-cost card.\nUpgraded: The generated card is also upgraded.",
   "MAJIN-DOPPELGANGER.selection": "Choose a card to transform",
 
   "MAJIN-ORGANISATION_HAND.title": "Organisation Hand",
-  "MAJIN-ORGANISATION_HAND.description": "Deal {Damage:diff()} damage. Spend {Karma:diff()} [gold]Karma[/gold] to gain {Energy:energyIcons()}.",
+  "MAJIN-ORGANISATION_HAND.description": "Deal {Damage:diff()} damage. If you are Chanting, gain {Energy:energyIcons()}.",
 
   "MAJIN-LIFELINE.title": "Lifeline",
   "MAJIN-LIFELINE.description": "Deal {Damage:diff()} damage.\nIf your HP is at or below 50%, apply {Weak:diff()} [gold]Weak[/gold] and {Frail:diff()} [gold]Frail[/gold].",

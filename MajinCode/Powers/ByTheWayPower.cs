@@ -12,7 +12,7 @@ public class ByTheWayPower() : MajinPower {
 
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
     public override Task AfterPlayerTurnStart(
         PlayerChoiceContext choiceContext,

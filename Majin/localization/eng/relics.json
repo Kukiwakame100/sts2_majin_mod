@@ -1,5 +1,9 @@
 {
   "MAJIN-HAIR_BAND.title": "Memory Hairband",
   "MAJIN-HAIR_BAND.description": "The first time you play a Chant card each combat, draw 2 cards.",
-  "MAJIN-HAIR_BAND.flavor": "A hairband filled with cherished memories."
+  "MAJIN-HAIR_BAND.flavor": "A hairband filled with cherished memories.",
+
+  "MAJIN-MOKOMOKO_HAIR_BAND.title": "Fluffy Hairband",
+  "MAJIN-MOKOMOKO_HAIR_BAND.description": "Up to 3 times each combat, when you play a Chant card, draw 3 cards and gain 2 Energy.",
+  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "A special fluffy hairband made just for Futon-chan."
 }

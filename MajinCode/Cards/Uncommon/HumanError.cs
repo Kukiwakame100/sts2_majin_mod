@@ -22,6 +22,7 @@ public class HumanError() : ChantCard(2, CardType.Skill,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Vulnerable", 2),
+        new DynamicVar("Weak", 2),
         new DynamicVar("Karma", 2),
         new DynamicVar("Chant", 26)
     ];
@@ -40,6 +41,8 @@ public class HumanError() : ChantCard(2, CardType.Skill,
         foreach (Creature enemy in enemies) {
             await CommonActions.Apply<VulnerablePower>(
                 choiceContext, enemy, this, DynamicVars["Vulnerable"].IntValue);
+            await CommonActions.Apply<WeakPower>(
+                choiceContext, enemy, this, DynamicVars["Weak"].IntValue);
             await KarmaPower.Gain(
                 choiceContext, enemy, DynamicVars["Karma"].IntValue, this);
         }
@@ -47,6 +50,7 @@ public class HumanError() : ChantCard(2, CardType.Skill,
 
     protected override void OnUpgrade() {
         DynamicVars["Vulnerable"].UpgradeValueBy(1);
+        DynamicVars["Weak"].UpgradeValueBy(1);
         DynamicVars["Karma"].UpgradeValueBy(1);
     }
 }

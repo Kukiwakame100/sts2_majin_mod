@@ -8,6 +8,12 @@
   "MAJIN-DEMONIC_ROAR.title": "咆哮",
   "MAJIN-DEMONIC_ROAR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nHPが最も低い敵に{Damage:diff()}ダメージを与える。",
 
+  "MAJIN-SCREAM.title": "叫喚",
+  "MAJIN-SCREAM.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に{Damage:diff()}ダメージを与える。",
+
+  "MAJIN-LAKSHMI.title": "平等院ラクシュミ",
+  "MAJIN-LAKSHMI.description": "[gold]カルマ[/gold]を得るたび、手札のランダムなカード1枚のコストをこのターンの間0にする。",
+
   "MAJIN-TERRY_NAIL.title": "テリーストライク",
   "MAJIN-TERRY_NAIL.description": "{Damage:diff()}ダメージを与える。",
   
@@ -87,7 +93,7 @@
   "MAJIN-ROUTINE.description": "[gold]詠唱[/gold]カードをプレイするたび、{Block:diff()}[gold]ブロック[/gold]を得る。",
 
   "MAJIN-SHIFTING_BLAME.title": "責任転嫁",
-  "MAJIN-SHIFTING_BLAME.description": "自身の[gold]カルマ[/gold]をすべて消費し、同じ数の[gold]カルマ[/gold]を敵に付与する。",
+  "MAJIN-SHIFTING_BLAME.description": "自身の[gold]カルマ[/gold]をすべて消費し、その2倍に等しい[gold]カルマ[/gold]を敵に付与する。",
 
   "MAJIN-TRANSITION.title": "遷移",
   "MAJIN-TRANSITION.description": "自身の[gold]カルマ[/gold]{Karma:diff()}を消費し、{Block:diff()}[gold]ブロック[/gold]を得る。",
@@ -124,7 +130,7 @@
   "MAJIN-LAVISH_TREAT.description": "[gold]魔力[/gold]{Magic:diff()}を得る。\n[gold]再生[/gold]{Regen:diff()}を得る。",
 
   "MAJIN-LITTLE_BODYGUARD.title": "小さな用心棒",
-  "MAJIN-LITTLE_BODYGUARD.description": "ターン開始時、[gold]テリーストライク[/gold]を1枚手札に加える。",
+  "MAJIN-LITTLE_BODYGUARD.description": "#ターン開始時、+アップグレード済みの+[gold]テリーストライク[/gold]を1枚手札に加える。",
 
   "MAJIN-OPENED.title": "開いちまった！",
   "MAJIN-OPENED.description": "カードを{Cards:diff()}枚引く。\n[gold]カルマ[/gold]{Karma:diff()}を得る。",
@@ -145,7 +151,7 @@
   "MAJIN-MASOCHISM.description": "HPを失うたび、[gold]魔力[/gold]{Magic:diff()}を得る。",
 
   "MAJIN-HUMAN_ERROR.title": "ヒューマンエラー",
-  "MAJIN-HUMAN_ERROR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に[gold]弱体[/gold]{Vulnerable:diff()}と[gold]カルマ[/gold]{Karma:diff()}を付与する。",
+  "MAJIN-HUMAN_ERROR.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に[gold]弱体[/gold]{Vulnerable:diff()}と[gold]脱力[/gold]{Weak:diff()}と[gold]カルマ[/gold]{Karma:diff()}を付与する。",
 
   "MAJIN-DOMINATION.title": "支配",
   "MAJIN-DOMINATION.description": "{Damage:diff()}ダメージを与える。\n[gold]カルマ[/gold]{Karma:diff()}を得る。\n[gold]カルマ[/gold]によるHP損失を{Buffer:diff()}回無効化する。",
@@ -163,13 +169,13 @@
   "MAJIN-BREACH.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nHPが最も低い敵に{Damage:diff()}ダメージを与える。\n{Block:diff()}[gold]ブロック[/gold]を得る。",
 
   "MAJIN-SUPREME_COMMANDER.title": "総大将",
-  "MAJIN-SUPREME_COMMANDER.description": "すべての敵に{Damage:diff()}ダメージを与える。\n[gold]詠唱[/gold]中の場合、このカードのダメージ値が永続的に{Amount:diff()}増加する。",
+  "MAJIN-SUPREME_COMMANDER.description": "[gold]魔力[/gold]{Magic:diff()}を得る。\n[gold]詠唱[/gold]中の場合、このカードの[gold]魔力[/gold]が永続的に{Amount:diff()}増加する。",
 
   "MAJIN-ANTHEM.title": "讃美歌",
   "MAJIN-ANTHEM.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nカードを{Cards:diff()}枚引き、それらをすべてアップグレードする。",
 
-  "MAJIN-FLUFFY.title": "すり寄る猫",
-  "MAJIN-FLUFFY.description": "[gold]テリーストライク[/gold]以外の0コストカードをプレイするたび、[gold]テリーストライク[/gold]を1枚手札に加える。",
+  "MAJIN-FLUFFY.title": "猫のすり寄り",
+  "MAJIN-FLUFFY.description": "#[gold]テリーストライク[/gold]以外の0コストカードをプレイするたび、+アップグレード済みの+[gold]テリーストライク[/gold]を1枚手札に加える。",
 
   "MAJIN-DIGITAL_TATTOO.title": "デジタルタトゥー",
   "MAJIN-DIGITAL_TATTOO.description": "ターン開始時、[gold]カルマ[/gold]が2以上ある場合、{Energy:energyIcons()}を得てカードを{Cards:diff()}枚引く。",
@@ -208,23 +214,23 @@
   "MAJIN-NICE_GUY.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nカードを{Cards:diff()}枚引く。\n{Energy:energyIcons()}を得る。",
 
   "MAJIN-COLLATERAL_DAMAGE.title": "とばっちり",
-  "MAJIN-COLLATERAL_DAMAGE.description": "[gold]カルマ[/gold]を得るたびに、ランダムな敵に{Damage:diff()}ダメージを与える。",
+  "MAJIN-COLLATERAL_DAMAGE.description": "[gold]カルマ[/gold]を得るたび、ランダムな敵に{Damage:diff()}ダメージを与える。",
 
   "MAJIN-DECLARATION_OF_WAR.title": "宣戦布告",
   "MAJIN-DECLARATION_OF_WAR.description": "手札がいっぱいになるまでカードを引く。\n自身とすべての敵に[gold]カルマ[/gold]{Karma:diff()}を付与する。",
 
   "MAJIN-ORGANISATION_HAND.title": "組織の手",
-  "MAJIN-ORGANISATION_HAND.description": "{Damage:diff()}ダメージを与える。[gold]カルマ[/gold]{Karma:diff()}を消費し、{Energy:energyIcons()}を得る。",
+  "MAJIN-ORGANISATION_HAND.description": "{Damage:diff()}ダメージを与える。\n[gold]詠唱[/gold]中の場合、{Energy:energyIcons()}を得る。",
 
   "MAJIN-ABSURD.title": "素っ頓狂",
-  "MAJIN-ABSURD.description": "カードを{Cards:diff()}枚引く。\nこのターン、手札のランダムなカード1枚のコストは0。",
+  "MAJIN-ABSURD.description": "カードを{Cards:diff()}枚引く。\nこのターン、手札のランダムなカード1枚のコストを0にする。",
 
   "MAJIN-DOPPELGANGER.title": "シンギュラリティ",
-  "MAJIN-DOPPELGANGER.description": "ターン開始時、カードを1枚引き、手札のカード1枚をランダムな0コストカードに変化させる。",
+  "MAJIN-DOPPELGANGER.description": "#ターン開始時、カードを1枚引き、手札のカード1枚をランダムな+アップグレード済みの+0コストカードに変化させる。",
   "MAJIN-DOPPELGANGER.selection": "変化させるカードを選ぶ",
 
   "MAJIN-DOWN_TO_EARTH.title": "泥臭く",
-  "MAJIN-DOWN_TO_EARTH.description": "ターン開始時、[gold]カルマ[/gold]{Karma:diff()}と{Block:diff()}[gold]ブロック[/gold]を得る。",
+  "MAJIN-DOWN_TO_EARTH.description": "[gold]カルマ[/gold]を得るたび、{Block:diff()}[gold]ブロック[/gold]を得る。",
 
   "MAJIN-GENTLEMAN_REFINEMENT.title": "紳士の嗜み",
   "MAJIN-GENTLEMAN_REFINEMENT.description": "{Energy:energyIcons()}を得る。\n[gold]カルマ[/gold]{Karma:diff()}を得る。",
@@ -233,7 +239,7 @@
   "MAJIN-LIFELINE.description": "{Damage:diff()}ダメージを与える。\n自身のHPが50%以下の場合、[gold]弱体[/gold]{Vulnerable:diff()}と[gold]脱力[/gold]{Weak:diff()}を与える。",
 
   "MAJIN-MONOPOLY.title": "独壇場",
-  "MAJIN-MONOPOLY.description": "[gold]詠唱[/gold]カードに[gold]魔力[/gold]の効果が2回適用されるようになる。",
+  "MAJIN-MONOPOLY.description": "[gold]詠唱[/gold]カードに[gold]魔力[/gold]の効果が追加で1回適用されるようになる。",
 
   "MAJIN-PARADICHLOROBENZENE.title": "パラジクロロベンゼン",
   "MAJIN-PARADICHLOROBENZENE.description": "{Damage:diff()}ダメージを与える。\nこの戦闘中にプレイした[gold]詠唱[/gold]カード1枚につき、コストが{Energy:energyIcons()}減少する。",
@@ -245,8 +251,8 @@
   "MAJIN-MORATORIUM.description": "[gold]再生[/gold]{Regen:diff()}を得る。\n自身の[gold]再生[/gold]をすべて消費し、その2倍に等しいHPを回復する。",
 
   "MAJIN-PREMONITION.title": "鳩の知らせ",
-  "MAJIN-PREMONITION.description": "山札にある[gold]詠唱[/gold]カードを1枚手札に加える。",
-  "MAJIN-PREMONITION.selection": "手札に加える詠唱カードを選ぶ",
+  "MAJIN-PREMONITION.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n[gold]詠唱[/gold]中の場合、捨て札からカードを1枚手札に加える。",
+  "MAJIN-PREMONITION.selection": "手札に加えるカードを選ぶ",
 
   "MAJIN-SHANGRILA.title": "桃源郷",
   "MAJIN-SHANGRILA.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n手札のカード1枚につき、[gold]ブロック[/gold]が{BlockPerCard:diff()}増加する。",

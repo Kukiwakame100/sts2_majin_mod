@@ -24,7 +24,7 @@ public class MiracleEvasion() : MajinCard(1,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(8, ValueProp.Move),
         new DynamicVar("Karma", 1),
-        new DynamicVar("Magic", 5)
+        new DynamicVar("Magic", 4)
     ];
 
     protected override async Task OnPlay(

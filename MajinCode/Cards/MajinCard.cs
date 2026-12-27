@@ -16,6 +16,8 @@ namespace Majin.MajinCode.Cards;
 [Pool(typeof(MajinCardPool))]
 public abstract class MajinCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target) {
+    public bool IsXCostCard => HasEnergyCostX;
+
     //Image size:
     //Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)
     //Full art: 606x852

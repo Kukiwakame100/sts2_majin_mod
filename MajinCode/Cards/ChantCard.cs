@@ -41,8 +41,9 @@ public abstract class ChantCard : MajinCard {
             return;
 
         var reservedMagic = MagicPower.GetChantReservationAmount(Owner.Creature);
-        var valueSnapshot = CaptureValueSnapshot();
+        var valueSnapshot = new Dictionary<string, decimal>();
         ChantTracker.Register(this, Owner, reservedMagic, valueSnapshot);
+        CaptureValueSnapshot(valueSnapshot);
         SfxCmd.Play("event:/sfx/ui/enchant_shimmer", 1f);
         await MagicPower.ConsumeChantReservation(choiceContext, this);
         await PowerCmd.Apply<Majin.MajinCode.Powers.ChantPower>(
@@ -60,11 +61,9 @@ public abstract class ChantCard : MajinCard {
                 choiceContext, Owner, this);
     }
 
-    private Dictionary<string, decimal> CaptureValueSnapshot() {
-        var snapshot = new Dictionary<string, decimal>();
+    private void CaptureValueSnapshot(IDictionary<string, decimal> snapshot) {
         CaptureValue("Damage", snapshot);
         CaptureValue("Block", snapshot);
-        return snapshot;
     }
 
     private void CaptureValue(string variableName, IDictionary<string, decimal> snapshot) {

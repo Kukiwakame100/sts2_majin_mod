@@ -16,19 +16,22 @@ public class ShiftingBlame() : MajinCard(1,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DynamicVar("Karma", 1)
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         if (play.Target == null) return;
+        //await KarmaPower.Gain(choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
         var karma = KarmaPower.GetAmount(Owner.Creature);
         await KarmaPower.Consume(choiceContext, Owner.Creature, karma, this);
-        await KarmaPower.Gain(choiceContext, play.Target, karma, this);
+        await KarmaPower.Gain(choiceContext, play.Target, karma * 2, this);
     }
 
     protected override void OnUpgrade() {
-        RemoveKeyword(CardKeyword.Exhaust);
+        //DynamicVars["Karma"].UpgradeValueBy(1);
+        EnergyCost.UpgradeBy(-1);
     }
 }

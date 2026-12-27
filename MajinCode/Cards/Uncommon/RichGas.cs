@@ -18,10 +18,9 @@ public class RichGas() : MajinCard(0, CardType.Skill,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Weak", 2),
+        new DynamicVar("Weak", 1),
         new DynamicVar("Karma", 1)
     ];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -38,6 +37,6 @@ public class RichGas() : MajinCard(0, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        RemoveKeyword(CardKeyword.Exhaust);
+        DynamicVars["Weak"].UpgradeValueBy(1);
     }
 }

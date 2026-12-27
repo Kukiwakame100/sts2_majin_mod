@@ -1,5 +1,9 @@
 {
   "MAJIN-HAIR_BAND.title": "思い出のヘアバンド",
   "MAJIN-HAIR_BAND.description": "各戦闘で初めて[gold]詠唱[/gold]カードをプレイしたとき、カードを[blue]{Cards}[/blue]枚引き、{Energy:energyIcons()}を得る。",
-  "MAJIN-HAIR_BAND.flavor": "布団ちゃんの思い出が詰まった、世界に一つだけのヘアバンド。"
+  "MAJIN-HAIR_BAND.flavor": "布団ちゃんの思い出が詰まった、世界に一つだけのヘアバンド。",
+
+  "MAJIN-MOKOMOKO_HAIR_BAND.title": "もこもこのヘアバンド",
+  "MAJIN-MOKOMOKO_HAIR_BAND.description": "戦闘中3回まで、[gold]詠唱[/gold]カードをプレイしたとき、カードを[blue]{Cards}[/blue]枚引き、{Energy:energyIcons()}を得る。",
+  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "布団ちゃんのための、もこもこした特別なヘアバンド。"
 }

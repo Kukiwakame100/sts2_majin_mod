@@ -24,8 +24,8 @@ public class RehabilitationPower() : MajinPower {
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player) {
         if (player.Creature != Owner || Amount <= 0m)
             return;
-        if (KarmaPower.GetAmount(Owner) > 0) {
-            await KarmaPower.Consume(choiceContext, Owner, 1, null);
+        if (KarmaPower.GetAmount(Owner) >= Amount) {
+            await KarmaPower.Consume(choiceContext, Owner, Amount, null);
             await PowerCmd.Apply<RegenPower>(
                 choiceContext, Owner, Amount, Owner, null);
         }

@@ -19,7 +19,7 @@ public class Preach() : MajinCard(1, CardType.Attack,
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(11, ValueProp.Move),
+        new DamageVar(10, ValueProp.Move),
         new CardsVar(1)
     ];
 

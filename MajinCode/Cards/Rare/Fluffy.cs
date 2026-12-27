@@ -17,16 +17,18 @@ public class Fluffy() : MajinCard(2, CardType.Power,
         HoverTipFactory.FromCard<TerryNail>()
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DynamicVar("Cards", 1),
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await PowerCmd.Apply<FluffyPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars["Cards"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        
     }
 }

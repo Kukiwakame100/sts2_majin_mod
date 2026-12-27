@@ -14,10 +14,10 @@ namespace Majin.MajinCode.Cards;
 
 public sealed class ChantEntry {
     public ChantEntry(ChantCard card, decimal reservedMagic,
-        IReadOnlyDictionary<string, decimal> valueSnapshot) {
+        Dictionary<string, decimal> valueSnapshot) {
         Card = card;
         ReservedMagic = reservedMagic;
-        ValueSnapshot = new Dictionary<string, decimal>(valueSnapshot);
+        ValueSnapshot = valueSnapshot;
         Progress = 0;
         ActivationCount = 1;
     }
@@ -83,7 +83,7 @@ public static class ChantTracker {
     }
 
     public static void Register(ChantCard card, Player player, decimal reservedMagic,
-        IReadOnlyDictionary<string, decimal> valueSnapshot) {
+        Dictionary<string, decimal> valueSnapshot) {
         var creature = player.Creature;
         if (Active[creature] is not null)
             return;

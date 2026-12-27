@@ -18,7 +18,7 @@ public class Overbearing() : MajinCard(2, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(14, ValueProp.Move)
+        new DamageVar(15, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(
@@ -30,6 +30,6 @@ public class Overbearing() : MajinCard(2, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(6);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

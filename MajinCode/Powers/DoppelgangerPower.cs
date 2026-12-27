@@ -9,18 +9,21 @@ using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
 namespace Majin.MajinCode.Powers;
 
 public class DoppelgangerPower() : MajinPower {
     private CardModel? _cardSource;
+    private bool _isUpgraded;
 
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource) {
         _cardSource = cardSource;
+        _isUpgraded = cardSource?.CurrentUpgradeLevel > 0;
         return Task.CompletedTask;
     }
 
@@ -30,7 +33,7 @@ public class DoppelgangerPower() : MajinPower {
         if (player.Creature != Owner)
             return;
 
-        await CardPileCmd.Draw(choiceContext, 1, player);
+        await CardPileCmd.Draw(choiceContext, Amount, player);
 
         var combatState = Owner.CombatState;
         if (combatState is null)
@@ -51,11 +54,28 @@ public class DoppelgangerPower() : MajinPower {
             return;
 
         var zeroCostCards = ModelDb.AllCards.Where(card =>
-            card is MajinCard &&
+            card is MajinCard majinCard &&
             card.EnergyCost.Canonical == 0 &&
+            !majinCard.IsXCostCard && 
             card.Type is not CardType.Status and not CardType.Curse);
         var replacement = CardFactory.GetForCombat(
             player, zeroCostCards, 1, combatState.RunState.Rng.CombatTargets).Single();
-        await CardCmd.Transform(original, replacement);
+
+        if (_isUpgraded && replacement.IsUpgradable)
+            CardCmd.Upgrade(replacement, CardPreviewStyle.HorizontalLayout);
+
+        replacement.InvokeEnergyCostChanged();
+        var result = await CardCmd.Transform(
+            original,
+            replacement,
+            CardPreviewStyle.None);
+        CardModel transformedCard = result.Value.cardAdded;
+        await CardPileCmd.Add(
+            transformedCard,
+            PileType.Hand,
+            CardPilePosition.Bottom,
+            null,
+            false
+        );
     }
 }

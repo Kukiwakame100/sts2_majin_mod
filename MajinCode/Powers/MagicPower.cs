@@ -83,9 +83,11 @@ public class MagicPower : MajinPower {
             return 0m;
 
         if (cardSource is ChantCard chantCard &&
-            ChantTracker.TryGetReservedMagic(chantCard, out var reservedMagic))
-            return reservedMagic *
-                   (Owner.HasPower<MonopolyPower>() ? 2m : 1m);
+            ChantTracker.TryGetReservedMagic(chantCard, out var reservedMagic)) {
+            var monopolyMultiplier =
+                1m + (Owner.GetPower<MonopolyPower>()?.Amount ?? 0m);
+            return reservedMagic * monopolyMultiplier;
+        }
 
         var availableAmount = Math.Max(0m, Amount);
         if (availableAmount <= 0m)

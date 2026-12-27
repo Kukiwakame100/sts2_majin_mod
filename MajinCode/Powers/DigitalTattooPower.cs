@@ -19,7 +19,7 @@ public class DigitalTattooPower() : MajinPower {
             return;
 
         var amount = (int)Amount;
-        await PlayerCmd.GainEnergy(amount, player);
+        await PlayerCmd.GainEnergy(1, player);
         await CardPileCmd.Draw(choiceContext, amount, player);
     }
 }

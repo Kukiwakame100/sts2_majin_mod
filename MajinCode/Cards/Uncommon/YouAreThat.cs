@@ -17,7 +17,7 @@ public class YouAreThat() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(8, ValueProp.Move)
+        new DamageVar(9, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(

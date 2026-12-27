@@ -22,7 +22,7 @@ public class CrimeAndPunish() : MajinCard(0, CardType.Attack,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(2, ValueProp.Move),
-        new DynamicVar("Offset", 4)
+        new DynamicVar("Offset", 3)
     ];
 
     protected override async Task OnPlay(
