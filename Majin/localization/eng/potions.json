@@ -1,0 +1,10 @@
+{
+  "MAJIN-MAGIC_POTION.title": "Magic Potion",
+  "MAJIN-MAGIC_POTION.description": "Gain [gold]Magic[/gold] {Magic:diff()}.",
+
+  "MAJIN-MATATABI_ESSENCE.title": "Catnip Essence",
+  "MAJIN-MATATABI_ESSENCE.description": "Add {Cards:diff()} upgraded [gold]Terry Strike[/gold] cards to your hand.",
+
+  "MAJIN-DOMINATION_SOUP.title": "Domination Soup",
+  "MAJIN-DOMINATION_SOUP.description": "Draw {Cards:diff()} cards and gain {Energy:energyIcons()}. Gain [gold]Karma[/gold] {Karma:diff()}."
+}

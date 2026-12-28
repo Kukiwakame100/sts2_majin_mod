@@ -1,0 +1,10 @@
+{
+  "MAJIN-MAGIC_POTION.title": "魔力ポーション",
+  "MAJIN-MAGIC_POTION.description": "[gold]魔力[/gold]{Magic:diff()}を得る。",
+
+  "MAJIN-MATATABI_ESSENCE.title": "マタタビエキス",
+  "MAJIN-MATATABI_ESSENCE.description": "アップグレードした[gold]テリーストライク[/gold]を{Cards:diff()}枚手札に加える。",
+
+  "MAJIN-DOMINATION_SOUP.title": "支配スープ",
+  "MAJIN-DOMINATION_SOUP.description": "カードを{Cards:diff()}枚引き、{Energy:energyIcons()}を得る。\n[gold]カルマ[/gold]{Karma:diff()}を得る。"
+}
