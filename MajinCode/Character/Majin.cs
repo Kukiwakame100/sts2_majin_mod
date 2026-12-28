@@ -11,7 +11,6 @@ using Majin.MajinCode.Cards.Uncommon;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace Majin.MajinCode.Character;
 

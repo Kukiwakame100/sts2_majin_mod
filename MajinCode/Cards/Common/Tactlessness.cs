@@ -19,7 +19,7 @@ public class Tactlessness() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10, ValueProp.Move),
+        new DamageVar(6, ValueProp.Move),
         new DynamicVar("Vulnerable", 2),
         new DynamicVar("Karma", 1)
     ];
