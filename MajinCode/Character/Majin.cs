@@ -6,12 +6,12 @@ using Godot;
 using Majin.MajinCode.Cards.Ancient;
 using Majin.MajinCode.Cards.Basic;
 using Majin.MajinCode.Cards.Common;
+using Majin.MajinCode.Cards.Rare;
 using Majin.MajinCode.Cards.Uncommon;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
-using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace Majin.MajinCode.Character;
 
@@ -38,7 +38,7 @@ public class Majin : PlaceholderCharacterModel {
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [
-        ModelDb.Relic<HairBand>()
+        ModelDb.Relic<HairBand>(),
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<MajinCardPool>();

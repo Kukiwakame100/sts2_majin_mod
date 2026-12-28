@@ -9,15 +9,18 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using Majin.MajinCode.Powers;
 
 namespace Majin.MajinCode.Cards;
 
 public sealed class ChantEntry {
     public ChantEntry(ChantCard card, decimal reservedMagic,
-        Dictionary<string, decimal> valueSnapshot) {
+        Dictionary<string, decimal> valueSnapshot,
+        IReadOnlyList<ChantStep> sequence) {
         Card = card;
         ReservedMagic = reservedMagic;
         ValueSnapshot = valueSnapshot;
+        Sequence = sequence;
         Progress = 0;
         ActivationCount = 1;
     }
@@ -25,6 +28,7 @@ public sealed class ChantEntry {
     public ChantCard Card { get; }
     public decimal ReservedMagic { get; }
     public IReadOnlyDictionary<string, decimal> ValueSnapshot { get; }
+    public IReadOnlyList<ChantStep> Sequence { get; set; }
     public int Progress { get; set; }
     public int ActivationCount { get; set; }
 }
@@ -42,18 +46,30 @@ public static class ChantTracker {
     public static event Action? Changed;
 
     public static IReadOnlyList<ChantStep> DisplayedSequence(Creature creature) =>
-        Active[creature]?.Card.ChantSequence ?? EmptySequence;
+        Active[creature]?.Sequence ?? EmptySequence;
 
     public static int DisplayedProgress(Creature creature) =>
         Active[creature]?.Progress ?? 0;
     public static bool HasActiveChant(Creature creature) => Active[creature] is not null;
 
-    public static bool DoubleActiveChant(Creature creature, ChantCard card) {
+    public static decimal GetIconValue(ChantCard card) {
+        var entry = FindEntry(card);
+        var sequence = entry?.Sequence ?? card.ChantSequence;
+        if (entry is null && card.Pile is not null)
+            sequence = BuildEffectiveSequence(card, card.Owner.Creature);
+
+        decimal value = 1m;
+        foreach (var step in sequence)
+            value = value * 2m + (step == ChantStep.Block ? 1m : 0m);
+        return value;
+    }
+
+    public static bool AddActiveChantActivation(Creature creature, ChantCard card) {
         var entry = Active[creature];
         if (entry is null || entry.Card != card)
             return false;
 
-        entry.ActivationCount = 2;
+        entry.ActivationCount++;
         return true;
     }
 
@@ -88,10 +104,32 @@ public static class ChantTracker {
         if (Active[creature] is not null)
             return;
 
-        var entry = new ChantEntry(card, reservedMagic, valueSnapshot);
+        var sequence = BuildEffectiveSequence(card, creature);
+        var entry = new ChantEntry(card, reservedMagic, valueSnapshot, sequence);
         Active[creature] = entry;
         EntriesByCard[card] = entry;
         Changed?.Invoke();
+    }
+
+    public static void ApplyBoyHeartEffect(Creature creature) {
+        UpdateActiveSequence(creature);
+    }
+
+    public static void ApplyMonopolyEffect(Creature creature) {
+        UpdateActiveSequence(creature);
+    }
+
+    private static void UpdateActiveSequence(Creature creature) {
+        var entry = Active[creature];
+        if (entry is null)
+            return;
+
+        entry.Sequence = BuildEffectiveSequence(entry.Card, creature);
+        ChantPile.RefreshCardText(entry.Card);
+        Changed?.Invoke();
+        if (entry.Progress >= entry.Sequence.Count) {
+            CompleteActiveChant(creature, entry);
+        }
     }
 
     public static Task Progress(ChantStep step, Creature creature) {
@@ -100,21 +138,18 @@ public static class ChantTracker {
         if (entry is null)
             return Task.CompletedTask;
 
-        if (entry.Progress >= entry.Card.ChantSequence.Count)
+        if (entry.Progress >= entry.Sequence.Count)
             return Task.CompletedTask;
 
-        var expectedStep = entry.Card.ChantSequence[entry.Progress];
+        var expectedStep = entry.Sequence[entry.Progress];
         if (expectedStep != step)
             return Task.CompletedTask;
 
         entry.Progress++;
         SfxCmd.Play("event:/sfx/ui/enchant_shimmer", 1f);
         Changed?.Invoke();
-        if (entry.Progress == entry.Card.ChantSequence.Count) {
-            Active[creature] = null;
-            Pending[creature] = entry;
-            Changed?.Invoke();
-            SfxCmd.Play("event:/sfx/buff", 1f);
+        if (entry.Progress == entry.Sequence.Count) {
+            CompleteActiveChant(creature, entry);
         }
 
         return Task.CompletedTask;
@@ -136,10 +171,14 @@ public static class ChantTracker {
             }
 
             await entry.Card.ActivateChant(choiceContext, entry.ActivationCount);
+            if (creature.HasPower<MonopolyPower>())
+                await CardCmd.AutoPlay(choiceContext, entry.Card, null, default);
         }
         finally {
             Executing[creature] = null;
-            EntriesByCard.Remove(entry.Card);
+            if (EntriesByCard.TryGetValue(entry.Card, out var currentEntry) &&
+                ReferenceEquals(currentEntry, entry))
+                EntriesByCard.Remove(entry.Card);
             Changed?.Invoke();
         }
     }
@@ -155,4 +194,44 @@ public static class ChantTracker {
     private static ChantEntry? FindEntry(ChantCard card) =>
         EntriesByCard.TryGetValue(card, out var entry) ? entry : null;
 
+    private static IReadOnlyList<ChantStep> BuildEffectiveSequence(
+        ChantCard card,
+        Creature creature) {
+        IReadOnlyList<ChantStep> sequence = card.ChantSequence;
+        if (creature.HasPower<MonopolyPower>())
+            sequence = AppendMonopolyCommands(sequence);
+        var boyHeartStacks = creature.GetPower<BoyHeartPower>()?.Amount ?? 0m;
+        for (var i = 0m; i < boyHeartStacks && sequence.Count >= 3; i++)
+            sequence = RemoveFinalCommand(sequence);
+
+        return sequence;
+    }
+
+    private static IReadOnlyList<ChantStep> RemoveFinalCommand(
+        IReadOnlyList<ChantStep> sequence) {
+        if (sequence.Count < 3)
+            return sequence;
+
+        var shortened = new ChantStep[sequence.Count - 1];
+        for (var i = 0; i < shortened.Length; i++)
+            shortened[i] = sequence[i];
+        return shortened;
+    }
+
+    private static IReadOnlyList<ChantStep> AppendMonopolyCommands(
+        IReadOnlyList<ChantStep> sequence) {
+        var extended = new ChantStep[sequence.Count + 2];
+        for (var i = 0; i < sequence.Count; i++)
+            extended[i] = sequence[i];
+        extended[^2] = ChantStep.Attack;
+        extended[^1] = ChantStep.Block;
+        return extended;
+    }
+
+    private static void CompleteActiveChant(Creature creature, ChantEntry entry) {
+        Active[creature] = null;
+        Pending[creature] = entry;
+        Changed?.Invoke();
+        SfxCmd.Play("event:/sfx/buff", 1f);
+    }
 }

@@ -18,7 +18,7 @@ public class SixCoins() : MajinCard(1, CardType.Attack,
         ChantTracker.HasActiveChant(Owner.Creature);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move),
+        new DamageVar(10, ValueProp.Move),
         new DynamicVar("Gold", 6)
     ];
 
@@ -26,13 +26,12 @@ public class SixCoins() : MajinCard(1, CardType.Attack,
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         var wasChanting = ChantTracker.HasActiveChant(Owner.Creature);
-        for (var hit = 0; hit < 2; hit++)
-            await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play).Execute(choiceContext);
         if (wasChanting)
             await PlayerCmd.GainGold(DynamicVars["Gold"].BaseValue, Owner, false);
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

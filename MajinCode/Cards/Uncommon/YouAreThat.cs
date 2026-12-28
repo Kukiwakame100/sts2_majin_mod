@@ -17,14 +17,16 @@ public class YouAreThat() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9, ValueProp.Move)
+        new DamageVar(4, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         var magicSpent = MagicPower.GetMaximumSpendAmount(Owner.Creature);
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play)
+            .WithHitCount(2)
+            .Execute(choiceContext);
 
         if (magicSpent > 0m)
             await PowerCmd.Apply<MagicPower>(
@@ -32,6 +34,6 @@ public class YouAreThat() : MajinCard(1, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(1);
     }
 }

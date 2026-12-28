@@ -5,5 +5,29 @@
 
   "MAJIN-MOKOMOKO_HAIR_BAND.title": "Fluffy Hairband",
   "MAJIN-MOKOMOKO_HAIR_BAND.description": "Up to 3 times each combat, when you play a Chant card, draw 3 cards and gain 2 Energy.",
-  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "A special fluffy hairband made just for Futon-chan."
+  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "A special fluffy hairband made just for Futon-chan.",
+
+  "MAJIN-LITERARY_LENS.title": "Literary Lens",
+  "MAJIN-LITERARY_LENS.description": "Whenever you gain [gold]Magic[/gold], gain 1 additional [gold]Magic[/gold].",
+  "MAJIN-LITERARY_LENS.flavor": "A lens reflecting the gaze of a great writer.",
+
+  "MAJIN-ELITE_MIC.title": "Elite Microphone",
+  "MAJIN-ELITE_MIC.description": "At the start of each combat, add a random Chant card from your draw pile to your hand.",
+  "MAJIN-ELITE_MIC.flavor": "A microphone that has witnessed countless great speeches.",
+
+  "MAJIN-CAT_TOWER.title": "Cat Tower",
+  "MAJIN-CAT_TOWER.description": "[gold]Terry Strike[/gold] deals 4 additional damage.",
+  "MAJIN-CAT_TOWER.flavor": "A tower the cats have claimed as their own.",
+
+  "MAJIN-HANDMADE_CURRY.title": "Homemade Curry",
+  "MAJIN-HANDMADE_CURRY.description": "The first time each combat you have 50% or less HP, gain 3 Regen.",
+  "MAJIN-HANDMADE_CURRY.flavor": "A homemade meal that warms the body and spirit.",
+
+  "MAJIN-FILE22377.title": "FILE-22377",
+  "MAJIN-FILE22377.description": "At the start of combat, apply 4 Karma to all enemies.",
+  "MAJIN-FILE22377.flavor": "A mysterious file number preserved in the records.",
+
+  "MAJIN-MAJIN_BEADS.title": "Majin Prayer Beads",
+  "MAJIN-MAJIN_BEADS.description": "At the start of each turn, gain 6 [gold]Magic[/gold].",
+  "MAJIN-MAJIN_BEADS.flavor": "Prayer beads said to have belonged to the Majin."
 }

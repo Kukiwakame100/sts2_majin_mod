@@ -14,13 +14,6 @@ namespace Majin.MajinCode.Relics;
 public class MokomokoHairBand : MajinRelic {
     private int _triggersThisCombat;
 
-    public override string PackedIconPath => "hair_band.png".RelicImagePath();
-
-    protected override string PackedIconOutlinePath =>
-        "hair_band_outline.png".RelicImagePath();
-
-    protected override string BigIconPath => "hair_band.png".BigRelicImagePath();
-
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 

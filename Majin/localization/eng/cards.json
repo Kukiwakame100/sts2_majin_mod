@@ -12,8 +12,17 @@
   "MAJIN-PREMONITION.description": "Gain {Block:diff()} Block.\nIf you are Chanting, return 1 card from your discard pile to your hand.",
   "MAJIN-PREMONITION.selection": "Choose cards to add to your hand",
 
+  "MAJIN-SUPREME_COMMANDER.title": "Supreme Commander",
+  "MAJIN-SUPREME_COMMANDER.description": "Gain [gold]Magic[/gold] {Magic:diff()}.\nDuring this combat, gain 1 additional [gold]Magic[/gold] whenever you gain [gold]Magic[/gold] from playing a card.",
+
   "MAJIN-DOWN_TO_EARTH.title": "Down to Earth",
   "MAJIN-DOWN_TO_EARTH.description": "Whenever you gain Karma, gain {Block:diff()} Block.",
+
+  "MAJIN-MONOPOLY.title": "Monopoly",
+  "MAJIN-MONOPOLY.description": "During this combat, append AB to each Chant card's command sequence. Whenever a Chant completes, automatically play that card again for free.",
+
+  "MAJIN-BOY_HEART.title": "Boy Heart",
+  "MAJIN-BOY_HEART.description": "During this combat, Chant cards with 3 or more commands lose their final command. This effect stacks.",
 
   "MAJIN-BUBBLE_HEAD.title": "Bubble Head",
   "MAJIN-BUBBLE_HEAD.description": "Deal {Damage:diff()} damage.\nWhenever you play a 0-cost card, damage increases by {Offset:diff()}.",
@@ -59,6 +68,9 @@
 
   "MAJIN-OUTBURST.title": "Outburst",
   "MAJIN-OUTBURST.description": "Deal 9 damage.\nIf you have 2 or more Karma, attack twice.",
+
+  "MAJIN-YOU_ARE_THAT.title": "You Are That",
+  "MAJIN-YOU_ARE_THAT.description": "Deal {Damage:diff()} damage twice.\nRestore all spent [gold]Magic[/gold].",
 
   "MAJIN-SPREAD_OF_MEMES.title": "Spread of Memes",
   "MAJIN-SPREAD_OF_MEMES.description": "Gain Magic equal to the number of cards in hand.",

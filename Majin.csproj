@@ -66,6 +66,12 @@
     </ItemGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Majin\images\chanting\magic_circle.png">
+            <LogicalName>Majin.images.chanting.magic_circle.png</LogicalName>
+        </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
         <Folder Include="Majin\images\card_portraits\big\"/>
         <Folder Include="Majin\images\powers\big\"/>
         <Folder Include="Majin\images\relics\big\"/>

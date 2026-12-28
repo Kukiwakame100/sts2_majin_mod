@@ -21,7 +21,7 @@ public class InTopFormPower() : MajinPower {
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         if (play.Player.Creature != Owner || play.Card is not ChantCard chantCard ||
-            !ChantTracker.DoubleActiveChant(Owner, chantCard))
+            !ChantTracker.AddActiveChantActivation(Owner, chantCard))
             return;
 
         await PowerCmd.Remove(this);

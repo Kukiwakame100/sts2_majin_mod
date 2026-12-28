@@ -32,6 +32,6 @@ public class Shangrila() : MajinCard(1, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars["BlockPerCard"].UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(3);
     }
 }

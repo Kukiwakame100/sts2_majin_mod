@@ -20,7 +20,7 @@ public class Confessional() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7, ValueProp.Move)
+        new DamageVar(5, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(

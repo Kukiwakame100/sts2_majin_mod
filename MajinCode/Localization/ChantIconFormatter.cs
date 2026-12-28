@@ -58,7 +58,10 @@ public class ChantIconFormatter : IAutoRegisterFormatSpecifier {
     private static bool TryGetNonNegativeInteger(object? value, out BigInteger integer) {
         switch (value) {
             case DynamicVar dynamicVar:
-                return TryGetNonNegativeInteger(dynamicVar.BaseValue, out integer);
+                var previewValue = dynamicVar.PreviewValue;
+                return TryGetNonNegativeInteger(
+                    previewValue != 0 ? previewValue : dynamicVar.BaseValue,
+                    out integer);
             case BigInteger number when number >= BigInteger.Zero:
                 integer = number;
                 return true;

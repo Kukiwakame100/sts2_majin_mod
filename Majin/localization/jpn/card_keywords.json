@@ -1,4 +1,4 @@
 {
   "MAJIN-CHANT.title": "詠唱",
-  "MAJIN-CHANT.description": "プレイ時、一時的に[gold]詠唱[/gold]エリアに移動する。指定された順番通りに[gold]攻撃[/gold]と[gold]ブロック[/gold]を達成すると効果を発動する。"
+  "MAJIN-CHANT.description": "プレイ時、一時的に[gold]詠唱[/gold]エリアに移動する。指定されたコマンド通りに[gold]攻撃[/gold]と[gold]ブロック[/gold]を実行し、すべてのコマンドを達成すると効果を発動する。"
 }

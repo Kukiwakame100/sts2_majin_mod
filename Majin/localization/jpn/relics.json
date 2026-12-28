@@ -5,5 +5,29 @@
 
   "MAJIN-MOKOMOKO_HAIR_BAND.title": "もこもこのヘアバンド",
   "MAJIN-MOKOMOKO_HAIR_BAND.description": "戦闘中3回まで、[gold]詠唱[/gold]カードをプレイしたとき、カードを[blue]{Cards}[/blue]枚引き、{Energy:energyIcons()}を得る。",
-  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "布団ちゃんのための、もこもこした特別なヘアバンド。"
+  "MAJIN-MOKOMOKO_HAIR_BAND.flavor": "布団ちゃんのための、もこもこした特別なヘアバンド。",
+
+  "MAJIN-LITERARY_LENS.title": "文豪レンズ",
+  "MAJIN-LITERARY_LENS.description": "[gold]魔力[/gold]を得るたび、追加で[gold]魔力[/gold]1を得る。",
+  "MAJIN-LITERARY_LENS.flavor": "世界を見つめる文豪の眼差しを映すレンズ。",
+
+  "MAJIN-ELITE_MIC.title": "エリートマイク",
+  "MAJIN-ELITE_MIC.description": "各戦闘開始時、山札からランダムな[gold]詠唱[/gold]カードを1枚手札に加える。",
+  "MAJIN-ELITE_MIC.flavor": "数々の名演説を見届けてきたマイク。",
+
+  "MAJIN-CAT_TOWER.title": "キャットタワー",
+  "MAJIN-CAT_TOWER.description": "[gold]テリーストライク[/gold]が追加で4ダメージを与える。",
+  "MAJIN-CAT_TOWER.flavor": "猫たちが占領している塔。",
+
+  "MAJIN-HANDMADE_CURRY.title": "手作りカレー",
+  "MAJIN-HANDMADE_CURRY.description": "各戦闘で初めてHPが50%以下になったとき、[gold]再生[/gold]3を得る。",
+  "MAJIN-HANDMADE_CURRY.flavor": "疲れた体に染み渡る、手作りの一皿。",
+
+  "MAJIN-FILE22377.title": "FILE-22377",
+  "MAJIN-FILE22377.description": "各戦闘開始時、すべての敵に[gold]カルマ[/gold]4を与える。",
+  "MAJIN-FILE22377.flavor": "記録に残された、謎のファイル番号。",
+
+  "MAJIN-MAJIN_BEADS.title": "魔神の数珠",
+  "MAJIN-MAJIN_BEADS.description": "各ターン開始時、[gold]魔力[/gold]6を得る。",
+  "MAJIN-MAJIN_BEADS.flavor": "魔神が身につけていたと伝わる数珠。"
 }

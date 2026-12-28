@@ -78,6 +78,9 @@ public abstract class ChantCard : MajinCard {
             if (ChantTracker.TryGetValueSnapshot(this, variableName, out var value))
                 variable.PreviewValue = value;
         }
+
+        if (DynamicVars.TryGetValue("Chant", out var chantVariable))
+            chantVariable.PreviewValue = ChantTracker.GetIconValue(this);
     }
 
     internal async Task ActivateChant(

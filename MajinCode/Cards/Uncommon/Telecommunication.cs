@@ -28,7 +28,7 @@ public class Telecommunication() : ChantCard(1,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(2);
-        DynamicVars.Energy.UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(4);
+        //DynamicVars.Energy.UpgradeValueBy(1);
     }
 }

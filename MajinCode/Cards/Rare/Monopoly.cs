@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Majin.MajinCode.Cards.Rare;
 
-public class Monopoly() : MajinCard(2, CardType.Power,
+public class Monopoly() : MajinCard(3, CardType.Power,
     CardRarity.Rare, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<MonopolyPower>(),
@@ -16,13 +16,18 @@ public class Monopoly() : MajinCard(2, CardType.Power,
         HoverTipFactory.FromKeyword(ChantEnums.Chant)
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DynamicVar("Chant", 5)
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
+        var alreadyHadPower = Owner.Creature.HasPower<MonopolyPower>();
         await PowerCmd.Apply<MonopolyPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars["Chant"].BaseValue, Owner.Creature, this);
+        if (!alreadyHadPower)
+            ChantTracker.ApplyMonopolyEffect(Owner.Creature);
     }
 
     protected override void OnUpgrade() {

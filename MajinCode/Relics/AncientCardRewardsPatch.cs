@@ -35,7 +35,7 @@ internal static class AncientCardRewardsPatch {
                 await RelicCmd.Replace(
                     starterHairBand,
                     ModelDb.Relic<MokomokoHairBand>());
-
+        } else if (relic is ArchaicTooth) {
             if (deck.Cards.Any(card => card is Scream))
                 return obtainedRelic;
 
