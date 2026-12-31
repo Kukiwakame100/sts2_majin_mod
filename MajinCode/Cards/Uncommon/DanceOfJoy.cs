@@ -9,13 +9,14 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Uncommon;
 
-public class DanceOfJoy() : MajinCard(2, CardType.Power,
+public class DanceOfJoy() : MajinCard(1, CardType.Power,
     CardRarity.Uncommon, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<DanceOfJoyPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(2, ValueProp.Unpowered)
+        new BlockVar(1, ValueProp.Unpowered),
+        new EnergyVar(1)
     ];
     
     protected override async Task OnPlay(
@@ -26,6 +27,6 @@ public class DanceOfJoy() : MajinCard(2, CardType.Power,
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Block.UpgradeValueBy(1);
     }
 }

@@ -17,7 +17,7 @@ public class Lifeline() : MajinCard(2, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(16, ValueProp.Move),
+        new DamageVar(18, ValueProp.Move),
         new DynamicVar("Vulnerable", 2),
         new DynamicVar("Weak", 2),
     ];
@@ -37,6 +37,7 @@ public class Lifeline() : MajinCard(2, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
+        DynamicVars.Damage.UpgradeValueBy(2);
         DynamicVars["Vulnerable"].UpgradeValueBy(1);
         DynamicVars["Weak"].UpgradeValueBy(1);
     }

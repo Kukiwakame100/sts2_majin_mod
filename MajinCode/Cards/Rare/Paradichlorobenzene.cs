@@ -18,7 +18,7 @@ public class Paradichlorobenzene() : MajinCard(9,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(30, ValueProp.Move),
+        new DamageVar(40, ValueProp.Move),
         new EnergyVar(2),
     ];
 

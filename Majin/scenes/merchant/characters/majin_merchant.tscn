@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk30450oeeenq"]
+
+[ext_resource type="Texture2D" path="res://Majin/images/creature_visuals/majin_shop.png" id="1"]
+
+[node name="MajinMerchantCharacter" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -200)
+scale = Vector2(0.33623, 0.33623)
+texture = ExtResource("1")

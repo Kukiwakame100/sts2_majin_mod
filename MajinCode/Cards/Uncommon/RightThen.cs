@@ -17,7 +17,9 @@ public class RightThen() : MajinCard(3, CardType.Attack,
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        await CommonActions.CardAttack(this, play)
+            .WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
+            .Execute(choiceContext);
 
         if (play.Target is not null && play.Target.CurrentHp <= 0)
             await CommonActions.CardBlock(this, play);

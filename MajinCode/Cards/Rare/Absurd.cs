@@ -9,7 +9,8 @@ namespace Majin.MajinCode.Cards.Rare;
 public class Absurd() : MajinCard(1, CardType.Skill,
     CardRarity.Rare, TargetType.None) {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(1)
+        new CardsVar(1),
+        new EnergyVar(1)
     ];
 
     protected override async Task OnPlay(

@@ -1,7 +1,9 @@
 using System;
 using System.Threading.Tasks;
+using Majin.MajinCode.Cards.Uncommon;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -44,6 +46,24 @@ public class KarmaPower : MajinPower {
     public static decimal GetAmount(Creature creature) =>
         creature.GetPower<KarmaPower>()?.Amount ?? 0m;
 
+    public override Task AfterPowerAmountChanged(
+        PlayerChoiceContext choiceContext,
+        PowerModel power,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource) {
+        if (power is not KarmaPower || Owner.Player is not { } player)
+            return Task.CompletedTask;
+
+        foreach (var card in PileType.Hand.GetPile(player).Cards) {
+            if (card is CrimeAndPunish)
+                card.UpdateDynamicVarPreview(
+                    CardPreviewMode.Normal, null, card.DynamicVars);
+        }
+
+        return Task.CompletedTask;
+    }
+
     public static Task Consume(PlayerChoiceContext choiceContext, Creature creature,
         decimal amount, CardModel? cardSource) {
         var power = creature.GetPower<KarmaPower>();
@@ -60,7 +80,7 @@ public class KarmaPower : MajinPower {
         if (!creatures.Contains(Owner) || Amount <= 0m)
             return;
 
-        if (await DominationPower.TryPreventKarmaLoss(choiceContext, Owner))
+        if (Owner.HasPower<DominationPower>())
             return;
 
         await CreatureCmd.Damage(

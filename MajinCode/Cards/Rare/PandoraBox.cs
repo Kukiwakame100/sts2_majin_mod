@@ -45,6 +45,6 @@ public class PandoraBox() : MajinCard(0, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars["Strength"].UpgradeValueBy(1);
+        DynamicVars["Strength"].UpgradeValueBy(2);
     }
 }

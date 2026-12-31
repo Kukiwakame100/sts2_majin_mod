@@ -1,39 +1,10 @@
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace Majin.MajinCode.Character;
-
-[HarmonyPatch(typeof(NEnergyCounter), "RefreshLabel")]
-public static class MajinEnergyCounterTintPatch {
-    [HarmonyPostfix]
-    private static void TintEnergyCounter(NEnergyCounter __instance) {
-        var player = Traverse.Create(__instance).Field("_player").GetValue<Player>();
-        if (player.Character is not Majin)
-            return;
-
-        var material = MajinUiTint.EnergyMaterial;
-        ApplyToTextureLayers(__instance.GetNode<Control>("%Layers"), material);
-        ApplyToTextureLayers(__instance.GetNode<Control>("%RotationLayers"), material);
-        var burstBack = __instance.GetNodeOrNull<CpuParticles2D>("%BurstBack");
-        if (burstBack is not null)
-            burstBack.Color = MajinUiTint.ParticleColor;
-
-        var burstFront = __instance.GetNodeOrNull<CpuParticles2D>("%BurstFront");
-        if (burstFront is not null)
-            burstFront.Color = MajinUiTint.ParticleColor;
-    }
-
-    private static void ApplyToTextureLayers(Control parent, Material material) {
-        foreach (var child in parent.GetChildren()) {
-            if (child is TextureRect layer)
-                layer.Material = material;
-        }
-    }
-}
 
 [HarmonyPatch(typeof(NCardFlyVfx), "_Ready")]
 public static class MajinCardFlyTrailTintPatch {

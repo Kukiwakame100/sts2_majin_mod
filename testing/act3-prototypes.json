@@ -1,0 +1,638 @@
+{
+  "note": "While a run is in progress, run majin_test <archetype> to replace its deck and relics with this loadout and enter the Act 3 boss fight. Only archetypes with a configured deck and relic list can be loaded.",
+  "act": 3,
+  "checkpoint": "boss-entry",
+  "targetTotalRelics": 20,
+  "entryFormat": {
+    "deck": {
+      "cardClass": "C# card model class name",
+      "copies": "Total copies in the deck",
+      "upgradedCopies": "Number of those copies upgraded"
+    },
+    "relics": {
+      "source": "Majin, BaseGame, or Ancient",
+      "id": "C# relic model class name for Majin; ModelId entry for Ancient",
+      "name": "English in-game relic name when source is BaseGame"
+    }
+  },
+  "archetypes": {
+    "chant": {
+      "deck": [
+        {
+          "cardClass": "StrikeMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DefendMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DemonicRoar",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Monopoly",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Daisangen",
+          "copies": 2,
+          "upgradedCopies": 2
+        },
+        {
+          "cardClass": "Reinforcement",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "TrollBlocking",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Preach",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "RichGas",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "Shangrila",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "LavishTreat",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "HighTension",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "Routine",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "BoyHeart",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Indegnasen",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "GuitarPerformance",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "ByTheWay",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "InTopForm",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "BriefRespite",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "OrganisationHand",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "BraveMen",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Remorse",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "CatToy",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DishOfBliss",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Premonition",
+          "copies": 1,
+          "upgradedCopies": 1
+        }
+      ],
+      "relics": [
+        {
+          "source": "Majin",
+          "id": "MokomokoHairBand"
+        },
+        {
+          "source": "Majin",
+          "id": "EliteMic"
+        },
+        {
+          "source": "Majin",
+          "id": "LiteraryLens"
+        },
+        {
+          "source": "Majin",
+          "id": "MajinBeads"
+        },
+        {
+          "source": "Ancient",
+          "id": "PAELS_TEARS",
+          "name": "Pael's Tears"
+        },
+        {
+          "source": "Ancient",
+          "id": "MUSIC_BOX",
+          "name": "Music Box"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Preparation"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Lantern"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Anchor"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Gambling Chip"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Pocketwatch"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Mummified Hand"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Marbles"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ice Cream"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Letter Opener"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ornamental Fan"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Shuriken"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Tungsten Rod"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Kunai"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Art of War"
+        }
+      ],
+      "notes": "30-card Chant loadout with 8 upgrades and 20 relics. The additional relics support opening damage, energy banking, and the deck's skill and attack count. Kunai supports repeated attacks, while Art of War rewards turns with no attacks. Includes Pael's Tears (Act 2 Ancient) and Music Box (Act 3 Ancient); MokomokoHairBand replaces HairBand."
+    },
+    "karma": {
+      "deck": [
+        {
+          "cardClass": "StrikeMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DefendMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DemonicRoar",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Domination",
+          "copies": 2,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DigitalTattoo",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DownToEarth",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "Lakshmi",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "DeclarationOfWar",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "PandoraBox",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Confessional",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "CollateralDamage",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Transition",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "RichGas",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Opened",
+          "copies": 2,
+          "upgradedCopies": 2
+        },
+        {
+          "cardClass": "SolitaryKitchen",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "CrimeAndPunish",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Prank",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "MiracleEvasion",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Shutout",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DishOfBliss",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "BecomeFriend",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "NiceGuy",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Masochism",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "LavishTreat",
+          "copies": 1,
+          "upgradedCopies": 1
+        }
+      ],
+      "relics": [
+        {
+          "source": "Majin",
+          "id": "File22377"
+        },
+        {
+          "source": "Majin",
+          "id": "HandmadeCurry"
+        },
+        {
+          "source": "Majin",
+          "id": "LiteraryLens"
+        },
+        {
+          "source": "Majin",
+          "id": "MajinBeads"
+        },
+        {
+          "source": "Ancient",
+          "id": "PAELS_TEARS",
+          "name": "Pael's Tears"
+        },
+        {
+          "source": "Ancient",
+          "id": "MUSIC_BOX",
+          "name": "Music Box"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Preparation"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Lantern"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Anchor"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Gambling Chip"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Pocketwatch"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Mummified Hand"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Marbles"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ice Cream"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Letter Opener"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Shuriken"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Tungsten Rod"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Kunai"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Art of War"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ornamental Fan"
+        }
+      ]
+    },
+    "magic": {
+      "deck": [],
+      "relics": []
+    },
+    "regen": {
+      "deck": [
+        {
+          "cardClass": "StrikeMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DefendMajin",
+          "copies": 3,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DemonicRoar",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Snacking",
+          "copies": 2,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DishOfBliss",
+          "copies": 2,
+          "upgradedCopies": 2
+        },
+        {
+          "cardClass": "SolitaryKitchen",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "LavishTreat",
+          "copies": 2,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "FalseEye",
+          "copies": 2,
+          "upgradedCopies": 2
+        },
+        {
+          "cardClass": "Cheers",
+          "copies": 2,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "BecomeFriend",
+          "copies": 2,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "DamascusAdvice",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "PandoraBox",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "HumanError",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "Breach",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Opened",
+          "copies": 1,
+          "upgradedCopies": 1
+        },
+        {
+          "cardClass": "Remorse",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Inexhaustible",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "EliteStrike",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "Absurd",
+          "copies": 1,
+          "upgradedCopies": 0
+        },
+        {
+          "cardClass": "HighTension",
+          "copies": 1,
+          "upgradedCopies": 0
+        }
+      ],
+      "relics": [
+        {
+          "source": "Majin",
+          "id": "HandmadeCurry"
+        },
+        {
+          "source": "Majin",
+          "id": "MokomokoHairBand"
+        },
+        {
+          "source": "Majin",
+          "id": "EliteMic"
+        },
+        {
+          "source": "Majin",
+          "id": "LiteraryLens"
+        },
+        {
+          "source": "Ancient",
+          "id": "PAELS_TEARS",
+          "name": "Pael's Tears"
+        },
+        {
+          "source": "Ancient",
+          "id": "MUSIC_BOX",
+          "name": "Music Box"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Preparation"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Lantern"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Anchor"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Gambling Chip"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Pocketwatch"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Mummified Hand"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Bag of Marbles"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ice Cream"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Letter Opener"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Ornamental Fan"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Shuriken"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Tungsten Rod"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Kunai"
+        },
+        {
+          "source": "BaseGame",
+          "name": "Art of War"
+        }
+      ]
+    },
+    "zeroCost": {
+      "deck": [],
+      "relics": []
+    }
+  }
+}

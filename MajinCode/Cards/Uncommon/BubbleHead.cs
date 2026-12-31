@@ -13,7 +13,8 @@ public class BubbleHead() : MajinCard(1, CardType.Attack,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6, ValueProp.Move),
-        new DynamicVar("Offset", 2)
+        new DynamicVar("Offset", 2),
+        new EnergyVar(1),
     ];
 
     protected override async Task OnPlay(
@@ -39,22 +40,21 @@ public class BubbleHead() : MajinCard(1, CardType.Attack,
         }
     }
 
-    internal void ApplyDamageBonusPreview() {
+    internal decimal GetDamageBonusPreview() {
         if (IsCanonical || _damageBonusApplied)
-            return;
+            return 0m;
 
         var owner = Owner;
         if (owner is null)
-            return;
+            return 0m;
 
         var combatState = CombatState;
         if (combatState is null)
-            return;
+            return 0m;
 
         var zeroCostCardCount = ZeroCostCardPlayCounter.GetCount(
             combatState, owner);
-        DynamicVars.Damage.PreviewValue +=
-            DynamicVars["Offset"].BaseValue * zeroCostCardCount;
+        return DynamicVars["Offset"].BaseValue * zeroCostCardCount;
     }
 
     protected override void OnUpgrade() {

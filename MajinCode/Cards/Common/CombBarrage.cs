@@ -24,11 +24,20 @@ public class CombBarrage() : ChantCard(1, CardType.Attack,
 
     protected override async Task OnChant(PlayerChoiceContext choiceContext) {
         var combatState = Owner.Creature.CombatState;
-        var enemies = combatState.HittableEnemies;
-        if (enemies is null || enemies.Count == 0)
+        if (combatState is null)
             return;
+
         for (int i = 0; i < 2; i++) {
+            var enemies = combatState.HittableEnemies
+                ?.Where(enemy => enemy.CurrentHp > 0)
+                .ToArray();
+            if (enemies is null || enemies.Length == 0)
+                break;
+
             var target = combatState.RunState.Rng.CombatTargets.NextItem(enemies);
+            if (target is null)
+                break;
+
             var attack = new AttackCommand(
                 GetSnapshottedValue("Damage", DynamicVars.Damage.BaseValue))
                 .FromCard(this, null)
@@ -40,6 +49,6 @@ public class CombBarrage() : ChantCard(1, CardType.Attack,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(1m);
     }
 }

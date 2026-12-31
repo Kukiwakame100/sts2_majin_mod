@@ -19,6 +19,7 @@ public class Fluffy() : MajinCard(2, CardType.Power,
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DynamicVar("Cards", 1),
+        new EnergyVar(1)
     ];
 
     protected override async Task OnPlay(

@@ -43,6 +43,8 @@ public class Majin : PlaceholderCharacterModel {
     public override CardPoolModel CardPool => ModelDb.CardPool<MajinCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<MajinRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<MajinPotionPool>();
+    public override string CustomEnergyCounterPath =>
+        $"{MainFile.ResPath}/scenes/combat/majin_energy_counter.tscn";
 
     /*  PlaceholderCharacterModel will utilize placeholder basegame assets for most of your character assets until you
         override all the other methods that define those assets.
@@ -64,4 +66,6 @@ public class Majin : PlaceholderCharacterModel {
         $"{MainFile.ResPath}/scenes/screens/char_select/char_select_bg_majin.tscn";
     public override string CustomVisualPath =>
         $"{MainFile.ResPath}/scenes/creature_visuals/majin_combat.tscn";
+    public override string CustomRestSiteAnimPath =>
+        $"{MainFile.ResPath}/scenes/creature_visuals/majin_rest.tscn";
 }

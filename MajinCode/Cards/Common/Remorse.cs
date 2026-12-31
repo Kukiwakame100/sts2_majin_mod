@@ -15,19 +15,22 @@ public class Remorse() : MajinCard(0, CardType.Attack,
     protected override bool ShouldGlowGoldInternal =>
         KarmaPower.GetAmount(Owner.Creature) >= 1m;
 
+    protected override bool ShouldGlowRedInternal =>
+        !ShouldGlowGoldInternal;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7, ValueProp.Move),
+        new DamageVar(8, ValueProp.Move),
         new DynamicVar("Karma", 1)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        if (KarmaPower.GetAmount(Owner.Creature) >= 1) {
-            await KarmaPower.Consume(choiceContext, Owner.Creature, 1, this);
+        if (KarmaPower.GetAmount(Owner.Creature) >= 1m) {
+            await KarmaPower.Consume(choiceContext, Owner.Creature, 1m, this);
             await CommonActions.CardAttack(this, play).Execute(choiceContext);
         }
     }

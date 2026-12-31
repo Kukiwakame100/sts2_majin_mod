@@ -18,7 +18,8 @@ public class Overbearing() : MajinCard(2, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(15, ValueProp.Move)
+        new DamageVar(12, ValueProp.Move),
+        new DynamicVar("Commands", 1)
     ];
 
     protected override async Task OnPlay(
@@ -26,10 +27,13 @@ public class Overbearing() : MajinCard(2, CardType.Attack,
         CardPlay play) {
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         await PowerCmd.Apply<OverbearingPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars["Commands"].IntValue,
+            Owner.Creature, this);
+        OverbearingPower.RefreshChantCardPreviews(Owner);
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars["Commands"].UpgradeValueBy(1);
     }
 }

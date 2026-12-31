@@ -18,7 +18,7 @@ public class Reinforcement() : MajinCard(1,
         [HoverTipFactory.FromCard<TerryNail>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7, ValueProp.Move),
+        new DamageVar(6, ValueProp.Move),
         new CardsVar(1)
     ];
 

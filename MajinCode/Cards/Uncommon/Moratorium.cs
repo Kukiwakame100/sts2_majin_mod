@@ -15,7 +15,7 @@ public class Moratorium() : MajinCard(1, CardType.Skill,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<RegenPower>("Regen", 2m),
+        new PowerVar<RegenPower>("Regen", 3),
         new DynamicVar("Multiplier", 2)
     ];
 

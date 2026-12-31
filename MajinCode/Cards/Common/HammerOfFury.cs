@@ -10,17 +10,40 @@ namespace Majin.MajinCode.Cards.Common;
 
 public class HammerOfFury() : MajinCard(2, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy) {
+    private bool _damageBonusApplied;
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(16, ValueProp.Move)
+        new DamageVar(14, ValueProp.Move)
     ];
     
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        var bonusDamage = GetHandCardCount();
+        _damageBonusApplied = true;
+        try {
+            if (bonusDamage > 0)
+                DynamicVars.Damage.UpgradeValueBy(bonusDamage);
+
+            await CommonActions.CardAttack(this, play).Execute(choiceContext);
+        }
+        finally {
+            if (bonusDamage > 0)
+                DynamicVars.Damage.UpgradeValueBy(-bonusDamage);
+            _damageBonusApplied = false;
+        }
     }
+
+    internal decimal GetDamageBonusPreview() {
+        if (IsCanonical || _damageBonusApplied || Owner is null || CombatState is null)
+            return 0m;
+
+        return GetHandCardCount();
+    }
+
+    private int GetHandCardCount() =>
+        PileType.Hand.GetPile(Owner).Cards.Count(card => !ReferenceEquals(card, this));
 
     protected override void OnUpgrade() {
         DynamicVars.Damage.UpgradeValueBy(4m);

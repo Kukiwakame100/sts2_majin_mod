@@ -16,7 +16,7 @@ public class Prank() : MajinCard(1, CardType.Attack,
         [HoverTipFactory.FromPower<KarmaPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(13, ValueProp.Move),
+        new DamageVar(14, ValueProp.Move),
         new DynamicVar("Karma", 1)
     ];
 

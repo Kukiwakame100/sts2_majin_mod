@@ -15,19 +15,19 @@ public class GuitarPerformancePower() : MajinPower {
 
     protected override bool IsVisibleInternal => false;
 
-    internal async Task OnChantPlayed(
+    public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
-        Player player,
-        ChantCard cardSource) {
-        if (player.Creature != Owner)
+        CardPlay play) {
+        if (play.Player.Creature != Owner ||
+            play.Card is not ChantCard cardSource)
             return;
 
-        var guitars = PileType.Discard.GetPile(player).Cards
+        var guitars = PileType.Discard.GetPile(play.Player).Cards
             .OfType<GuitarPerformance>()
             .ToArray();
 
-        foreach (var guitar in guitars)
+        if (guitars.Length > 0)
             await CardPileCmd.Add(
-                guitar, PileType.Hand, CardPilePosition.Top, cardSource, true);
+                guitars, PileType.Hand, CardPilePosition.Top, cardSource, false);
     }
 }

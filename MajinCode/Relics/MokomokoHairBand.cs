@@ -19,8 +19,8 @@ public class MokomokoHairBand : MajinRelic {
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(3),
-        new EnergyVar(2)
+        new CardsVar(2),
+        new EnergyVar(1)
     ];
 
     public override RelicRarity Rarity => RelicRarity.Starter;

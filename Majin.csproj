@@ -69,6 +69,9 @@
         <EmbeddedResource Include="Majin\images\chanting\magic_circle.png">
             <LogicalName>Majin.images.chanting.magic_circle.png</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="testing\act3-prototypes.json">
+            <LogicalName>Majin.testing.act3-prototypes.json</LogicalName>
+        </EmbeddedResource>
     </ItemGroup>
 
     <ItemGroup>

@@ -190,7 +190,7 @@ void fragment() {
         var isChanting = ChantPile.HasChantingCard(_player) ||
                          ChantTracker.HasActiveChant(_player.Creature);
         Visible = true;
-        _magicCircle.Visible = true;
+        _magicCircle.Visible = isChanting;
         _magicCircle.SetChanting(isChanting);
     }
 }

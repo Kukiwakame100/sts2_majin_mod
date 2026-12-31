@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjvfyqd0akg7c"]
+
+[ext_resource type="Texture2D" path="res://Majin/images/creature_visuals/majin_rest.png" id="1"]
+
+[node name="MajinRestSite" type="Sprite2D"]
+scale = Vector2(0.33623, 0.33623)
+texture = ExtResource("1")

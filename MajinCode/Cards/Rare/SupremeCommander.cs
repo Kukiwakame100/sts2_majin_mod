@@ -18,7 +18,8 @@ public class SupremeCommander() : MajinCard(1,
         ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 4)
+        new DynamicVar("Magic", 4),
+        new DynamicVar("Amount", 2)
     ];
     
     protected override async Task OnPlay(
@@ -29,7 +30,7 @@ public class SupremeCommander() : MajinCard(1,
             Owner.Creature, this);
 
         await PowerCmd.Apply<SupremeCommanderPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars["Amount"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {

@@ -14,6 +14,9 @@ public class Transition() : MajinCard(1, CardType.Skill,
     protected override bool ShouldGlowGoldInternal =>
         KarmaPower.GetAmount(Owner.Creature) >= DynamicVars["Karma"].IntValue;
 
+    protected override bool ShouldGlowRedInternal =>
+        !ShouldGlowGoldInternal;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<KarmaPower>()];
 

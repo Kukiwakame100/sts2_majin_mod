@@ -16,22 +16,20 @@ public class Premonition() : MajinCard(1, CardType.Skill,
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override bool ShouldGlowGoldInternal =>
-        ChantTracker.HasActiveChant(Owner.Creature);
+        ChantTracker.IsNextStep(ChantStep.Block, Owner.Creature);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(5, ValueProp.Move)
-    ];
-
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Exhaust
+        new BlockVar(5, ValueProp.Move),
+        new EnergyVar(1)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
+        var progressBefore = ChantTracker.GetProgressCount(this);
         await CommonActions.CardBlock(this, play);
 
-        if (!ChantTracker.HasActiveChant(Owner.Creature))
+        if (ChantTracker.GetProgressCount(this) == progressBefore)
             return;
 
         var discardPile = PileType.Discard.GetPile(Owner);
@@ -53,7 +51,6 @@ public class Premonition() : MajinCard(1, CardType.Skill,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(2);
-        RemoveKeyword(CardKeyword.Exhaust);
+        DynamicVars.Block.UpgradeValueBy(3);
     }
 }

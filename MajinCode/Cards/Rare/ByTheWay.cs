@@ -12,21 +12,23 @@ public class ByTheWay() : MajinCard(1, CardType.Power,
     CardRarity.Rare, TargetType.Self) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<ByTheWayPower>(),
+        HoverTipFactory.FromPower<MagicPower>(),
         HoverTipFactory.FromKeyword(ChantEnums.Chant)
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new EnergyVar(1)
+        new DynamicVar("Magic", 6)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
         await PowerCmd.Apply<ByTheWayPower>(
-            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+            choiceContext, Owner.Creature, DynamicVars["Magic"].IntValue,
+            Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Energy.UpgradeValueBy(1);
+        DynamicVars["Magic"].UpgradeValueBy(2);
     }
 }

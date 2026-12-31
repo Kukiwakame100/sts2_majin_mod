@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://f1r818e325a6"]
+[gd_scene load_steps=9 format=3 uid="uid://f1r818e325a6"]
 
 [ext_resource type="Texture2D" uid="uid://ckt0v8ivgxney" path="res://Majin/images/creature_visuals/majin_combat.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://1lgelra0scyc" path="res://Majin/images/creature_visuals/majin_defeated.png" id="1_lhh7x"]
+[ext_resource type="Texture2D" uid="uid://cjghxkvy8chld" path="res://Majin/images/creature_visuals/majin_attack.png" id="2_b55sh"]
+[ext_resource type="Texture2D" uid="uid://bvhnf0ag8mmee" path="res://Majin/images/creature_visuals/majin_hurt.png" id="4_x0pin"]
 
 [sub_resource type="Animation" id="Animation_attack"]
 resource_name = "attack"
@@ -16,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.18, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-2, -181), Vector2(14, -181), Vector2(-7, -181), Vector2(-2, -181)]
+"values": [Vector2(0, -181), Vector2(30, -181), Vector2(0, -181), Vector2(-2, -181)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -37,10 +39,10 @@ tracks/2/path = NodePath("Body:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("1")]
+"values": [ExtResource("2_b55sh"), ExtResource("1")]
 }
 
 [sub_resource type="Animation" id="Animation_defeat"]
@@ -88,7 +90,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Body:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
@@ -105,10 +107,10 @@ tracks/2/path = NodePath("Body:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("1")]
+"values": [ExtResource("4_x0pin"), ExtResource("1")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_combat"]

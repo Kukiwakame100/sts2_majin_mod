@@ -18,9 +18,8 @@ public class Domination() : MajinCard(1, CardType.Attack,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(14, ValueProp.Move),
-        new DynamicVar("Karma", 1),
-        new DynamicVar("Buffer", 1),
+        new DamageVar(15, ValueProp.Move),
+        new DynamicVar("Karma", 1)
     ];
 
     protected override async Task OnPlay(
@@ -30,8 +29,7 @@ public class Domination() : MajinCard(1, CardType.Attack,
         await KarmaPower.Gain(
             choiceContext, Owner.Creature, DynamicVars["Karma"].IntValue, this);
         await PowerCmd.Apply<DominationPower>(
-            choiceContext, Owner.Creature, DynamicVars["Buffer"].BaseValue,
-            Owner.Creature, this);
+            choiceContext, Owner.Creature, 1m, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {

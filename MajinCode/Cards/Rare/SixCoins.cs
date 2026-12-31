@@ -9,25 +9,25 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Majin.MajinCode.Cards.Rare;
 
-public class SixCoins() : MajinCard(1, CardType.Attack,
+public class SixCoins() : MajinCard(0, CardType.Attack,
     CardRarity.Rare, TargetType.AnyEnemy) {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override bool ShouldGlowGoldInternal =>
-        ChantTracker.HasActiveChant(Owner.Creature);
+        ChantTracker.IsNextStep(ChantStep.Attack, Owner.Creature);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10, ValueProp.Move),
+        new DamageVar(6, ValueProp.Move),
         new DynamicVar("Gold", 6)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        var wasChanting = ChantTracker.HasActiveChant(Owner.Creature);
+        var progressBefore = ChantTracker.GetProgressCount(this);
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
-        if (wasChanting)
+        if (ChantTracker.GetProgressCount(this) > progressBefore)
             await PlayerCmd.GainGold(DynamicVars["Gold"].BaseValue, Owner, false);
     }
 

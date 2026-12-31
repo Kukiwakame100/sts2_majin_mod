@@ -14,8 +14,8 @@ public class Telecommunication() : ChantCard(1,
         [ChantStep.Attack, ChantStep.Block, ChantStep.Block];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(10, ValueProp.Move),
-        new EnergyVar(2),
+        new BlockVar(8, ValueProp.Move),
+        new EnergyVar(1),
         new DynamicVar("Chant", 11)
     ];
 
@@ -28,7 +28,7 @@ public class Telecommunication() : ChantCard(1,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars.Block.UpgradeValueBy(4);
-        //DynamicVars.Energy.UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(2);
+        DynamicVars.Energy.UpgradeValueBy(1);
     }
 }

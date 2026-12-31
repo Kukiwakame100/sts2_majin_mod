@@ -14,7 +14,7 @@ public class ScissorMantis() : ChantCard(0,
         [ChantStep.Attack, ChantStep.Block, ChantStep.Attack, ChantStep.Block];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(5, ValueProp.Move),
+        new DamageVar(4, ValueProp.Move),
         new DynamicVar("Chant", 21)
     ];
 
@@ -34,7 +34,7 @@ public class ScissorMantis() : ChantCard(0,
             .FromCard(this, null)
             .Unpowered()
             .TargetingAllOpponents(combatState)
-            .WithHitCount(2);
+            .WithHitCount(3);
         await attack.Execute(choiceContext);
     }
 

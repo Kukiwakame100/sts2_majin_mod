@@ -1,11 +1,14 @@
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using HarmonyLib;
+using Majin.MajinCode.Cards.Common;
+using Majin.MajinCode.Cards.Uncommon;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Majin.MajinCode.Cards;
 
@@ -44,7 +47,16 @@ public static class ZeroCostCardPlayCounter {
 internal static class ZeroCostCardPlayCounterPatch {
     [HarmonyPostfix]
     private static void Postfix(CombatState combatState, CardPlay cardPlay) {
+        var wasPlayedAtZeroCost =
+            ZeroCostCardPlayCounter.WasPlayedAtZeroCost(cardPlay);
         ZeroCostCardPlayCounter.RecordCardPlay(combatState, cardPlay);
+
+        foreach (var card in PileType.Hand.GetPile(cardPlay.Player).Cards) {
+            if (card is HammerOfFury || card is Shangrila ||
+                (wasPlayedAtZeroCost && card is BubbleHead))
+                card.UpdateDynamicVarPreview(
+                    CardPreviewMode.Normal, null, card.DynamicVars);
+        }
     }
 }
 

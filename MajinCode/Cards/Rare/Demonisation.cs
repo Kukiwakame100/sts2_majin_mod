@@ -29,6 +29,6 @@ public class Demonisation() : MajinCard(3, CardType.Power,
     }
 
     protected override void OnUpgrade() {
-        DynamicVars["Magic"].UpgradeValueBy(10);
+        DynamicVars["Magic"].UpgradeValueBy(5);
     }
 }

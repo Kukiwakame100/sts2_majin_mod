@@ -16,7 +16,7 @@ public class CollateralDamage() : MajinCard(1,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Damage", 5)
+        new DynamicVar("Damage", 6)
     ];
 
     protected override async Task OnPlay(

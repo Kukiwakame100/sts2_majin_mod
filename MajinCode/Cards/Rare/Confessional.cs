@@ -15,6 +15,9 @@ public class Confessional() : MajinCard(1, CardType.Attack,
     protected override bool ShouldGlowGoldInternal =>
         KarmaPower.GetAmount(Owner.Creature) > 0m;
 
+    protected override bool ShouldGlowRedInternal =>
+        !ShouldGlowGoldInternal;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<KarmaPower>()
     ];

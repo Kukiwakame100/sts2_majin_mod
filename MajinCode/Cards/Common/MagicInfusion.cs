@@ -16,7 +16,7 @@ public class MagicInfusion() : MajinCard(1,
         [HoverTipFactory.FromPower<MagicPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 3),
+        new DynamicVar("Magic", 4),
         new CardsVar(2)
     ];
 

@@ -12,7 +12,7 @@ namespace Majin.MajinCode.Cards.Uncommon;
 public class OrganisationHand() : MajinCard(2,
     CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy) {
     protected override bool ShouldGlowGoldInternal =>
-        ChantTracker.HasActiveChant(Owner.Creature);
+        ChantTracker.IsNextStep(ChantStep.Attack, Owner.Creature);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
@@ -25,10 +25,10 @@ public class OrganisationHand() : MajinCard(2,
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        var wasChanting = ChantTracker.HasActiveChant(Owner.Creature);
+        var progressBefore = ChantTracker.GetProgressCount(this);
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
 
-        if (wasChanting)
+        if (ChantTracker.GetProgressCount(this) > progressBefore)
             await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
     }
 

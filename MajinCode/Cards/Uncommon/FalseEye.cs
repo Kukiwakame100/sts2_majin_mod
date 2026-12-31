@@ -16,16 +16,20 @@ public class FalseEye() : MajinCard(1, CardType.Power,
         HoverTipFactory.FromPower<RegenPower>()
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DynamicVar("Regen", 1)
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
+        await PowerCmd.Apply<RegenPower>(
+            choiceContext, Owner.Creature, DynamicVars["Regen"].IntValue, Owner.Creature, this);
         await PowerCmd.Apply<FalseEyePower>(
             choiceContext, Owner.Creature, 1m, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["Regen"].UpgradeValueBy(1);
     }
 }

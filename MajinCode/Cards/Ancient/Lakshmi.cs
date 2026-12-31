@@ -13,7 +13,9 @@ public class Lakshmi() : MajinCard(3, CardType.Power,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<LakshmiPower>(),HoverTipFactory.FromPower<KarmaPower>()];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new EnergyVar(1)
+    ];
 
     protected override Task OnPlay(
         PlayerChoiceContext choiceContext,

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using Majin.MajinCode.Powers;
 
@@ -16,11 +17,13 @@ namespace Majin.MajinCode.Cards;
 public sealed class ChantEntry {
     public ChantEntry(ChantCard card, decimal reservedMagic,
         Dictionary<string, decimal> valueSnapshot,
-        IReadOnlyList<ChantStep> sequence) {
+        IReadOnlyList<ChantStep> sequence,
+        int additionalFinalCommandsRemoved) {
         Card = card;
         ReservedMagic = reservedMagic;
         ValueSnapshot = valueSnapshot;
         Sequence = sequence;
+        AdditionalFinalCommandsRemoved = additionalFinalCommandsRemoved;
         Progress = 0;
         ActivationCount = 1;
     }
@@ -29,8 +32,10 @@ public sealed class ChantEntry {
     public decimal ReservedMagic { get; }
     public IReadOnlyDictionary<string, decimal> ValueSnapshot { get; }
     public IReadOnlyList<ChantStep> Sequence { get; set; }
+    public int AdditionalFinalCommandsRemoved { get; }
     public int Progress { get; set; }
     public int ActivationCount { get; set; }
+    public InTopFormPower? InTopFormPowerToRemove { get; set; }
 }
 
 public static class ChantTracker {
@@ -39,6 +44,8 @@ public static class ChantTracker {
     private static SpireField<Creature, ChantEntry> Pending = new (() => null);
     private static SpireField<Creature, ChantEntry> Executing = new (() => null);
     private static readonly Dictionary<ChantCard, ChantEntry> EntriesByCard =
+        new(ReferenceEqualityComparer.Instance);
+    private static readonly Dictionary<CardModel, int> ProgressCountsBySource =
         new(ReferenceEqualityComparer.Instance);
     private static readonly IReadOnlyList<ChantStep> EmptySequence = [];
 
@@ -51,26 +58,31 @@ public static class ChantTracker {
     public static int DisplayedProgress(Creature creature) =>
         Active[creature]?.Progress ?? 0;
     public static bool HasActiveChant(Creature creature) => Active[creature] is not null;
+    public static bool IsNextStep(ChantStep step, Creature creature) {
+        var entry = Active[creature];
+        return entry is not null &&
+            entry.Progress < entry.Sequence.Count &&
+            entry.Sequence[entry.Progress] == step;
+    }
+
+    public static int GetProgressCount(CardModel card) =>
+        ProgressCountsBySource.TryGetValue(card, out var count) ? count : 0;
 
     public static decimal GetIconValue(ChantCard card) {
         var entry = FindEntry(card);
         var sequence = entry?.Sequence ?? card.ChantSequence;
-        if (entry is null && card.Pile is not null)
-            sequence = BuildEffectiveSequence(card, card.Owner.Creature);
+        if (entry is null && card.Pile is not null) {
+            var creature = card.Owner.Creature;
+            var additionalFinalCommandsRemoved =
+                GetOverbearingFinalCommandsRemoved(creature);
+            sequence = BuildEffectiveSequence(
+                card, creature, additionalFinalCommandsRemoved);
+        }
 
         decimal value = 1m;
         foreach (var step in sequence)
             value = value * 2m + (step == ChantStep.Block ? 1m : 0m);
         return value;
-    }
-
-    public static bool AddActiveChantActivation(Creature creature, ChantCard card) {
-        var entry = Active[creature];
-        if (entry is null || entry.Card != card)
-            return false;
-
-        entry.ActivationCount++;
-        return true;
     }
 
     public static bool TryGetReservedMagic(ChantCard card, out decimal amount) {
@@ -104,10 +116,20 @@ public static class ChantTracker {
         if (Active[creature] is not null)
             return;
 
-        var sequence = BuildEffectiveSequence(card, creature);
-        var entry = new ChantEntry(card, reservedMagic, valueSnapshot, sequence);
+        var additionalFinalCommandsRemoved =
+            GetOverbearingFinalCommandsRemoved(creature);
+        var sequence = BuildEffectiveSequence(
+            card, creature, additionalFinalCommandsRemoved);
+        var entry = new ChantEntry(
+            card, reservedMagic, valueSnapshot, sequence,
+            additionalFinalCommandsRemoved);
         Active[creature] = entry;
         EntriesByCard[card] = entry;
+        if (sequence.Count == 0) {
+            CompleteActiveChant(creature, entry);
+            return;
+        }
+
         Changed?.Invoke();
     }
 
@@ -124,7 +146,8 @@ public static class ChantTracker {
         if (entry is null)
             return;
 
-        entry.Sequence = BuildEffectiveSequence(entry.Card, creature);
+        entry.Sequence = BuildEffectiveSequence(
+            entry.Card, creature, entry.AdditionalFinalCommandsRemoved);
         ChantPile.RefreshCardText(entry.Card);
         Changed?.Invoke();
         if (entry.Progress >= entry.Sequence.Count) {
@@ -132,7 +155,7 @@ public static class ChantTracker {
         }
     }
 
-    public static Task Progress(ChantStep step, Creature creature) {
+    public static Task Progress(ChantStep step, Creature creature, CardModel source) {
         var entry = Active[creature];
 
         if (entry is null)
@@ -146,13 +169,27 @@ public static class ChantTracker {
             return Task.CompletedTask;
 
         entry.Progress++;
-        SfxCmd.Play("event:/sfx/ui/enchant_shimmer", 1f);
+        ProgressCountsBySource.TryGetValue(source, out var progressCount);
+        ProgressCountsBySource[source] = progressCount + 1;
+        PlayProgressSound();
         Changed?.Invoke();
         if (entry.Progress == entry.Sequence.Count) {
             CompleteActiveChant(creature, entry);
         }
 
         return Task.CompletedTask;
+    }
+
+    private static void PlayProgressSound() {
+        var sound = FmodAudio.CreateEventInstance("event:/sfx/ui/enchant_shimmer");
+        if (sound is null) {
+            GD.PushError("Failed to create the chant progress sound instance.");
+            return;
+        }
+
+        sound.Call("set_volume", 1.25f);
+        sound.Call("start");
+        sound.Call("release");
     }
 
     public static async Task ActivatePending(PlayerChoiceContext choiceContext, Creature creature) {
@@ -163,14 +200,26 @@ public static class ChantTracker {
         Pending[creature] = null;
         Executing[creature] = entry;
         try {
+            if (entry.InTopFormPowerToRemove is { } inTopFormPower &&
+                ReferenceEquals(
+                    creature.GetPower<InTopFormPower>(), inTopFormPower))
+                await PowerCmd.Remove(inTopFormPower);
+
             var room = NCombatRoom.Instance;
-            if (room is not null && room.IsInsideTree()) {
+            if (entry.Sequence.Count > 0 && room is not null && room.IsInsideTree()) {
                 await room.ToSignal(
                     room.GetTree().CreateTimer(ActivationDelaySeconds),
                     SceneTreeTimer.SignalName.Timeout);
             }
 
             await entry.Card.ActivateChant(choiceContext, entry.ActivationCount);
+            var byTheWayPower = creature.GetPower<ByTheWayPower>();
+            if (byTheWayPower is not null && byTheWayPower.Amount > 0m) {
+                await PowerCmd.Apply<MagicPower>(
+                    choiceContext, creature, byTheWayPower.Amount,
+                    creature, entry.Card);
+            }
+
             if (creature.HasPower<MonopolyPower>())
                 await CardCmd.AutoPlay(choiceContext, entry.Card, null, default);
         }
@@ -188,28 +237,38 @@ public static class ChantTracker {
         Pending = new (() => null);
         Executing = new (() => null);
         EntriesByCard.Clear();
+        ProgressCountsBySource.Clear();
         Changed?.Invoke();
     }
 
     private static ChantEntry? FindEntry(ChantCard card) =>
         EntriesByCard.TryGetValue(card, out var entry) ? entry : null;
 
+    private static int GetOverbearingFinalCommandsRemoved(Creature creature) =>
+        creature.GetPower<OverbearingPower>() is { } power
+            ? (int)power.Amount
+            : 0;
+
     private static IReadOnlyList<ChantStep> BuildEffectiveSequence(
         ChantCard card,
-        Creature creature) {
+        Creature creature,
+        int additionalFinalCommandsRemoved = 0) {
         IReadOnlyList<ChantStep> sequence = card.ChantSequence;
         if (creature.HasPower<MonopolyPower>())
             sequence = AppendMonopolyCommands(sequence);
         var boyHeartStacks = creature.GetPower<BoyHeartPower>()?.Amount ?? 0m;
         for (var i = 0m; i < boyHeartStacks && sequence.Count >= 3; i++)
             sequence = RemoveFinalCommand(sequence);
+        for (var i = 0; i < additionalFinalCommandsRemoved; i++)
+            sequence = RemoveFinalCommand(sequence, minimumLength: 0);
 
         return sequence;
     }
 
     private static IReadOnlyList<ChantStep> RemoveFinalCommand(
-        IReadOnlyList<ChantStep> sequence) {
-        if (sequence.Count < 3)
+        IReadOnlyList<ChantStep> sequence,
+        int minimumLength = 2) {
+        if (sequence.Count <= minimumLength)
             return sequence;
 
         var shortened = new ChantStep[sequence.Count - 1];
@@ -229,6 +288,12 @@ public static class ChantTracker {
     }
 
     private static void CompleteActiveChant(Creature creature, ChantEntry entry) {
+        var inTopFormPower = creature.GetPower<InTopFormPower>();
+        if (inTopFormPower is not null) {
+            entry.ActivationCount++;
+            entry.InTopFormPowerToRemove = inTopFormPower;
+        }
+
         Active[creature] = null;
         Pending[creature] = entry;
         Changed?.Invoke();

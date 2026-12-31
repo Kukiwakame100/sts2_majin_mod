@@ -2,8 +2,11 @@ using System.Reflection;
 using Godot;
 using HarmonyLib;
 using BaseLib.Patches.UI;
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Modding;
+using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 using Majin.MajinCode.Cards;
+using Majin.MajinCode.Character;
 
 namespace Majin.MajinCode;
 
@@ -25,6 +28,8 @@ public partial class MainFile : Node {
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+        $"{ResPath}/scenes/merchant/characters/majin_merchant.tscn"
+            .RegisterSceneForConversion<NMerchantCharacter>(MajinMerchantCharacterPatch.MarkCustomCharacter);
 
         ExtraCombatUi.RegisterCombatUiElement(
             (combatUi, player, combatState) => {

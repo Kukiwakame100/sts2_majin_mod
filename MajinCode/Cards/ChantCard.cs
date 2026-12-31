@@ -54,11 +54,6 @@ public abstract class ChantCard : MajinCard {
         await CardPileCmd.Add(this, ChantPile.Chant,
             CardPilePosition.Bottom, this, false);
         ChantPile.RefreshCardText(this);
-        var guitarPerformancePower =
-            Owner.Creature.GetPower<GuitarPerformancePower>();
-        if (guitarPerformancePower is not null)
-            await guitarPerformancePower.OnChantPlayed(
-                choiceContext, Owner, this);
     }
 
     private void CaptureValueSnapshot(IDictionary<string, decimal> snapshot) {

@@ -16,7 +16,7 @@
   "MAJIN-ELITE_MIC.flavor": "数々の名演説を見届けてきたマイク。",
 
   "MAJIN-CAT_TOWER.title": "キャットタワー",
-  "MAJIN-CAT_TOWER.description": "[gold]テリーストライク[/gold]が追加で4ダメージを与える。",
+  "MAJIN-CAT_TOWER.description": "[gold]テリーストライク[/gold]が追加で4ダメージを与える。\n戦闘開始時、[gold]テリーストライク[/gold]を1枚手札に加える。",
   "MAJIN-CAT_TOWER.flavor": "猫たちが占領している塔。",
 
   "MAJIN-HANDMADE_CURRY.title": "手作りカレー",

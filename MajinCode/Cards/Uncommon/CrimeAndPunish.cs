@@ -45,16 +45,15 @@ public class CrimeAndPunish() : MajinCard(0, CardType.Attack,
         }
     }
 
-    internal void ApplyDamageBonusPreview() {
+    internal decimal GetDamageBonusPreview() {
         if (IsCanonical || _damageBonusApplied)
-            return;
+            return 0m;
 
         var owner = Owner;
         if (owner is null || CombatState is null)
-            return;
+            return 0m;
 
-        DynamicVars.Damage.PreviewValue +=
-            DynamicVars["Offset"].BaseValue * KarmaPower.GetAmount(owner.Creature);
+        return DynamicVars["Offset"].BaseValue * KarmaPower.GetAmount(owner.Creature);
     }
 
     protected override void OnUpgrade() {

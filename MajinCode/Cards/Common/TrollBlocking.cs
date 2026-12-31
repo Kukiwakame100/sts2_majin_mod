@@ -13,20 +13,21 @@ public class TrollBlocking() : MajinCard(1,
     CardType.Skill, CardRarity.Common,
     TargetType.None) {
     protected override bool ShouldGlowGoldInternal =>
-        ChantPile.HasChantingCard(Owner);
+        ChantTracker.IsNextStep(ChantStep.Block, Owner.Creature);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(ChantEnums.Chant)];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(5, ValueProp.Move)
+        new BlockVar(6, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
+        var progressBefore = ChantTracker.GetProgressCount(this);
         await CommonActions.CardBlock(this, play);
-        if (ChantPile.HasChantingCard(Owner)) {
+        if (ChantTracker.GetProgressCount(this) > progressBefore) {
             await CommonActions.CardBlock(this, play);
         }
     }

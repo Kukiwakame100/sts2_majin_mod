@@ -35,6 +35,7 @@ public class Indegnasen() : ChantCard(3, CardType.Attack,
             .FromCard(this, null)
             .Unpowered()
             .Targeting(target)
+            .WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
             .WithHitCount(1);
         await attack.Execute(choiceContext);
     }
