@@ -19,7 +19,7 @@ public class Premonition() : MajinCard(1, CardType.Skill,
         ChantTracker.IsNextStep(ChantStep.Block, Owner.Creature);
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(5, ValueProp.Move),
+        new BlockVar(4, ValueProp.Move),
         new EnergyVar(1)
     ];
 
