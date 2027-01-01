@@ -62,7 +62,7 @@
   "MAJIN-HIGH_TENSION_POWER.title": "ハイテンション",
   "MAJIN-HIGH_TENSION_POWER.description": "[gold]詠唱[/gold]カードをプレイするたび、カードを1枚引く。",
   "MAJIN-HIGH_TENSION_POWER.smartDescription": "[gold]詠唱[/gold]カードをプレイするたび、カードを1枚引く。",
-  "MAJIN-DOPPELGANGER_POWER.title": "シンギュラリティ",
+  "MAJIN-DOPPELGANGER_POWER.title": "アルターエゴ",
   "MAJIN-DOPPELGANGER_POWER.description": "ターン開始時、カードを1枚引き、手札から選んだカード1枚をランダムな0コストカードに変化させる。アップグレード済みの場合、生成するカードもアップグレード済みにする。",
   "MAJIN-DOPPELGANGER_POWER.smartDescription": "ターン開始時、カードを1枚引き、手札から選んだカード1枚をランダムな0コストカードに変化させる。アップグレード済みの場合、生成するカードもアップグレード済みにする。",
   "MAJIN-COLLATERAL_DAMAGE_POWER.title": "とばっちり",

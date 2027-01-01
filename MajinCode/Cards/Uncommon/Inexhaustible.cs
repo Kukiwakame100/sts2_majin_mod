@@ -1,3 +1,4 @@
+using BaseLib.Utils;
 using Majin.MajinCode.Cards;
 using Majin.MajinCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -18,18 +19,22 @@ public class Inexhaustible() : MajinCard(2,
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<RegenPower>("Regen", 2m)
+        new DynamicVar("Regen", 2),
+        new DynamicVar("Amount", 1),
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play) {
-        await PowerCmd.Apply<InexhaustiblePower>(
+        await PowerCmd.Apply<RegenPower>(
             choiceContext, Owner.Creature, DynamicVars["Regen"].BaseValue,
+            Owner.Creature, this);
+        await PowerCmd.Apply<InexhaustiblePower>(
+            choiceContext, Owner.Creature, DynamicVars["Amount"].BaseValue,
             Owner.Creature, this);
     }
 
     protected override void OnUpgrade() {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["Regen"].UpgradeValueBy(1);
     }
 }

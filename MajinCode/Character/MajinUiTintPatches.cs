@@ -6,21 +6,61 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace Majin.MajinCode.Character;
 
-[HarmonyPatch(typeof(NCardFlyVfx), "_Ready")]
+[HarmonyPatch(typeof(NCardTrailVfx), "_Ready")]
 public static class MajinCardFlyTrailTintPatch {
     [HarmonyPostfix]
-    private static void TintCardFlyTrail(NCardFlyVfx __instance) {
-        var trail = Traverse.Create(__instance).Field("_vfx").GetValue<Node>();
-        if (trail is not null)
-            TintTrailCanvasItems(trail, MajinUiTint.CardTrailColor);
-    }
+    private static void TintCardFlyTrail(NCardTrailVfx __instance) =>
+        TintTrailNodes(__instance);
 
-    private static void TintTrailCanvasItems(Node node, Color color) {
-        if (node is CanvasItem canvasItem)
-            canvasItem.SelfModulate = color;
+    private static void TintTrailNodes(Node node) {
+        if ((node is Line2D or Sprite2D or CpuParticles2D or GpuParticles2D) &&
+            node is CanvasItem canvasItem) {
+            var existingColor = canvasItem.Modulate;
+            canvasItem.Modulate = new Color(
+                MajinUiTint.AccentColor.R,
+                MajinUiTint.AccentColor.G,
+                MajinUiTint.AccentColor.B,
+                existingColor.A);
+        }
 
         foreach (var child in node.GetChildren())
-            TintTrailCanvasItems(child, color);
+            TintTrailNodes(child);
+
+        if (node is CpuParticles2D cpuParticles && cpuParticles.ColorRamp is { } cpuGradient)
+            cpuParticles.ColorRamp = TintGradient(cpuGradient);
+
+        if (node is GpuParticles2D gpuParticles &&
+            gpuParticles.ProcessMaterial is ParticleProcessMaterial processMaterial &&
+            processMaterial.ColorRamp is GradientTexture1D gpuRamp) {
+            var tintedProcessMaterial = (ParticleProcessMaterial)processMaterial.Duplicate(true);
+            tintedProcessMaterial.ColorRamp = TintRamp(gpuRamp);
+            gpuParticles.ProcessMaterial = tintedProcessMaterial;
+        }
+    }
+
+    private static GradientTexture1D TintRamp(GradientTexture1D source) {
+        var ramp = source.Duplicate(true) as GradientTexture1D
+            ?? throw new InvalidOperationException("Failed to duplicate the card trail color ramp.");
+        if (ramp.Gradient is { } gradient)
+            ramp.Gradient = TintGradient(gradient);
+
+        return ramp;
+    }
+
+    private static Gradient TintGradient(Gradient source) {
+        var gradient = source.Duplicate(true) as Gradient
+            ?? throw new InvalidOperationException("Failed to duplicate the card trail gradient.");
+        for (var i = 0; i < gradient.GetPointCount(); i++) {
+            var color = gradient.GetColor(i);
+            var brightness = Mathf.Max(color.R, Mathf.Max(color.G, color.B));
+            gradient.SetColor(i, new Color(
+                MajinUiTint.AccentColor.R * brightness,
+                MajinUiTint.AccentColor.G * brightness,
+                MajinUiTint.AccentColor.B * brightness,
+                color.A));
+        }
+
+        return gradient;
     }
 }
 
@@ -48,10 +88,15 @@ public static class MajinMapPenColorPatch {
 }
 
 internal static class MajinMapPenTint {
+    private const string DrawLineShaderPath = "res://shaders/map_drawing/line_draw.gdshader";
+
     public static void Apply(NMapDrawings drawings) {
         foreach (var node in drawings.FindChildren("*", nameof(Line2D), true, false)) {
-            if (node is Line2D line && line.Material is null)
-                line.DefaultColor = Majin.Color;
+            if (node is Line2D line &&
+                line.Material is ShaderMaterial material &&
+                material.Shader?.ResourcePath == DrawLineShaderPath) {
+                line.DefaultColor = MajinUiTint.AccentColor;
+            }
         }
     }
 }
@@ -59,6 +104,8 @@ internal static class MajinMapPenTint {
 internal static class MajinUiTint {
     private static ShaderMaterial? _material;
     private static ShaderMaterial? _energyMaterial;
+
+    public static readonly Color AccentColor = new("7d3baf");
 
     public static ShaderMaterial Material {
         get {
@@ -86,13 +133,6 @@ internal static class MajinUiTint {
     private const float EnergyHue = 0.67f;
     private const float EnergySaturation = 1f;
     private const float EnergyBrightness = 3f;
-
-    private const float CardTrailHue = 0.905f;
-    private const float CardTrailSaturation = 0.19f;
-    private const float CardTrailBrightness = 0.66f;
-
-    public static Color CardTrailColor =>
-        Color.FromHsv(CardTrailHue, CardTrailSaturation, CardTrailBrightness);
 
     public static Color ParticleColor =>
         Color.FromHsv(EnergyHue, EnergySaturation, EnergyBrightness, 0.72f);

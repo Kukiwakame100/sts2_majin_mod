@@ -30,7 +30,7 @@
   "MAJIN-DANCE_OF_JOY.title": "Dance of Joy",
   "MAJIN-DANCE_OF_JOY.description": "Whenever you play a [gold]Chant[/gold] card, gain {Block:diff()} Block.",
 
-  "MAJIN-DOPPELGANGER.title": "Singularity",
+  "MAJIN-DOPPELGANGER.title": "Alter Ego",
   "MAJIN-DOPPELGANGER.description": "At the start of your turn, draw 1 card and transform a card of your choice in your hand into a random 0-cost card.\nUpgraded: The generated card is also upgraded.",
   "MAJIN-DOPPELGANGER.selection": "Choose a card to transform",
 

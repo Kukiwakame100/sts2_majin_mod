@@ -160,7 +160,7 @@
   "MAJIN-SCISSOR_MANTIS.description": "[gold]詠唱[/gold]：{Chant:chantIcon()}\nすべての敵に{Damage:diff()}ダメージを3回与える。",
 
   "MAJIN-INEXHAUSTIBLE.title": "無尽蔵",
-  "MAJIN-INEXHAUSTIBLE.description": "ターン開始時、自身のHPが50%以下の場合、[gold]再生[/gold]{Regen:diff()}を得る。",
+  "MAJIN-INEXHAUSTIBLE.description": "[gold]再生[/gold]{Regen:diff()}を得る。\nターン開始時、自身のHPが50%以下の場合、[gold]再生[/gold]{Amount:diff()}を得る。",
 
   "MAJIN-OVERBEARING.title": "傍若無人",
   "MAJIN-OVERBEARING.description": "{Damage:diff()}ダメージを与える。\n次にプレイする[gold]詠唱[/gold]カードは、最後のコマンドが{Commands:diff()}つ減少する。",
