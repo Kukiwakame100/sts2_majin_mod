@@ -9,5 +9,13 @@
 
 
 # 導入手順
+本MODとは別個で、`BaseLib`のインストールが必要です。
+`BaseLib`については、[こちら](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)からインストールできます。
 
+以下は本MODの導入手順について説明します。
 
+1. Steamアプリのライブラリから`Slay the Spire 2`を右クリックして`プロパティ`>`ゲームバージョンとデータ`>`public beta`を選択し、ベータバージョンに変更します。
+2. 再度`Slay the Spire 2`を右クリックして`管理`>`ローカルファイルを閲覧`を選択し、ゲームフォルダを開きます。 
+3. [MODファイル格納場所](https://github.com/Kukiwakame100/sts2_majin_mod/releases/tag/1.0.0)から`sts2_majin_mod.zip`をダウンロードします。
+3. 2でダウンロードしたMODファイルを解凍し、`Majin`フォルダを2で開いたフォルダの`mods`に入れます。
+4. 起動後、MODがインストールされていることを確認します。
